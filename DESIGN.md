@@ -295,7 +295,7 @@ and closes back to it, and how the draw's result arrives.
 | Pill        | `end.html`                      | a text button, a verb of one or two words; primary in the ink                             |
 | Icon button | `petanque.html`                 | correct, take back, back: an icon alone with its `aria-label` and tooltip                 |
 | Dock        | `yams.html`                     | the offered values, stuck to the bottom                                                   |
-| Fingers     | `draw.html`, `draw-result.html` | each fingertip a pawn, the drawn one standing out                                         |
+| Fingers     | `draw.html`, `draw-result.html` | each fingertip a pawn, the drawn one standing out; five at most, an iPhone's limit        |
 
 ## App icon
 
@@ -332,5 +332,4 @@ the PNGs.
   than by their marks.
 - At five players and 360 px, the tarot sheet's totals are 22 px against a
   21 px title: there is no more room.
-- The draw shows five fingers; step 02 has not measured the count yet.
 - The example pages take Rubik from Google Fonts; the app self-hosts it.

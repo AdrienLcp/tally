@@ -1,9 +1,7 @@
 import type React from 'react'
 
 import { useUpdateAtRest } from '@/infrastructure/pwa/app-update'
-import { paths } from '@/infrastructure/router/navigation'
 import { Main } from '@/presentation/components/main'
-import { TextLink } from '@/presentation/components/text-link'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { ThemeSwitch } from '@/presentation/theme-switch'
 
@@ -21,10 +19,6 @@ export const HomePage: React.FC = () => {
         <BrandMark />
         <h1 className='app-name'>{translate('app.name')}</h1>
       </header>
-      {/* Until step 02 is measured: an installed app opens here, with no address bar to reach the lab. */}
-      <p>
-        <TextLink href={paths.touchLab}>{translate('touchLab.title')}</TextLink>
-      </p>
       <ThemeSwitch />
     </Main>
   )

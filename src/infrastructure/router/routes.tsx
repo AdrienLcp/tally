@@ -1,5 +1,5 @@
 import type React from 'react'
-import type { RouteObject } from 'react-router'
+import { type RouteObject, redirect } from 'react-router'
 
 import { paths } from '@/infrastructure/router/navigation'
 import { RootRoute } from '@/infrastructure/router/root-route'
@@ -12,10 +12,6 @@ const pageFor = {
   }),
   [paths.legal]: async () => ({
     Component: (await import('@/features/legal/legal-page')).LegalPage
-  }),
-  [paths.touchLab]: async () => ({
-    Component: (await import('@/features/touch-lab/touch-lab-page'))
-      .TouchLabPage
   })
 } satisfies Record<RoutedPath, RouteObject['lazy']>
 
@@ -25,10 +21,14 @@ const BlankWhileFirstPageLoads: React.FC = () => null
 export const routes: RouteObject[] = [
   {
     Component: RootRoute,
-    children: Object.values(paths).map((path) => ({
-      lazy: pageFor[path],
-      path
-    })),
+    children: [
+      ...Object.values(paths).map((path) => ({
+        lazy: pageFor[path],
+        path
+      })),
+      // shortcut: an unknown address opens the home page; step 04's frame gives it a page of its own.
+      { loader: () => redirect(paths.home), path: '*' }
+    ],
     HydrateFallback: BlankWhileFirstPageLoads
   }
 ]

@@ -39,5 +39,5 @@ are French (reference) and English.
 5. **A trademark names a game in a sentence** (Mölkky, Yahtzee); a screen's
    title uses the common name (quilles finlandaises, yams).
 6. **How many fingers a phone reports is measured** on a real iPhone and a
-   real Android phone (`docs/plans/`, the finger draw proof), and the draw is
+   real Android phone (`docs/architecture.md`, _The draw_), and the draw is
    built on those numbers.

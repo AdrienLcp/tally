@@ -17,7 +17,8 @@ oilcloth, a score pad, a transit diagram, a village poster) were removed.
   `http://127.0.0.1:5542/`; `node .impeccable/directions/capture.mjs pions`
   screenshots them at phone width in both themes, and `node
   .impeccable/directions/links.mjs` checks that every local link opens a
-  file. The draw shows five fingers: step 02 has not measured the count yet.
+  file. The draw shows five fingers, the most an iPhone carries
+  (`docs/architecture.md`, _The draw_).
 - In the app: the tokens and their contrast test, the text voices, Rubik
   self-hosted with its fallback faces, the theme switch on the home page, the
   icons, and `DESIGN.md`. Checked in Chromium in light and dark, at 390 and
@@ -25,7 +26,7 @@ oilcloth, a score pad, a transit diagram, a village poster) were removed.
 
 ## Do
 
-1. Ship, and Adrien sees it on his phone.
+1. Adrien sees it on his phone: it is online since 2026-12-22.
 2. Close the step: this file goes, the index says done.
 
 ## The brief to give impeccable

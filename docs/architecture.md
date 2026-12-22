@@ -71,8 +71,26 @@ fingers resting on the screen, or the names of a sheet's players. Randomness
 comes from `crypto.getRandomValues` through one helper, handed in so a test
 fixes it.
 
-The finger surface is built on what step 02 measures on real phones: how
-many touches each reports at once, and which system gestures steal them.
+The finger surface counts on what two real phones gave on 2026-12-22, read
+on a bare touch page since removed (`git show 2770bc5`):
+
+| Phone                    | Fingers held at once          | One finger more                                   | `navigator.maxTouchPoints` |
+| ------------------------ | ----------------------------- | ------------------------------------------------- | -------------------------- |
+| iPhone 13                | 5                             | all five are taken back at once (`pointercancel`) | 5                          |
+| Samsung Galaxy S25 Ultra | 10, every finger of two hands | not tried                                         | 5                          |
+
+- **Five fingers hold on both phones**: the draw may ask for five anywhere.
+- **Past five, only the phone knows.** The Samsung announces 5 and carries
+  10, so the announced number is no limit to read; the iPhone carries 5 and
+  says nothing before the sixth.
+- **A sixth finger on an iPhone is not refused: it takes the five others
+  away.** The draw reads every finger taken back at once as one finger too
+  many, never as the table leaving, and a table of more than five there
+  draws by names.
+- Not measured: the system gestures (three fingers, the screenshot swipe, the
+  edges) — no touch was taken back on the Samsung with ten fingers down — and
+  whether the page was in a tab or installed. Five is iOS's own limit on an
+  iPhone, whatever opens the page.
 
 ## Storage
 
@@ -89,7 +107,7 @@ with the app. A new version is swapped in on its own at a moment of rest —
 before the first touch, or on a screen that calls `useUpdateAtRest`
 (`infrastructure/pwa/app-update.ts`), the home page today — never over a
 sheet being filled. The manifest is a typed module with its test; the icons
-are placeholders until step 03, rendered by `pnpm icons`. The screen will
+are drawn in `scripts/icons/` and rendered by `pnpm icons`. The screen will
 stay awake while a sheet is open (`useScreenAwake`, `@adrienlcp/browser`).
 
 The worker is checked on the deployed site in Playwright's Chromium

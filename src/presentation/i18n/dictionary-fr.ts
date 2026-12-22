@@ -71,17 +71,5 @@ export const FR_DICTIONARY = defineDictionary({
     label: 'Thème',
     light: 'Clair',
     system: 'Système'
-  },
-  touchLab: {
-    announced: 'Contacts annoncés par le navigateur',
-    highest: 'Maximum de cet essai',
-    hint: 'Posez des doigts ici, un par un, et gardez-les posés.',
-    now: 'Doigts posés',
-    opened: {
-      installed: 'Ouverte installée',
-      tab: 'Ouverte dans le navigateur'
-    },
-    takenAway: 'Retirés par le système',
-    title: 'Mesure du multi-touch'
   }
 })

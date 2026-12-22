@@ -1,0 +1,27 @@
+@layer components
+  .backup-page
+    align-content: start
+    display: grid
+    gap: var(--space-l)
+    grid-template-columns: minmax(0, 1fr)
+    inline-size: 100%
+    margin-inline: auto
+    max-inline-size: var(--page-width)
+    padding-block: max(var(--space-s), var(--safe-area-top)) var(--page-padding-block-end)
+    padding-inline: var(--gutter-left) var(--gutter-right)
+
+    .backup-actions
+      display: flex
+      flex-wrap: wrap
+      gap: var(--space-xs)
+
+      > *
+        flex: 1 1 auto
+
+    .restore-confirm,
+    .restore-refused
+      background: var(--surface)
+      border-radius: var(--radius-surface)
+      display: grid
+      gap: var(--space-m)
+      padding: var(--gutter)

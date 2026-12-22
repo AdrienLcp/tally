@@ -24,7 +24,7 @@ const translate = await i18n.load(locale, { formatLocale: preferredLocales() })
 
 createRoot(container).render(
   <StrictMode>
-    <I18nProvider locale={locale} translate={translate}>
+    <I18nProvider initial={{ locale, translate }}>
       <RouterProvider router={createBrowserRouter(routes)} />
     </I18nProvider>
   </StrictMode>

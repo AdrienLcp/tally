@@ -1,0 +1,19 @@
+@layer components
+  .fold
+    display: grid
+    grid-template-rows: 1fr
+    transition: grid-template-rows var(--transition-slow, 0s) var(--ease-out), opacity var(--transition-base, 0s), visibility 0s
+
+    &[data-closed]
+      grid-template-rows: 0fr
+      opacity: 0
+      // Hidden once folded, so the visibility waits for the fold.
+      transition: grid-template-rows var(--transition-slow, 0s) var(--ease-out), opacity var(--transition-base, 0s), visibility 0s var(--transition-slow, 0s)
+      visibility: hidden
+
+  // The room on each side keeps a focus ring or a pawn's ring from being cut.
+  .fold-content
+    margin-inline: calc(var(--space-xs) * -1)
+    min-block-size: 0
+    overflow: hidden
+    padding-inline: var(--space-xs)

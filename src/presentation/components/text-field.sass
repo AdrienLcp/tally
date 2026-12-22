@@ -1,0 +1,29 @@
+@use '../styles/typography'
+
+@layer components
+  .text-field
+    display: grid
+
+    .input
+      @include typography.body
+
+      background: var(--surface-strong)
+      border: 0
+      border-radius: var(--radius-pill)
+      // The ring of a field being typed in, folded until then.
+      box-shadow: inset 0 0 0 0 var(--ink)
+      color: var(--ink)
+      inline-size: 100%
+      min-block-size: 3rem
+      padding-inline: var(--gutter)
+      transition: background-color var(--transition-fast, 0s), box-shadow var(--transition-fast, 0s)
+
+      &::placeholder
+        color: var(--ink-soft)
+
+      &[data-hovered]
+        background: var(--surface-press)
+
+      &[data-focused]
+        box-shadow: inset 0 0 0 var(--stroke-bold) var(--ink)
+        outline: none

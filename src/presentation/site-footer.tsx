@@ -34,6 +34,9 @@ export const SiteFooter: React.FC = () => {
           {translate('shell.footer.source')}
         </TextLink>
       )}
+      <TextLink href={paths.backup}>
+        {translate('shell.footer.backup')}
+      </TextLink>
       <TextLink href={paths.legal}>{translate('shell.footer.legal')}</TextLink>
     </footer>
   )

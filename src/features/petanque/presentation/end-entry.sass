@@ -1,0 +1,104 @@
+@use '../../../presentation/styles/focus'
+@use '../../../presentation/styles/typography'
+
+@layer components
+  .end-entry
+    display: grid
+    gap: var(--space-m)
+    padding-block: var(--space-xs)
+
+    .entry-head
+      align-items: center
+      display: flex
+      gap: var(--space-s)
+      justify-content: space-between
+
+    .entry-title
+      @include typography.heading
+
+    .entry-sides,
+    .pip-keys
+      border: 0
+      min-inline-size: 0
+
+    .entry-sides
+      display: flex
+      gap: var(--space-xs)
+
+    // A pawn to choose sits in a key, like a pip.
+    .pawn-pick
+      @include focus.ring
+
+      --ring-ground: var(--surface-strong)
+
+      background: var(--surface-strong)
+      block-size: 4.25rem
+      border-radius: 50%
+      cursor: pointer
+      display: grid
+      inline-size: 4.25rem
+      place-items: center
+      transition: background-color var(--transition-fast, 0s), opacity var(--transition-base, 0s), scale var(--transition-fast, 0s) var(--ease-out)
+
+      .pawn
+        --pawn-size: 3.125rem
+
+      &[data-hovered],
+      &[data-pressed]
+        --ring-ground: var(--surface-press)
+
+        background: var(--surface-press)
+
+      &[data-pressed]
+        scale: 0.94
+
+      &[data-disabled]
+        cursor: default
+        opacity: 0.3
+
+    .pip-keys
+      display: grid
+      gap: var(--space-xs)
+      grid-template-columns: repeat(6, minmax(0, 1fr))
+      justify-items: center
+
+    .pip-key
+      @include focus.ring
+
+      --die-size: 54%
+
+      aspect-ratio: 1
+      background: var(--surface-strong)
+      border-radius: 50%
+      color: var(--ink)
+      cursor: pointer
+      display: grid
+      inline-size: 100%
+      max-inline-size: 3.5rem
+      place-items: center
+      transition: background-color var(--transition-fast, 0s), color var(--transition-fast, 0s), scale var(--transition-fast, 0s) var(--ease-out)
+
+      &[data-hovered]
+        background: var(--surface-press)
+
+      &[data-pressed]
+        background: var(--surface-press)
+        scale: 0.94
+
+    // Once a side is picked, the keys are its own: the next touch writes its end.
+    .pip-keys[data-pawn-colour] .pip-key
+      background: var(--pawn-head)
+      color: var(--pawn-ink)
+
+      &[data-hovered],
+      &[data-pressed]
+        background: var(--pawn-rim)
+
+    .pip-keys .pip-key[data-selected]
+      background: var(--ink)
+      color: var(--ground)
+
+    .pip-keys .pip-key[data-disabled]
+      background: transparent
+      color: var(--rule)
+      cursor: default

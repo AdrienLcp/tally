@@ -1,0 +1,73 @@
+@use '../styles/focus'
+@use '../styles/typography'
+
+// Shared by Button and Link: a link drawn as a button is the same pill.
+@layer components
+  .pressable
+    &.pill,
+    &.primary,
+    &.small
+      @include focus.ring
+      @include typography.label
+
+      align-items: center
+      background: var(--surface-strong)
+      border-radius: var(--radius-pill)
+      color: var(--ink)
+      cursor: pointer
+      display: inline-flex
+      gap: var(--space-xs)
+      justify-content: center
+      min-block-size: 3rem
+      padding-inline: var(--gutter)
+      text-align: center
+      text-decoration: none
+      transition: background-color var(--transition-fast, 0s), color var(--transition-fast, 0s), opacity var(--transition-base, 0s), scale var(--transition-fast, 0s) var(--ease-out)
+
+      svg
+        block-size: var(--icon-m)
+        flex: none
+        inline-size: var(--icon-m)
+
+      &[data-hovered]
+        background: var(--surface-press)
+
+      &[data-pressed]
+        background: var(--surface-press)
+        scale: 0.97
+
+      &[data-disabled]
+        cursor: default
+        opacity: 0.4
+
+    &.primary
+      background: var(--ink)
+      color: var(--ground)
+
+      &[data-hovered],
+      &[data-pressed]
+        background: color-mix(in oklab, var(--ink) 86%, var(--ground))
+
+    &.small
+      @include typography.control
+
+      min-block-size: var(--target)
+      padding-inline: var(--space-m)
+
+    &.quiet
+      @include focus.ring
+
+      align-items: center
+      color: var(--ink)
+      cursor: pointer
+      display: inline-flex
+      min-block-size: var(--target)
+      text-decoration-color: var(--rule)
+      text-decoration-line: underline
+      text-decoration-thickness: var(--stroke-bold)
+      text-underline-offset: var(--underline-offset)
+      transition: text-decoration-color var(--transition-fast, 0s)
+
+      &[data-hovered],
+      &[data-pressed]
+        text-decoration-color: var(--ink)

@@ -1,0 +1,16 @@
+$colours: red, blue, yellow, green, violet
+
+@layer components
+  .mark
+    block-size: 3.5rem
+    flex: none
+    inline-size: 3.5rem
+    overflow: visible
+
+    circle
+      stroke-width: 2
+
+    @each $colour in $colours
+      .#{$colour}
+        fill: var(--#{$colour})
+        stroke: var(--#{$colour}-rim)

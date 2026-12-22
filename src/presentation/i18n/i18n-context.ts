@@ -5,6 +5,8 @@ import type { Translate } from './translation'
 
 type I18nContextValue = {
   locale: Locale
+  /** Reads the app in another language from now on, and remembers it on the device. */
+  setLocale: (locale: Locale) => void
   translate: Translate
 }
 

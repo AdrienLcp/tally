@@ -1,6 +1,7 @@
 // Side-effect: the :root tokens, loaded once from globals.sass. DESIGN.md says
 // what each one is for.
 
+@use '@adrienlcp/styles/sizes'
 @use '@adrienlcp/styles/tokens'
 
 @layer tokens
@@ -37,12 +38,14 @@
     --text-m: 1.0625rem
     --text-l: 1.3125rem
     --text-xl: 1.75rem
+    --text-total: #{sizes.fluid(4.5rem, 5.5rem, 20rem, 25rem)}
 
     --space-2xs: 0.25rem
     --space-xs: 0.5rem
     --space-s: 0.75rem
     --space-m: 1rem
     --space-l: 1.5rem
+    --space-xl: 2rem
     --space-2xl: 3rem
 
     --radius-pill: 999px

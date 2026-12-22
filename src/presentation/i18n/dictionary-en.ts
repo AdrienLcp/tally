@@ -4,6 +4,54 @@ export default defineDictionary({
   app: {
     name: 'Tally'
   },
+  backup: {
+    cancel: 'Cancel',
+    confirm: 'Replace',
+    damaged: 'This backup file is damaged.',
+    export: 'Export',
+    import: 'Import',
+    notABackup: 'This file is not a Tally backup.',
+    replace: 'Replace everything with the backup of {day}?',
+    storageRefused: 'The browser refused to store the backup.',
+    title: 'Backup',
+    unreadable: 'This file could not be read.'
+  },
+  common: {
+    back: 'Back'
+  },
+  crash: {
+    reload: 'Reload',
+    title: 'Tally stopped'
+  },
+  frame: {
+    close: 'End game',
+    correct: 'Correct',
+    member: 'First name',
+    memberOf: '{side}, name {rank:number}',
+    newSheet: 'New sheet',
+    rematch: 'Rematch',
+    saveFailed:
+      'The browser no longer saves this sheet: it will be lost when you leave the page.',
+    score: 'Score',
+    sides: {
+      player: 'Player {number:number}',
+      team: 'Team {letter}'
+    },
+    start: 'Start',
+    startFailed: 'The browser refused to store the sheet.',
+    variant: 'Game'
+  },
+  hub: {
+    newSheet: 'New sheet',
+    resume: 'Resume'
+  },
+  language: {
+    label: 'Language',
+    names: {
+      en: 'English',
+      fr: 'Français'
+    }
+  },
   legal: {
     host: {
       body: 'The site is hosted by:',
@@ -50,7 +98,10 @@ export default defineDictionary({
       device:
         'This site sets no cookies. What it remembers stays in your browser, for this site only, until you clear it:',
       heading: 'What this site stores',
+      locale: 'The language you picked.',
+      names: 'The names you typed, to offer them again.',
       server: 'Nothing about you is kept on a server.',
+      sheets: 'Your score sheets, one per game.',
       theme: 'The theme you picked, light or dark.'
     },
     thirdParties: {
@@ -59,8 +110,49 @@ export default defineDictionary({
     },
     title: 'Legal notice and privacy'
   },
+  notFound: {
+    title: 'Page not found',
+    toHub: 'Home'
+  },
+  petanque: {
+    correctEnd: 'Correct end {number:number}',
+    end: 'End {number:number}',
+    ends: defineTranslation('{count:plural}', {
+      plural: { count: { one: '{?} end', other: '{?} ends' } }
+    }),
+    endsTitle: 'Ends',
+    name: 'Pétanque',
+    points: defineTranslation('{count:plural}', {
+      plural: { count: { one: '{?} point', other: '{?} points' } }
+    }),
+    pointsLabel: 'Points',
+    removeEnd: 'Remove end {number:number}',
+    track: defineTranslation('{total:plural} out of {target:number}', {
+      plural: { total: { one: '{?} point', other: '{?} points' } }
+    }),
+    undo: 'Undo',
+    variants: {
+      to11: {
+        caption: 'to 11 points',
+        label: '11 points'
+      },
+      to13: {
+        caption: 'to 13 points',
+        label: '13 points'
+      }
+    },
+    verdict: {
+      stopped: 'Game stopped',
+      won: defineTranslation(
+        '{name} {people:plural} {winning:number} to {losing:number}',
+        { plural: { people: { one: 'wins', other: 'win' } } }
+      )
+    },
+    whoScores: 'Who scores'
+  },
   shell: {
     footer: {
+      backup: 'Backup',
       credit: 'Made by <author>{name}</author>',
       legal: 'Legal notice and privacy',
       source: 'Source code'

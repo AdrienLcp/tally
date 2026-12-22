@@ -1,0 +1,26 @@
+@use '../../../presentation/styles/typography'
+
+@layer components
+  .end-result
+    align-items: center
+    display: grid
+    gap: var(--space-m)
+    grid-template-columns: auto minmax(0, 1fr)
+    padding-block: var(--space-xs)
+
+    .result-sentence
+      @include typography.heading
+
+    > .pressable
+      grid-column: 1 / -1
+
+  .ends
+    .ends-head
+      align-items: center
+      display: flex
+      gap: var(--space-s)
+      justify-content: space-between
+      min-block-size: var(--target)
+
+    .ends-title
+      @include typography.subheading

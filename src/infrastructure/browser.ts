@@ -1,4 +1,7 @@
-export { reloadPage } from '@adrienlcp/browser'
+import { Result } from '@adrienlcp/result'
+
+export { prefersReducedMotion, reloadPage } from '@adrienlcp/browser'
+export { useScreenAwake } from '@adrienlcp/browser/react'
 
 /** Whether this browser can run the app's service worker at all. */
 export const hasServiceWorker = (): boolean => 'serviceWorker' in navigator
@@ -12,3 +15,39 @@ export const preferredLocales = (): readonly string[] => navigator.languages
  */
 export const sendsGlobalPrivacyControl = (): boolean =>
   'globalPrivacyControl' in navigator && navigator.globalPrivacyControl === true
+
+/** The browser's own save dialog. No library, no server, no account. */
+export const downloadTextFile = ({
+  name,
+  text,
+  type
+}: {
+  name: string
+  text: string
+  type: string
+}): Result<void, 'unavailable'> => {
+  try {
+    const url = URL.createObjectURL(new Blob([text], { type }))
+    const link = document.createElement('a')
+    link.href = url
+    link.download = name
+    document.body.append(link)
+    link.click()
+    link.remove()
+    URL.revokeObjectURL(url)
+
+    return Result.success()
+  } catch {
+    return Result.failure('unavailable')
+  }
+}
+
+export const readFileText = async (
+  file: File
+): Promise<Result<string, 'unreadable'>> => {
+  try {
+    return Result.success(await file.text())
+  } catch {
+    return Result.failure('unreadable')
+  }
+}

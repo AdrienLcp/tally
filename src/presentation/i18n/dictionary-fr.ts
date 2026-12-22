@@ -5,6 +5,54 @@ export const FR_DICTIONARY = defineDictionary({
   app: {
     name: 'Tally'
   },
+  backup: {
+    cancel: 'Annuler',
+    confirm: 'Remplacer',
+    damaged: 'Ce fichier de sauvegarde est abîmé.',
+    export: 'Exporter',
+    import: 'Importer',
+    notABackup: 'Ce fichier n’est pas une sauvegarde de Tally.',
+    replace: 'Remplacer tout par la sauvegarde du {day} ?',
+    storageRefused: 'Le navigateur a refusé d’enregistrer la sauvegarde.',
+    title: 'Sauvegarde',
+    unreadable: 'Ce fichier n’a pas pu être lu.'
+  },
+  common: {
+    back: 'Retour'
+  },
+  crash: {
+    reload: 'Recharger',
+    title: 'Tally s’est arrêté'
+  },
+  frame: {
+    close: 'Fin de partie',
+    correct: 'Corriger',
+    member: 'Prénom',
+    memberOf: '{side}, prénom {rank:number}',
+    newSheet: 'Nouvelle feuille',
+    rematch: 'Revanche',
+    saveFailed:
+      'Le navigateur n’enregistre plus cette feuille : elle sera perdue en quittant la page.',
+    score: 'Score',
+    sides: {
+      player: 'Joueur {number:number}',
+      team: 'Équipe {letter}'
+    },
+    start: 'Commencer',
+    startFailed: 'Le navigateur a refusé d’enregistrer la feuille.',
+    variant: 'Partie'
+  },
+  hub: {
+    newSheet: 'Nouvelle feuille',
+    resume: 'Reprendre'
+  },
+  language: {
+    label: 'Langue',
+    names: {
+      en: 'English',
+      fr: 'Français'
+    }
+  },
   legal: {
     host: {
       body: 'Le site est hébergé par :',
@@ -49,7 +97,10 @@ export const FR_DICTIONARY = defineDictionary({
       device:
         'Ce site ne dépose aucun cookie. Ce qu’il retient reste dans votre navigateur, pour ce seul site, jusqu’à ce que vous l’effaciez :',
       heading: 'Ce que ce site conserve',
+      locale: 'La langue choisie.',
+      names: 'Les prénoms saisis, pour vous les proposer à nouveau.',
       server: 'Rien vous concernant n’est conservé sur un serveur.',
+      sheets: 'Vos feuilles de score, une par partie.',
       theme: 'Le thème choisi, clair ou sombre.'
     },
     thirdParties: {
@@ -58,8 +109,49 @@ export const FR_DICTIONARY = defineDictionary({
     },
     title: 'Mentions légales et confidentialité'
   },
+  notFound: {
+    title: 'Page introuvable',
+    toHub: 'Accueil'
+  },
+  petanque: {
+    correctEnd: 'Corriger la mène {number:number}',
+    end: 'Mène {number:number}',
+    ends: defineTranslation('{count:plural}', {
+      plural: { count: { one: '{?} mène', other: '{?} mènes' } }
+    }),
+    endsTitle: 'Mènes',
+    name: 'Pétanque',
+    points: defineTranslation('{count:plural}', {
+      plural: { count: { one: '{?} point', other: '{?} points' } }
+    }),
+    pointsLabel: 'Points',
+    removeEnd: 'Retirer la mène {number:number}',
+    track: defineTranslation('{total:plural} sur {target:number}', {
+      plural: { total: { one: '{?} point', other: '{?} points' } }
+    }),
+    undo: 'Annuler',
+    variants: {
+      to11: {
+        caption: 'en 11 points',
+        label: '11 points'
+      },
+      to13: {
+        caption: 'en 13 points',
+        label: '13 points'
+      }
+    },
+    verdict: {
+      stopped: 'Partie arrêtée',
+      won: defineTranslation(
+        '{name} {people:plural} {winning:number} à {losing:number}',
+        { plural: { people: { one: 'gagne', other: 'gagnent' } } }
+      )
+    },
+    whoScores: 'Qui marque'
+  },
   shell: {
     footer: {
+      backup: 'Sauvegarde',
       credit: 'Réalisé par <author>{name}</author>',
       legal: 'Mentions légales et confidentialité',
       source: 'Code source'

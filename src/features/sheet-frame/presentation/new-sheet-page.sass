@@ -1,0 +1,43 @@
+@layer components
+  .new-sheet-page
+    display: grid
+    gap: var(--space-l)
+    grid-template-columns: minmax(0, 1fr)
+    inline-size: 100%
+    margin-inline: auto
+    max-inline-size: var(--page-width)
+    padding-block: max(var(--space-s), var(--safe-area-top)) var(--page-padding-block-end)
+    padding-inline: var(--gutter-left) var(--gutter-right)
+
+    .table-form
+      display: grid
+      gap: var(--space-xl)
+      grid-template-columns: minmax(0, 1fr)
+      justify-items: start
+
+    .table-sides
+      display: grid
+      gap: var(--space-l)
+      inline-size: 100%
+
+    .table-side
+      align-items: start
+      display: grid
+      gap: var(--space-s)
+      grid-template-columns: auto minmax(0, 1fr)
+
+      // The pawn stands level with its side's first name.
+      > .pawn
+        margin-block-start: var(--space-2xs)
+
+    // A name's own gap rides inside its fold, so a folded name takes no room at all.
+    .side-members .fold + .fold .text-field
+      padding-block-start: var(--space-xs)
+
+    .start-failed
+      background: var(--surface)
+      border-radius: var(--radius-surface)
+      padding: var(--space-m) var(--gutter)
+
+    .start
+      inline-size: 100%

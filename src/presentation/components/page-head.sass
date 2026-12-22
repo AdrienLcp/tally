@@ -1,0 +1,18 @@
+@use '../styles/typography'
+
+@layer components
+  .page-head
+    align-items: center
+    display: flex
+    gap: var(--space-2xs)
+    // The back disc's own room is not the page's: its icon stands on the gutter.
+    margin-inline-start: calc(var(--space-s) * -1)
+    min-block-size: 3rem
+
+    .page-name
+      @include typography.heading
+
+    .page-caption
+      @include typography.small
+
+      color: var(--ink-soft)

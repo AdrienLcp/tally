@@ -1,0 +1,113 @@
+@use '../../presentation/styles/focus'
+@use '../../presentation/styles/typography'
+
+@layer components
+  .hub-page
+    display: grid
+    gap: var(--space-xl)
+    grid-template-columns: minmax(0, 1fr)
+    inline-size: 100%
+    margin-inline: auto
+    max-inline-size: var(--page-width)
+    padding-block: var(--page-padding-block-start) var(--page-padding-block-end)
+    padding-inline: var(--gutter-left) var(--gutter-right)
+
+    .brand
+      align-items: center
+      display: flex
+      gap: var(--space-s)
+
+    .brand-mark
+      block-size: 2.5rem
+      inline-size: 2.5rem
+
+    .app-name
+      @include typography.title
+
+    // A panel reaches a little past the column, so what it holds stays on the column's own edge.
+    .resume-panel
+      --ring-ground: var(--surface)
+
+      background: var(--surface)
+      border-radius: var(--radius-surface)
+      display: grid
+      gap: var(--space-m)
+      margin-inline: calc(var(--space-s) * -1)
+      padding: var(--gutter) var(--space-s) var(--space-s)
+
+      > :not(.pressable)
+        padding-inline: var(--space-xs)
+
+    .resume-head
+      align-items: baseline
+      display: flex
+      gap: var(--space-s)
+      justify-content: space-between
+
+    .resume-game
+      @include typography.heading
+
+    .resume-length
+      @include typography.small
+
+      color: var(--ink-soft)
+
+    .resume-sides
+      display: grid
+      gap: var(--space-xs)
+
+      li
+        align-items: center
+        display: flex
+        gap: var(--space-s)
+
+    .resume-name
+      overflow-wrap: anywhere
+
+    .resume-total
+      @include typography.title
+
+      margin-inline-start: auto
+
+    .games-title
+      @include typography.subheading
+
+    .games
+      display: grid
+      gap: var(--space-xs) var(--space-2xs)
+      grid-template-columns: repeat(3, minmax(0, 1fr))
+      margin-block-start: var(--space-s)
+      // A game's tile is wider than its mark: the first mark stands on the column's edge all the same.
+      margin-inline: calc(var(--space-2xs) * -1)
+
+    .game
+      @include focus.ring
+      @include typography.control
+
+      align-content: start
+      border-radius: var(--radius-surface)
+      color: var(--ink)
+      cursor: pointer
+      display: grid
+      gap: var(--space-xs)
+      justify-items: center
+      min-block-size: 6.5rem
+      padding: var(--space-s) var(--space-2xs)
+      text-align: center
+      text-decoration: none
+      transition: background-color var(--transition-fast, 0s)
+
+      .mark
+        transition: scale var(--transition-fast, 0s) var(--ease-out)
+
+      &[data-hovered],
+      &[data-pressed]
+        background: var(--surface)
+
+      &[data-pressed] .mark
+        scale: 0.94
+
+    .device-choices
+      display: flex
+      flex-wrap: wrap
+      gap: var(--space-xs)

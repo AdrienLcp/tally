@@ -1,0 +1,54 @@
+@use '../styles/focus'
+@use '../styles/typography'
+
+@layer components
+  .icon-button
+    @include focus.ring
+
+    background: transparent
+    block-size: var(--target)
+    border-radius: 50%
+    color: var(--ink)
+    cursor: pointer
+    display: inline-grid
+    flex: none
+    inline-size: var(--target)
+    place-items: center
+    transition: background-color var(--transition-fast, 0s), color var(--transition-fast, 0s), scale var(--transition-fast, 0s) var(--ease-out)
+
+    svg
+      block-size: var(--icon-l)
+      inline-size: var(--icon-l)
+
+    &.soft
+      color: var(--ink-soft)
+
+    &[data-hovered]
+      background: var(--surface-strong)
+      color: var(--ink)
+
+    &[data-pressed]
+      background: var(--surface-press)
+      color: var(--ink)
+      scale: 0.92
+
+    &[data-selected]
+      background: var(--ink)
+      color: var(--ground)
+
+    &[data-disabled]
+      cursor: default
+      opacity: 0.4
+
+  .icon-tooltip
+    @include typography.small
+
+    background: var(--ink)
+    border-radius: var(--radius-pill)
+    color: var(--ground)
+    padding: var(--space-2xs) var(--space-s)
+    transition: opacity var(--transition-fast, 0s)
+
+    &[data-entering],
+    &[data-exiting]
+      opacity: 0

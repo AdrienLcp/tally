@@ -2,6 +2,9 @@ import type React from 'react'
 import { useId } from 'react'
 
 import { ANALYTICS_OPT_OUT_KEY } from '@/infrastructure/storage/analytics-opt-out-storage'
+import { LOCALE_KEY } from '@/infrastructure/storage/locale-storage'
+import { KNOWN_NAMES_KEY } from '@/infrastructure/storage/names-storage'
+import { SHEET_KEY_PREFIX } from '@/infrastructure/storage/sheet-storage'
 import { Main } from '@/presentation/components/main'
 import { TextLink } from '@/presentation/components/text-link'
 import { useI18n } from '@/presentation/i18n/i18n-context'
@@ -87,6 +90,18 @@ export const LegalPage: React.FC = () => {
               <code>{THEME_STORAGE_KEY}</code>
             </dt>
             <dd>{translate('legal.storage.theme')}</dd>
+            <dt>
+              <code>{LOCALE_KEY}</code>
+            </dt>
+            <dd>{translate('legal.storage.locale')}</dd>
+            <dt>
+              <code>{`${SHEET_KEY_PREFIX}…`}</code>
+            </dt>
+            <dd>{translate('legal.storage.sheets')}</dd>
+            <dt>
+              <code>{KNOWN_NAMES_KEY}</code>
+            </dt>
+            <dd>{translate('legal.storage.names')}</dd>
             <dt>
               <code>{ANALYTICS_OPT_OUT_KEY}</code>
             </dt>

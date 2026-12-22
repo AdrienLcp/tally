@@ -12,7 +12,7 @@ Steps run in order: each one ends deployed and seen on a phone.
 | 01  | Bootstrap          | Root app from toolkit's templates, PWA, CI, Pages on `tally.adrienlcp.com`                      | done 2026-12-22                      |
 | 02  | Finger draw proof  | A bare touch page online: how many fingers a real iPhone and a real Android report              | done 2026-12-22                      |
 | 03  | Design direction   | Full example pages per direction (hub, sheets, the draw), Adrien picks, the pick enters the app | online 2026-12-22, to see on a phone |
-| 04  | Frame and pétanque | Registry, hub, sides, the log and its corrections, save and resume, backup — on pétanque        | to do                                |
+| 04  | Frame and pétanque | Registry, hub, sides, the log and its corrections, save and resume, backup — on pétanque        | built 2026-12-22, to ship and play   |
 | 05  | The draw           | Who starts, who deals, teams, order — by fingers or by names, alone or from a sheet             | to do                                |
 | 06  | Finnish skittles   | Exactly 50, back to 25 beyond, three misses in a row                                            | to do                                |
 | 07  | Yams               | The single 13-line column, cells filled in any order, the upper bonus                           | to do                                |

@@ -1,9 +1,10 @@
 @use '../../presentation/styles/typography'
 
 @layer components
-  .home-page
+  .route-error
+    align-content: start
     display: grid
-    gap: var(--space-l)
+    gap: var(--space-m)
     inline-size: 100%
     justify-items: start
     margin-inline: auto
@@ -11,10 +12,9 @@
     padding-block: var(--page-padding-block-start) var(--page-padding-block-end)
     padding-inline: var(--gutter-left) var(--gutter-right)
 
-    .brand
-      align-items: center
-      display: flex
-      gap: var(--space-s)
-
-    .app-name
+    .route-error-title
       @include typography.title
+
+    code
+      color: var(--ink-soft)
+      overflow-wrap: anywhere

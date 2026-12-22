@@ -1,5 +1,5 @@
 import type React from 'react'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, ViewTransition } from 'react'
 import {
   type NavigateOptions,
   Outlet,
@@ -12,6 +12,8 @@ import {
 import { AppShell } from '@/presentation/app-shell'
 import { focusMain } from '@/presentation/components/main'
 import { RouterProvider } from '@/presentation/components/router-provider'
+
+import { ignoreSupersededNavigation } from './navigation'
 
 declare module 'react-aria-components' {
   interface RouterConfig {
@@ -30,18 +32,6 @@ const useRouterHref = (href: string): string => {
 
 const hrefResolution = { useHref: useRouterHref }
 
-/**
- * A navigation superseded by the next one rejects with `AbortError`:
- * expected control flow, not a failure.
- */
-const ignoreSupersededNavigation = (error: unknown): void => {
-  if (error instanceof Error && error.name === 'AbortError') {
-    return
-  }
-
-  throw error
-}
-
 const useFocusMainOnNavigation = (): void => {
   const { pathname } = useLocation()
   const previousPathname = useRef(pathname)
@@ -58,6 +48,7 @@ const useFocusMainOnNavigation = (): void => {
 
 export const RootRoute: React.FC = () => {
   const navigate = useNavigate()
+  const { pathname } = useLocation()
   useFocusMainOnNavigation()
 
   return (
@@ -70,7 +61,10 @@ export const RootRoute: React.FC = () => {
       {...hrefResolution}
     >
       <AppShell>
-        <Outlet />
+        {/* Keyed on the address: unkeyed, it also fires on the first load and on every router update in between. */}
+        <ViewTransition default='none' enter='auto' exit='auto' key={pathname}>
+          <Outlet />
+        </ViewTransition>
       </AppShell>
       <ScrollRestoration />
     </RouterProvider>

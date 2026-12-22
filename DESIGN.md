@@ -103,11 +103,12 @@ components:
 # Design System: Tally
 
 The tokens live in `src/presentation/styles/_tokens.sass`; this file says how
-to use them. The app holds the foundation only — tokens, voices, the theme
-switch, the icons; every game screen is still to build, from the example
-pages under `.impeccable/directions/pions/` (`pnpm directions`, then
-`http://127.0.0.1:5542/`). Those nine pages are the reference: a screen that
-differs from them is a decision, written here.
+to use them. The app holds the hub, the table of a new sheet, the pétanque
+sheet and its result, and the backup page; every other game screen is still
+to build, from the example pages under `.impeccable/directions/pions/`
+(`pnpm directions`, then `http://127.0.0.1:5542/`). Those nine pages are the
+reference: a screen that differs from them is a decision, written here
+(_Where the app differs from the example pages_).
 
 ## Overview
 
@@ -180,12 +181,12 @@ no tabular figures, Golos Text and Figtree for reading flatter.
 
 Four weights, each with its job, each a voice in `_typography.sass`:
 
-| Weight | Voice                    | Where                                               |
-| ------ | ------------------------ | --------------------------------------------------- |
-| 400    | `body`, `prose`, `small` | running text, a footer                              |
-| 500    | `control`                | the word pressed: a segment                         |
-| 600    | `label`                  | a control's name beside it; a pill, a key           |
-| 700    | `title`, `heading`       | a page's name, a section, a total, a pawn's initial |
+| Weight | Voice                                                | Where                                                                            |
+| ------ | ---------------------------------------------------- | -------------------------------------------------------------------------------- |
+| 400    | `body`, `prose`, `small`                             | running text, a footer                                                           |
+| 500    | `control`                                            | the word pressed: a segment, a small pill                                        |
+| 600    | `label`, `side-name`                                 | a pill, a key; a side's name beside its pawn                                     |
+| 700    | `title`, `heading`, `subheading`, `total`, `initial` | a page's name, a section, a block's name at body size, a total, a pawn's initial |
 
 The scale, in rem. The app declares the steps it uses; a screen that needs
 another takes it from here:
@@ -262,16 +263,50 @@ the three.
   (`_page-motion.sass`, `theme-switch.tsx`). Measured in Chromium at
   390 × 844: the disc goes from 0 to 1266 px in 530 ms.
 
-Still to name when their screens are built: how a sheet opens from the hub
-and closes back to it, and how the draw's result arrives.
+- **A page changes** with a cross-fade (`<ViewTransition>`, keyed by the
+  address); so does a sheet between its played and its ended view, and the
+  whole page when the language changes.
+- **The track** lights the pips just won one after the other, 45 ms apart.
+- **The entry and the result** take each other's place by folding
+  (`Fold`, `grid-template-rows` between `1fr` and `0fr`); a name's field
+  on a new sheet unfolds the same way once the one before it is filled.
+- **A row taken back** fades, then folds, by keyframes rather than a
+  transition: an end taken back while it is still arriving leaves all the
+  same.
+
+Still to name when its screen is built: how the draw's result arrives.
 
 ## Components
 
 ### In the app
 
-- **Brand mark** (`features/home/brand-mark.tsx`) — the five of a die, each
+- **Brand mark** (`features/hub/brand-mark.tsx`) — the five of a die, each
   pip a pawn: red, blue, yellow, green, violet. Beside « Tally » on the hub,
-  2.5 rem.
+  2.5 rem. A game's mark on the hub is drawn the same way (`Mark`,
+  `presentation/components/mark.tsx`): pétanque is two boules and the jack.
+- **Pawn** (`pawn.tsx`) — the disc with an initial, in 2, 2.5 and 3.5 rem
+  (3.125 rem inside a pick). `[data-pawn-colour]` also colours whatever
+  holds it: a side's track, the keys of the side picked. Chosen, it wears a
+  ring on the ground of its holder (`--ring-ground`).
+- **Die**, **die face** (`die.tsx`) — the pips alone inside a key; a ringed
+  face where a count is read.
+- **Pill** (`button.tsx`, `link.tsx`, `pressable.sass`) — one look for a
+  button and a link: `pill`, `primary` (the ink; pressed or hovered, the
+  ink mixed with 14 % of the ground), `small` (44 px, in a block's head),
+  `quiet` (an underlined word).
+- **Icon button** (`icon-button.tsx`) — a 44 px disc with an icon, its
+  `aria-label` and a tooltip; as a toggle it fills with the ink when on.
+- **Fold** (`fold.tsx`) — what opens and closes by its height, inert while
+  closed.
+- **Text field** (`text-field.tsx`) — a pill on `--surface-strong`, named by
+  its `aria-label`, with the placeholder as its only visible word.
+- **Page head** (`page-head.tsx`) — the way back, the page's name, a
+  caption under it on a sheet (« en 13 points »).
+- **Scoreboard**, **end entry**, **ends log** (`features/petanque/presentation/`)
+  — a side's pawn, name, total and track; two pawns to pick and six pip
+  keys; the ends, the latest first, each with its two icon buttons.
+- **Language switch** (`presentation/language-switch.tsx`) — the segmented
+  choice over « Français », « English ».
 - **Segmented choice** (`presentation/components/segmented-choice.tsx`) — one
   answer among a few, in a pill: a `RadioGroup`. The bed is
   `--surface-strong`, the chosen segment is filled with the ink. It carries
@@ -286,16 +321,29 @@ and closes back to it, and how the draw's result arrives.
 
 ### To build, from the example pages
 
-| Piece       | Page to read                    | What it is                                                                                |
-| ----------- | ------------------------------- | ----------------------------------------------------------------------------------------- |
-| Pawn        | every page                      | the disc with an initial; ringed when chosen                                              |
-| Die face    | `petanque.html`, `yams.html`    | a ringed face with its pips, read                                                         |
-| Pip key     | `petanque.html`                 | six round filled keys showing pips; each also carries its number for assistive technology |
-| Track       | `petanque.html`, `end.html`     | 13 pips under a side, lit up to its total                                                 |
-| Pill        | `end.html`                      | a text button, a verb of one or two words; primary in the ink                             |
-| Icon button | `petanque.html`                 | correct, take back, back: an icon alone with its `aria-label` and tooltip                 |
-| Dock        | `yams.html`                     | the offered values, stuck to the bottom                                                   |
-| Fingers     | `draw.html`, `draw-result.html` | each fingertip a pawn, the drawn one standing out; five at most, an iPhone's limit        |
+| Piece   | Page to read                    | What it is                                                                         |
+| ------- | ------------------------------- | ---------------------------------------------------------------------------------- |
+| Dock    | `yams.html`                     | the offered values, stuck to the bottom                                            |
+| Fingers | `draw.html`, `draw-result.html` | each fingertip a pawn, the drawn one standing out; five at most, an iPhone's limit |
+
+### Where the app differs from the example pages
+
+- **The table of a new sheet** has no example page. Under the game's name:
+  the variants as a segmented choice (« 13 points », « 11 points »), then
+  each side's pawn beside its names' fields, a field unfolding once the one
+  before it is filled, and one primary pill, « Commencer ». No name is
+  asked for: an unnamed team is « Équipe A ».
+- **The backup page** has none either: two pills, « Exporter » and
+  « Importer »; a file picked unfolds a panel that names the backup's day
+  and asks before replacing.
+- **The hub** shows one panel per sheet still played, not one; the theme and
+  the language sit under the games.
+- **The result** shows no duration (« 48 minutes » on `end.html`): a game
+  left over lunch would read as three hours.
+- **« Fin de partie »** stays under every played sheet, as a quiet word: a
+  table may stop before the score decides, and the result then says
+  « Partie arrêtée ».
+- **`--text-2xl`** is not declared: the result is set in `title`.
 
 ## App icon
 

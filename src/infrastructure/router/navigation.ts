@@ -1,4 +1,5 @@
 export const paths = {
   home: '/',
-  legal: '/legal'
+  legal: '/legal',
+  touchLab: '/lab/touch'
 } as const

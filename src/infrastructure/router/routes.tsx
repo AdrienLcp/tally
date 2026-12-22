@@ -12,6 +12,10 @@ const pageFor = {
   }),
   [paths.legal]: async () => ({
     Component: (await import('@/features/legal/legal-page')).LegalPage
+  }),
+  [paths.touchLab]: async () => ({
+    Component: (await import('@/features/touch-lab/touch-lab-page'))
+      .TouchLabPage
   })
 } satisfies Record<RoutedPath, RouteObject['lazy']>
 

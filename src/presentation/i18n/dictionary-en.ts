@@ -69,5 +69,17 @@ export default defineDictionary({
       source: 'Source code'
     },
     skipLink: 'Skip to content'
+  },
+  touchLab: {
+    announced: 'Touch points the browser announces',
+    highest: 'Highest this try',
+    hint: 'Rest fingers here, one at a time, and keep them down.',
+    now: 'Fingers down',
+    opened: {
+      installed: 'Opened installed',
+      tab: 'Opened in the browser'
+    },
+    takenAway: 'Taken away by the system',
+    title: 'Multi-touch measure'
   }
 })

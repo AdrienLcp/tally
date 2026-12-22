@@ -6,8 +6,11 @@ What is planned, before the first line of code: each step of
 ## No server, nothing to pay
 
 Everything is computed and kept on the device. The app is static files on
-Cloudflare Pages, served at `tally.adrienlcp.com`, deployed from `main` by
-GitHub Actions — Pastime's flow (`C:/git/pastime/docs/architecture.md`).
+Cloudflare Pages (free), served at `tally.adrienlcp.com`, deployed from `main`
+by GitHub Actions (`docs/operations/`). The Pages project is `tally`, its own
+host `tally-2gh.pages.dev` (kept out of search engines by `public/_headers`);
+the custom domain is a proxied CNAME to it. Unknown paths answer 200 with the
+app.
 
 ## Layout
 
@@ -80,9 +83,17 @@ The backup file carries every `tally.*` entry. Reference:
 
 ## PWA
 
-Installable, offline after the first visit, a new version swapped in at a
-moment of rest, never over a sheet being filled
-(`C:/git/toolkit/conventions/pwa.md`). The screen stays awake while a sheet
-is open (`useScreenAwake`, `@adrienlcp/browser`).
+Installable and offline after the first visit: the service worker
+(`src/service-worker/`) precaches the whole build and answers every address
+with the app. A new version is swapped in on its own at a moment of rest —
+before the first touch, or on a screen that calls `useUpdateAtRest`
+(`infrastructure/pwa/app-update.ts`), the home page today — never over a
+sheet being filled. The manifest is a typed module with its test; the icons
+are placeholders until step 03, rendered by `pnpm icons`. The screen will
+stay awake while a sheet is open (`useScreenAwake`, `@adrienlcp/browser`).
+
+The worker is checked on the deployed site in Playwright's Chromium
+(`C:/git/toolkit/conventions/pwa.md`): the Claude desktop browser pane
+registers none.
 
 Dev port: **5540** (`strictPort`); the preview of the built app on 5541.

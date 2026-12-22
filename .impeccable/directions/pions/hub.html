@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fcfaf6">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1223">
+    <title>Tally</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <script src="../theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="page">
+      <header class="brand">
+        <svg class="mark mark--s" viewBox="0 0 48 48" aria-hidden="true">
+          <circle class="c-red" cx="10.5" cy="10.5" r="6.5"/>
+          <circle class="c-blue" cx="37.5" cy="10.5" r="6.5"/>
+          <circle class="c-yellow" cx="24" cy="24" r="6.5"/>
+          <circle class="c-green" cx="10.5" cy="37.5" r="6.5"/>
+          <circle class="c-violet" cx="37.5" cy="37.5" r="6.5"/>
+        </svg>
+        <h1>Tally</h1>
+      </header>
+
+      <main class="stack">
+        <section class="resume" aria-labelledby="resume-title">
+          <div class="resume__head">
+            <h2 id="resume-title">Pétanque</h2>
+            <p>9 mènes</p>
+          </div>
+          <ul class="resume__sides">
+            <li>
+              <span class="pawn" data-pawn="red" aria-hidden="true">A</span>
+              Mamie&nbsp;Jo &amp; Léa
+              <b>9</b>
+            </li>
+            <li>
+              <span class="pawn" data-pawn="blue" aria-hidden="true">B</span>
+              Marc &amp; Hugo
+              <b>7</b>
+            </li>
+          </ul>
+          <a class="pill pill--primary pill--wide" href="petanque.html">
+            Reprendre
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </section>
+
+        <section id="nouvelle" aria-labelledby="new-title">
+          <h2 id="new-title">Nouvelle feuille</h2>
+          <ul class="games">
+            <li>
+              <a class="game" href="petanque.html">
+                <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+                  <circle class="c-red" cx="13.5" cy="31.5" r="11"/>
+                  <circle class="c-blue" cx="34.5" cy="15" r="11"/>
+                  <circle class="c-yellow" cx="37.5" cy="38.5" r="4.5"/>
+                </svg>
+                Pétanque
+              </a>
+            </li>
+            <li>
+              <a class="game" href="#nouvelle">
+                <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+                  <g class="c-yellow" style="stroke-width: 1.25">
+                    <circle cx="14.4" cy="10" r="3.9"/><circle cx="24" cy="10" r="3.9"/><circle cx="33.6" cy="10" r="3.9"/>
+                    <circle cx="9.6" cy="19" r="3.9"/><circle cx="19.2" cy="19" r="3.9"/><circle cx="28.8" cy="19" r="3.9"/><circle cx="38.4" cy="19" r="3.9"/>
+                    <circle cx="14.4" cy="28" r="3.9"/><circle cx="24" cy="28" r="3.9"/><circle cx="33.6" cy="28" r="3.9"/>
+                    <circle cx="19.2" cy="37" r="3.9"/><circle cx="28.8" cy="37" r="3.9"/>
+                  </g>
+                </svg>
+                Quilles finlandaises
+              </a>
+            </li>
+            <li>
+              <a class="game" href="yams.html">
+                <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+                  <circle class="c-violet" cx="24" cy="24" r="20"/>
+                  <g class="c-pip">
+                    <circle cx="15.5" cy="15.5" r="3.4"/><circle cx="32.5" cy="15.5" r="3.4"/>
+                    <circle cx="24" cy="24" r="3.4"/>
+                    <circle cx="15.5" cy="32.5" r="3.4"/><circle cx="32.5" cy="32.5" r="3.4"/>
+                  </g>
+                </svg>
+                Yams
+              </a>
+            </li>
+            <li>
+              <a class="game" href="#nouvelle">
+                <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+                  <circle class="c-red" cx="24" cy="9.5" r="7.5"/>
+                  <circle class="c-blue" cx="38.5" cy="24" r="7.5"/>
+                  <circle class="c-red" cx="24" cy="38.5" r="7.5"/>
+                  <circle class="c-blue" cx="9.5" cy="24" r="7.5"/>
+                </svg>
+                Belote
+              </a>
+            </li>
+            <li>
+              <a class="game" href="#nouvelle">
+                <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+                  <circle class="c-green" cx="24" cy="9.5" r="7.5"/>
+                  <circle class="c-yellow" cx="38.5" cy="24" r="7.5"/>
+                  <circle class="c-green" cx="24" cy="38.5" r="7.5"/>
+                  <circle class="c-yellow" cx="9.5" cy="24" r="7.5"/>
+                  <circle class="c-ink" cx="24" cy="24" r="4"/>
+                </svg>
+                Coinche
+              </a>
+            </li>
+            <li>
+              <a class="game" href="tarot-entry.html">
+                <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+                  <circle class="c-red" cx="24" cy="9" r="6.5"/>
+                  <circle class="c-blue" cx="38.7" cy="19.7" r="6.5"/>
+                  <circle class="c-yellow" cx="33.1" cy="37" r="6.5"/>
+                  <circle class="c-green" cx="14.9" cy="37" r="6.5"/>
+                  <circle class="c-violet" cx="9.3" cy="19.7" r="6.5"/>
+                </svg>
+                Tarot
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <a class="draw-link" href="draw.html">
+          <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+            <circle class="c-red" cx="10" cy="14" r="4.5"/>
+            <circle class="c-ring" cx="34" cy="12" r="9.5"/>
+            <circle class="c-blue" cx="34" cy="12" r="5"/>
+            <circle class="c-yellow" cx="41" cy="33" r="4.5"/>
+            <circle class="c-green" cx="22" cy="41" r="4.5"/>
+            <circle class="c-violet" cx="7" cy="33" r="4.5"/>
+          </svg>
+          Tirage au sort
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </main>
+
+      <footer class="foot">
+        <div class="foot__row">
+          <div class="segmented" role="group" aria-label="Thème">
+            <button type="button" data-theme-set="system">Système</button>
+            <button type="button" data-theme-set="light">Clair</button>
+            <button type="button" data-theme-set="dark">Sombre</button>
+          </div>
+          <div class="segmented" role="group" aria-label="Langue">
+            <button type="button" aria-pressed="true">Français</button>
+            <button type="button" aria-pressed="false" lang="en">English</button>
+          </div>
+        </div>
+        <nav aria-label="Tally">
+          <a class="link" href="#">Sauvegarde</a>
+          <a class="link" href="#">Mentions légales</a>
+          <a class="link" href="icon.html">Icône</a>
+        </nav>
+      </footer>
+    </div>
+  </body>
+</html>

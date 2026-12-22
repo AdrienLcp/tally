@@ -1,0 +1,21 @@
+// Side-effect: how the whole page changes, loaded once from globals.sass. The
+// reduced-motion sheet of @adrienlcp/styles stills it: the page still changes,
+// unmoved.
+
+$disc-ease: cubic-bezier(0.55, 0, 0.35, 1)
+
+// The theme changed: the other scheme opens over the whole screen as a disc
+// growing from the segment pressed (`theme-switch.tsx`), the old one held
+// still under it.
+html[data-theme-turns]::view-transition-old(root)
+  animation: none
+
+html[data-theme-turns]::view-transition-new(root)
+  animation: open-from-press calc(var(--transition-slow, 0s) * 2) $disc-ease both
+
+@keyframes open-from-press
+  from
+    clip-path: circle(0 at var(--press-x, 50%) var(--press-y, 50%))
+
+  to
+    clip-path: circle(150vmax at var(--press-x, 50%) var(--press-y, 50%))

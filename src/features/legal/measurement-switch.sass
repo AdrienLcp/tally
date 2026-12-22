@@ -2,15 +2,16 @@
 
 @layer components
   .measurement-switch
-    border: var(--hairline)
+    background: var(--surface)
+    border-radius: var(--radius-surface)
     display: grid
     gap: var(--space-xs)
-    padding: var(--space-s) var(--space-m) var(--space-m)
+    padding: var(--space-s) var(--space-l) var(--space-m)
 
     .measurement-note
       @include typography.small
 
-      color: var(--ink-muted)
+      color: var(--ink-soft)
 
       &.failed
         color: var(--ink)

@@ -1,11 +1,12 @@
 {
   "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
-  "ignorePaths": ["dist", "node_modules", "pnpm-lock.yaml"],
+  "ignorePaths": [".impeccable", "dist", "node_modules", "pnpm-lock.yaml"],
   "import": ["@cspell/dict-fr-fr/cspell-ext.json"],
   "language": "en,en-GB,fr",
   "version": "0.2",
   "words": [
     "adrienlcp",
+    "bezier",
     "biomejs",
     "bitwarden",
     "BITWARDENCLI",
@@ -16,11 +17,14 @@
     "esbuild",
     "esnext",
     "FFPJP",
+    "Figtree",
     "FIPJP",
     "focusables",
+    "Golos",
     "IHDR",
     "Lacourpaille",
     "LCEN",
+    "Lexend",
     "linecap",
     "Mölkky",
     "noindex",
@@ -33,7 +37,10 @@
     "precaches",
     "precaching",
     "RGPD",
+    "rubik",
     "surcoinche",
-    "surcoinched"
+    "surcoinched",
+    "tnum",
+    "vmax"
   ]
 }

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Tally</title>
+  <rect width="512" height="512" fill="#181c39"/>
+  <circle cx="158" cy="158" r="58" fill="#c9302d"/>
+  <circle cx="158" cy="158" r="45" fill="#ff655a"/>
+  <circle cx="354" cy="158" r="58" fill="#2d74ca"/>
+  <circle cx="354" cy="158" r="45" fill="#59aaf8"/>
+  <circle cx="256" cy="256" r="58" fill="#c69612"/>
+  <circle cx="256" cy="256" r="45" fill="#fbd530"/>
+  <circle cx="158" cy="354" r="58" fill="#25984d"/>
+  <circle cx="158" cy="354" r="45" fill="#53d277"/>
+  <circle cx="354" cy="354" r="58" fill="#8f57c6"/>
+  <circle cx="354" cy="354" r="45" fill="#bf8bf7"/>
+</svg>

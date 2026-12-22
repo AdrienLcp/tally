@@ -1,9 +1,14 @@
+// Side-effect: loaded once, from main.tsx — the reset, the fonts, the tokens, the base.
+
 @use '@adrienlcp/styles/reset.css'
 @use '@adrienlcp/styles/reduced-motion.css'
 @use '@adrienlcp/theme-preference/color-scheme.css'
+@use './fonts'
 @use './focus'
 @use './layout'
+@use './page-motion'
 @use './tokens'
+@use './typography'
 
 @layer base
   // The ground is painted here and not on the body: the body is a size
@@ -16,10 +21,13 @@
 
   body
     @include layout.container(page)
+    @include typography.body
 
+    accent-color: var(--ink)
     caret-color: var(--focus)
     color: var(--ink)
-    font-size: var(--text-m)
+    // 'Rubik fallback' is Arial scaled to Rubik per weight, in _fonts.sass.
+    font-family: var(--font-body)
     font-synthesis: none
 
   #root

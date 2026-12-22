@@ -1,5 +1,6 @@
 import { resolve } from 'node:path'
 
+import { metricTwins } from '@adrienlcp/styles/metric-twins'
 import { themePreferencePlugin } from '@adrienlcp/theme-preference/vite'
 import optimizeLocales from '@react-aria/optimize-locales-plugin'
 import react from '@vitejs/plugin-react'
@@ -14,6 +15,11 @@ export default defineConfig({
   // Absolute, not './': a relative base resolves the assets of a reload on a
   // nested route against that route's folder, and every nested route breaks.
   base: '/',
+  css: {
+    // Rubik's fallback faces are written by hand in `_fonts.sass`: only their
+    // local sources are widened to the fonts a phone has in Arial's place.
+    postcss: { plugins: [metricTwins()] }
+  },
   plugins: [
     react({ compiler: { reportDiagnostics: true } }),
     {

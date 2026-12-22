@@ -18,6 +18,7 @@
   "description": "The score sheet of a game played around a table.",
   "devDependencies": {
     "@adrienlcp/biome-config": "^0.3.0",
+    "@adrienlcp/measure-font": "^0.2.2",
     "@adrienlcp/tsconfig": "^0.1.1",
     "@biomejs/biome": "2.6.10",
     "@cspell/dict-fr-fr": "^2.3.2",
@@ -54,6 +55,7 @@
     "ci:watch": "node scripts/operations/ci-watch.ts",
     "deps:upgrade": "corepack use pnpm@latest && pnpm -r up -L && biome migrate --write",
     "dev": "vite",
+    "directions": "vite preview .impeccable/directions --outDir . --host 127.0.0.1 --port 5542 --strictPort",
     "hosting:create": "node scripts/operations/create-hosting.ts",
     "icons": "node scripts/icons/render.mjs",
     "lighthouse": "node scripts/lighthouse.ts",

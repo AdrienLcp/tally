@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <style>
-    rect { fill: #1b1b1b }
-    @media (prefers-color-scheme: dark) { rect { fill: #eeeeee } }
-  </style>
-  <rect height="32" rx="8" width="32" />
+  <rect fill="#181c39" height="32" rx="7" width="32" />
+  <circle cx="9" cy="9" fill="#ff655a" r="4.5" />
+  <circle cx="23" cy="9" fill="#59aaf8" r="4.5" />
+  <circle cx="16" cy="16" fill="#fbd530" r="4.5" />
+  <circle cx="9" cy="23" fill="#53d277" r="4.5" />
+  <circle cx="23" cy="23" fill="#bf8bf7" r="4.5" />
 </svg>

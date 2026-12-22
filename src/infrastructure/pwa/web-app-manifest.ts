@@ -6,7 +6,7 @@ import type { ManifestOptions } from 'vite-plugin-pwa'
  * first frame. No `@/` import, so `vite.config.ts` can load it.
  */
 export const webAppManifest: Partial<ManifestOptions> = {
-  background_color: '#ffffff',
+  background_color: '#fcfaf6',
   categories: ['games', 'utilities'],
   description:
     'La feuille de score des jeux qu’on joue autour d’une table, sans compte, hors ligne.',
@@ -38,5 +38,5 @@ export const webAppManifest: Partial<ManifestOptions> = {
   scope: '/',
   short_name: 'Tally',
   start_url: '/',
-  theme_color: '#ffffff'
+  theme_color: '#fcfaf6'
 }

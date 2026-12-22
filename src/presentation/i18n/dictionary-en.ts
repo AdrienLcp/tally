@@ -4,9 +4,6 @@ export default defineDictionary({
   app: {
     name: 'Tally'
   },
-  home: {
-    tagline: 'The score sheet of the games played around a table.'
-  },
   legal: {
     host: {
       body: 'The site is hosted by:',
@@ -69,6 +66,12 @@ export default defineDictionary({
       source: 'Source code'
     },
     skipLink: 'Skip to content'
+  },
+  theme: {
+    dark: 'Dark',
+    label: 'Theme',
+    light: 'Light',
+    system: 'System'
   },
   touchLab: {
     announced: 'Touch points the browser announces',

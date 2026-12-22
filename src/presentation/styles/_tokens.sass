@@ -1,25 +1,44 @@
-@use '@adrienlcp/styles/sizes'
-@use '@adrienlcp/styles/tokens'
+// Side-effect: the :root tokens, loaded once from globals.sass. DESIGN.md says
+// what each one is for.
 
-@use './layout'
+@use '@adrienlcp/styles/tokens'
 
 @layer tokens
   :root
     @include tokens.defaults
 
-    --ground: light-dark(oklch(100% 0 0), oklch(0% 0 0))
-    --ink: light-dark(oklch(20% 0 0), oklch(95% 0 0))
-    --ink-muted: light-dark(oklch(45% 0 0), oklch(72% 0 0))
-    --focus: light-dark(oklch(50% 0.2 260), oklch(75% 0.15 260))
-    --rule: light-dark(oklch(85% 0 0), oklch(30% 0 0))
-    --rule-strong: light-dark(oklch(60% 0 0), oklch(55% 0 0))
-    --selection: light-dark(oklch(88% 0.06 260), oklch(35% 0.08 260))
+    --ground: light-dark(oklch(98.5% 0.006 85), oklch(19% 0.035 275))
+    --surface: light-dark(oklch(95.7% 0.011 85), oklch(23.5% 0.042 275))
+    --surface-strong: light-dark(oklch(92.5% 0.014 85), oklch(29.5% 0.048 275))
+    --surface-press: light-dark(oklch(88.5% 0.017 85), oklch(35% 0.052 275))
+    --ink: light-dark(oklch(24% 0.055 275), oklch(95% 0.012 85))
+    --ink-soft: light-dark(oklch(46% 0.045 275), oklch(77% 0.03 275))
+    --rule: light-dark(oklch(79% 0.02 85), oklch(42% 0.05 275))
+    --rule-strong: light-dark(oklch(58% 0.04 275), oklch(62% 0.045 275))
+    --focus: light-dark(oklch(24% 0.055 275), oklch(95% 0.012 85))
+    --selection: light-dark(oklch(90% 0.13 95), oklch(42% 0.085 95))
 
-    --text-s: 0.875rem
-    --text-m: 1rem
-    --text-l: 1.25rem
-    --text-title: #{sizes.fluid(2rem, 3rem)}
+    --red: light-dark(oklch(57% 0.21 27), oklch(70% 0.19 27))
+    --red-rim: light-dark(oklch(45% 0.175 27), oklch(55% 0.19 27))
+    --blue: light-dark(oklch(53% 0.17 258), oklch(72% 0.14 250))
+    --blue-rim: light-dark(oklch(41% 0.15 262), oklch(56% 0.15 255))
+    --yellow: light-dark(oklch(87% 0.17 95), oklch(88% 0.17 95))
+    --yellow-rim: light-dark(oklch(60% 0.12 80), oklch(70% 0.14 85))
+    --green: light-dark(oklch(52.5% 0.14 150), oklch(77% 0.17 150))
+    --green-rim: light-dark(oklch(42% 0.105 152), oklch(60% 0.15 150))
+    --violet: light-dark(oklch(52% 0.19 305), oklch(73% 0.16 305))
+    --violet-rim: light-dark(oklch(40% 0.16 305), oklch(57% 0.17 305))
+    --on-pawn: light-dark(oklch(99% 0.005 85), oklch(19% 0.035 275))
+    --on-yellow: light-dark(oklch(24% 0.055 275), oklch(19% 0.035 275))
 
+    --font-body: 'Rubik', 'Rubik fallback', system-ui, sans-serif
+
+    --text-s: 0.9375rem
+    --text-m: 1.0625rem
+    --text-l: 1.3125rem
+    --text-xl: 1.75rem
+
+    --space-2xs: 0.25rem
     --space-xs: 0.5rem
     --space-s: 0.75rem
     --space-m: 1rem
@@ -27,13 +46,16 @@
     --space-2xl: 3rem
 
     --radius-pill: 999px
+    --radius-surface: 28px
 
-    --gutter: var(--space-l)
+    --transition-fast: 120ms
+    --transition-base: 200ms
+    --transition-slow: 260ms
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1)
+
+    --gutter: 1.25rem
+    --page-width: 30rem
     --page-padding: var(--space-l)
     --page-padding-block-start: max(var(--page-padding), var(--safe-area-top))
     --page-padding-block-end: max(var(--page-padding), var(--safe-area-bottom))
     --header-height: 0rem
-
-    @include layout.wide
-      --gutter: var(--space-2xl)
-      --page-padding: var(--space-2xl)

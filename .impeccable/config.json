@@ -1,0 +1,80 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          ".impeccable/directions/pions/**"
+        ],
+        "createdAt": "2026-12-22T15:12:30.747Z",
+        "reason": "User asked for this direction to be designed without impeccable; its warm white ground is the direction's own brief, set against five saturated pawn colours"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/directions/pions/draw-result.html"
+        ],
+        "createdAt": "2026-12-22T15:12:45.334Z",
+        "reason": "Agent: the flagged box is the draw's touch surface; its one line of text is centred in it, far from every edge (seen in the capture)"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          ".impeccable/directions/index.html"
+        ],
+        "createdAt": "2026-12-22T15:49:39.436Z",
+        "reason": "Agent: the index only lists the example pages, in neutral system colours on purpose; it is a tool page, not a Tally screen"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "*",
+        "files": [
+          ".impeccable/directions/index.html"
+        ],
+        "createdAt": "2026-12-22T15:49:40.508Z",
+        "reason": "Agent: the index only lists the example pages, in neutral system colours on purpose; it is a tool page, not a Tally screen"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "*",
+        "files": [
+          ".impeccable/directions/index.html"
+        ],
+        "createdAt": "2026-12-22T15:49:42.099Z",
+        "reason": "Agent: the index only lists the example pages, in neutral system colours on purpose; it is a tool page, not a Tally screen"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "oklch(19% 0.035 275)",
+        "files": [
+          ".impeccable/directions/pions/**"
+        ],
+        "createdAt": "2026-12-22T15:49:43.301Z",
+        "reason": "Agent: DESIGN.md's ground at night (the dark half of its light-dark value), written as a literal behind the icon specimen shown on a dark screen"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgb(15, 18, 35)",
+        "files": [
+          ".impeccable/directions/pions/**"
+        ],
+        "createdAt": "2026-12-22T15:49:44.445Z",
+        "reason": "Agent: DESIGN.md's ground at night (the dark half of its light-dark value), written as a literal behind the icon specimen shown on a dark screen"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "0.75rem",
+        "files": [
+          ".impeccable/directions/pions/**"
+        ],
+        "createdAt": "2026-12-22T15:49:45.401Z",
+        "reason": "Agent: the captions under the icon specimens on icon.html, a page that documents the icon and is not an app screen"
+      }
+    ]
+  }
+}

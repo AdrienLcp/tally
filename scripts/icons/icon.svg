@@ -1,8 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- A placeholder until the design direction step: five, as a table tallies it. -->
-  <rect fill="#1b1b1b" height="512" rx="112" width="512" />
-  <g fill="none" stroke="#eeeeee" stroke-linecap="round" stroke-width="28">
-    <path d="M160 150v212M224 150v212M288 150v212M352 150v212" />
-    <path d="M116 330 396 182" />
-  </g>
+  <!-- The five of a die, each pip a pawn of the box: its rim, then its head. -->
+  <rect fill="#181c39" height="512" rx="112" width="512" />
+  <circle cx="148" cy="148" fill="#c9302d" r="64" />
+  <circle cx="148" cy="148" fill="#ff655a" r="50" />
+  <circle cx="364" cy="148" fill="#2d74ca" r="64" />
+  <circle cx="364" cy="148" fill="#59aaf8" r="50" />
+  <circle cx="256" cy="256" fill="#c69612" r="64" />
+  <circle cx="256" cy="256" fill="#fbd530" r="50" />
+  <circle cx="148" cy="364" fill="#25984d" r="64" />
+  <circle cx="148" cy="364" fill="#53d277" r="50" />
+  <circle cx="364" cy="364" fill="#8f57c6" r="64" />
+  <circle cx="364" cy="364" fill="#bf8bf7" r="50" />
 </svg>

@@ -3,12 +3,30 @@
 Goal: a visual direction Adrien picked by comparing complete example pages,
 written down as `DESIGN.md` and tokens.
 
-**Start with the `impeccable` skill**, before any markup or style;
-`PRODUCT.md` is its product record. Every direction becomes **complete
-example pages** — openable HTML, real content — that Adrien opens on his
-phone. They go through one index page served locally, one link per page, the
-index verified before it is announced (his rule on UI proposals); a page of
-choices the skill provides does not replace it.
+## Done
+
+Adrien picked **Pions** on 2026-12-22, from complete example pages opened
+through one index: everything on a games table is round, so a side is a pawn
+and a small count is the face of a die. It was drawn without the
+`impeccable` skill, at his request; the four directions set beside it (an
+oilcloth, a score pad, a transit diagram, a village poster) were removed.
+
+- Its nine pages are the reference for every later step, under
+  `.impeccable/directions/pions/`, on the table, games and words of
+  `content.md` there. `pnpm directions` serves them at
+  `http://127.0.0.1:5542/`; `node .impeccable/directions/capture.mjs pions`
+  screenshots them at phone width in both themes, and `node
+  .impeccable/directions/links.mjs` checks that every local link opens a
+  file. The draw shows five fingers: step 02 has not measured the count yet.
+- In the app: the tokens and their contrast test, the text voices, Rubik
+  self-hosted with its fallback faces, the theme switch on the home page, the
+  icons, and `DESIGN.md`. Checked in Chromium in light and dark, at 390 and
+  360 px.
+
+## Do
+
+1. Ship, and Adrien sees it on his phone.
+2. Close the step: this file goes, the index says done.
 
 ## The brief to give impeccable
 

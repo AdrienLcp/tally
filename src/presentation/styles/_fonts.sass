@@ -1,0 +1,13 @@
+// Side-effect: the @font-face rules, loaded once from globals.sass.
+//
+// Rubik, variable on weight (300–900), under the SIL Open Font License 1.1
+// (public/fonts/rubik-OFL.txt). Self-hosted, so a sheet opens with no network.
+
+@use '@adrienlcp/styles/fonts'
+
+@include fonts.font-face('Rubik', '/fonts/rubik-latin.woff2', fonts.$latin, $weight: 300 900)
+@include fonts.font-face('Rubik', '/fonts/rubik-latin-ext.woff2', fonts.$latin-ext, $weight: 300 900)
+// Rubik sets wider as it gets heavier and its digits are tabular, narrower to
+// Arial's than its letters are: a fallback face per weight the voices set,
+// with the digits scaled apart.
+@include fonts.fallback-faces('Rubik', (ascent: 0.935, descent: 0.25, cap-height: 0.7), 1.018392, $widths: (400: 0.9816, 500: 0.9491, 600: 0.9344, 700: 0.9883), $figures: (400: 0.915, 500: 0.8836, 600: 0.87, 700: 0.8543))

@@ -1,4 +1,20 @@
+@use '../../presentation/styles/typography'
+
 @layer components
   .home-page
+    display: grid
+    gap: var(--space-l)
+    inline-size: 100%
+    justify-items: start
+    margin-inline: auto
+    max-inline-size: var(--page-width)
     padding-block: var(--page-padding-block-start) var(--page-padding-block-end)
     padding-inline: var(--gutter-left) var(--gutter-right)
+
+    .brand
+      align-items: center
+      display: flex
+      gap: var(--space-s)
+
+    .app-name
+      @include typography.title

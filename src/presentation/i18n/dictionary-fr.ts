@@ -5,9 +5,6 @@ export const FR_DICTIONARY = defineDictionary({
   app: {
     name: 'Tally'
   },
-  home: {
-    tagline: 'La feuille de score des jeux qu’on joue autour d’une table.'
-  },
   legal: {
     host: {
       body: 'Le site est hébergé par :',
@@ -68,6 +65,12 @@ export const FR_DICTIONARY = defineDictionary({
       source: 'Code source'
     },
     skipLink: 'Aller au contenu'
+  },
+  theme: {
+    dark: 'Sombre',
+    label: 'Thème',
+    light: 'Clair',
+    system: 'Système'
   },
   touchLab: {
     announced: 'Contacts annoncés par le navigateur',

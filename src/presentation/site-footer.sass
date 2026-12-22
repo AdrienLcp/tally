@@ -4,11 +4,13 @@
   .site-footer
     @include typography.small
 
-    border-block-start: var(--hairline)
-    color: var(--ink-muted)
+    color: var(--ink-soft)
     display: flex
     flex-wrap: wrap
     gap: var(--space-xs) var(--space-l)
+    inline-size: 100%
     margin-block-start: auto
+    margin-inline: auto
+    max-inline-size: var(--page-width)
     padding-block: var(--space-l) max(var(--space-l), var(--safe-area-bottom))
     padding-inline: var(--gutter-left) var(--gutter-right)

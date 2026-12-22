@@ -1,0 +1,9 @@
+coverage
+dist
+lighthouse-reports
+node_modules
+
+*.tsbuildinfo
+.dev.vars
+
+.claude/settings.local.json

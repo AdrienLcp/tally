@@ -51,14 +51,14 @@ never stored.
 The contract must fit six shapes of entry, checked on paper before the frame
 is written (step 04):
 
-| Game | Sides | One entry |
-| --- | --- | --- |
-| Pétanque | two teams | an end: the team that scores, its points |
-| Finnish skittles | players or teams, two and more | a throw: the pins' score, or a miss |
-| Yams | players, one and more | a cell: a player, a line, its value — in any order |
-| Belote | two teams | a deal: the taker, the points, the belote, the capot |
-| Coinche | two teams | a deal: the contract, coinched or not, made or not |
-| Tarot | three to five players | a deal: the taker, the contract, the bouts, the points, the bonuses |
+| Game             | Sides                          | One entry                                                           |
+| ---------------- | ------------------------------ | ------------------------------------------------------------------- |
+| Pétanque         | two teams                      | an end: the team that scores, its points                            |
+| Finnish skittles | players or teams, two and more | a throw: the pins' score, or a miss                                 |
+| Yams             | players, one and more          | a cell: a player, a line, its value — in any order                  |
+| Belote           | two teams                      | a deal: the taker, the points, the belote, the capot                |
+| Coinche          | two teams                      | a deal: the contract, coinched or not, made or not                  |
+| Tarot            | three to five players          | a deal: the taker, the contract, the bouts, the points, the bonuses |
 
 ## The draw
 

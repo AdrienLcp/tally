@@ -7,16 +7,16 @@ its file; what it taught goes into `docs/architecture.md` or the game's
 
 Steps run in order: each one ends deployed and seen on a phone.
 
-| #   | Step               | In one line                                                                                   | State |
-| --- | ------------------ | --------------------------------------------------------------------------------------------- | ----- |
-| 01  | Bootstrap          | Root app from toolkit's templates, PWA, CI, Pages on `tally.adrienlcp.com`                    | to do |
-| 02  | Finger draw proof  | A bare touch page online: how many fingers a real iPhone and a real Android report            | to do |
-| 03  | Design direction   | `impeccable`: full example pages per direction (hub, sheets, the draw), Adrien picks          | to do |
-| 04  | Frame and pétanque | Registry, hub, sides, the log and its corrections, save and resume, backup — on pétanque      | to do |
-| 05  | The draw           | Who starts, who deals, teams, order — by fingers or by names, alone or from a sheet           | to do |
-| 06  | Finnish skittles   | Exactly 50, back to 25 beyond, three misses in a row                                          | to do |
-| 07  | Yams               | The single 13-line column, cells filled in any order, the upper bonus                         | to do |
-| 08  | Belote             | Deals between two teams: the taker, the belote, the capot, a failed take                      | to do |
-| 09  | Coinche            | Contracts, coinche and surcoinche, the scoring a table chooses                                | to do |
-| 10  | Tarot              | Three, four and five players: contract, bouts, petit au bout, handfuls, slam, a zero sum      | to do |
-| 11  | Launch             | Offline and install pass on real phones, share card and crawl files, README, portfolio page   | to do |
+| #   | Step               | In one line                                                                                 | State |
+| --- | ------------------ | ------------------------------------------------------------------------------------------- | ----- |
+| 01  | Bootstrap          | Root app from toolkit's templates, PWA, CI, Pages on `tally.adrienlcp.com`                  | to do |
+| 02  | Finger draw proof  | A bare touch page online: how many fingers a real iPhone and a real Android report          | to do |
+| 03  | Design direction   | `impeccable`: full example pages per direction (hub, sheets, the draw), Adrien picks        | to do |
+| 04  | Frame and pétanque | Registry, hub, sides, the log and its corrections, save and resume, backup — on pétanque    | to do |
+| 05  | The draw           | Who starts, who deals, teams, order — by fingers or by names, alone or from a sheet         | to do |
+| 06  | Finnish skittles   | Exactly 50, back to 25 beyond, three misses in a row                                        | to do |
+| 07  | Yams               | The single 13-line column, cells filled in any order, the upper bonus                       | to do |
+| 08  | Belote             | Deals between two teams: the taker, the belote, the capot, a failed take                    | to do |
+| 09  | Coinche            | Contracts, coinche and surcoinche, the scoring a table chooses                              | to do |
+| 10  | Tarot              | Three, four and five players: contract, bouts, petit au bout, handfuls, slam, a zero sum    | to do |
+| 11  | Launch             | Offline and install pass on real phones, share card and crawl files, README, portfolio page | to do |

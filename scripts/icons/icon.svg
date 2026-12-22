@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- A placeholder until the design direction step: five, as a table tallies it. -->
+  <rect fill="#1b1b1b" height="512" rx="112" width="512" />
+  <g fill="none" stroke="#eeeeee" stroke-linecap="round" stroke-width="28">
+    <path d="M160 150v212M224 150v212M288 150v212M352 150v212" />
+    <path d="M116 330 396 182" />
+  </g>
+</svg>

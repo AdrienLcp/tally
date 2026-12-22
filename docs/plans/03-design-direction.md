@@ -24,7 +24,13 @@ choices the skill provides does not replace it.
 > score on, trusted and warm — not a sports dashboard, not a casino, not a
 > spreadsheet. French is the reference language, English must fit.
 >
+> Hard constraints: WCAG AA in light and dark, legible in daylight; never
+> colour alone to tell sides apart; touch targets ≥ 44 px; a sheet fits a
+> 360 px-wide phone; reduced motion respected; fonts self-hosted. The draw
+> page uses the finger count step 02 measured.
+>
 > Screens to show for each direction, as complete pages:
+>
 > 1. the hub: the games, a sheet in progress to resume, the draw;
 > 2. a pétanque sheet mid-game (two teams, the ends so far, 9–7);
 > 3. the entry of a tarot deal at five players (taker, called partner,
@@ -33,11 +39,6 @@ choices the skill provides does not replace it.
 > 5. the draw with five fingers down, and its result;
 > 6. the end of a game;
 > 7. the app icon.
->
-> Hard constraints: WCAG AA in light and dark, legible in daylight; never
-> colour alone to tell sides apart; touch targets ≥ 44 px; a sheet fits a
-> 360 px-wide phone; reduced motion respected; fonts self-hosted. The draw
-> page uses the finger count step 02 measured.
 
 ## Done when
 

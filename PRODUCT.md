@@ -44,7 +44,7 @@ happened, so any entry, however old, is corrected or taken back.
   indoors, often in the evening.
 - Entries are made between two deals or two throws by someone whose attention
   is on the game. A wrong entry is the common case: taking a point back was
-  what Adrien's father asked of Scoreboard after his first try.
+  the first thing asked of Scoreboard after its first real use.
 - A game lasts from twenty minutes to a whole evening. The screen locks, the
   phone is used for something else, the page reloads: the sheet is exactly
   where it was.

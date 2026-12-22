@@ -10,7 +10,8 @@ not touch two things at once (`C:/git/parallax/.handoff/vaisseaux.md`).
 ## Done
 
 The instrument is online at `https://tally.adrienlcp.com/lab/touch`
-(`src/features/touch-lab/`), linked from no screen and `noindex`. It draws a
+(`src/features/touch-lab/`), `noindex`, linked from the placeholder home page
+alone: an installed app opens on the home page, with no address bar. It draws a
 ring under every finger and prints four figures: the fingers down now, the
 most seen in this try, how many the system took back (`pointercancel`), and
 how many touches the browser announces (`navigator.maxTouchPoints`). A try
@@ -28,8 +29,8 @@ touches, a move and a cancel.
    three-finger gestures, Android's screenshot swipe, the edges).
 2. Write the numbers and the gestures to avoid in `docs/architecture.md`
    (_The draw_).
-3. Remove the page: `src/features/touch-lab/`, its route in `navigation.ts`
-   and `routes.tsx`, its `touchLab` keys in both dictionaries, and
+3. Remove the page: `src/features/touch-lab/`, its link on the home page, its
+   route in `navigation.ts` and `routes.tsx`, its `touchLab` keys in both dictionaries, and
    `isStandaloneDisplay` and `announcedTouchPoints` in
    `infrastructure/browser.ts` if nothing else reads them by then.
 

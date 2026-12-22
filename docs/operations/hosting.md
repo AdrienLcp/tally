@@ -3,7 +3,7 @@
 | Piece       | Provider                              | Identifier (`scripts/operations/hosting.ts`)              |
 | ----------- | ------------------------------------- | --------------------------------------------------------- |
 | The site    | Cloudflare Pages, account `431a5290…` | project `tally`                                           |
-| Its address | Cloudflare DNS, zone `adrienlcp.com`  | proxied `CNAME tally.adrienlcp.com → <project>.pages.dev` |
+| Its address | Cloudflare DNS, zone `adrienlcp.com`  | proxied `CNAME tally.adrienlcp.com → tally-2gh.pages.dev` |
 
 The CI secrets that let GitHub deploy to Cloudflare are covered in
 [secrets.md](secrets.md).
@@ -27,7 +27,7 @@ Expected, when everything exists:
 ```text
 hosting:create: Pages project tally exists
 hosting:create: tally.adrienlcp.com is attached to the Pages project
-hosting:create: DNS tally.adrienlcp.com → tally.pages.dev exists
+hosting:create: DNS tally.adrienlcp.com → tally-2gh.pages.dev exists
 hosting:create: done: …
 ```
 
@@ -35,10 +35,10 @@ Each missing piece prints `created` or `attached` instead.
 
 After creating or recreating the Pages project:
 
-1. Cloudflare may give it a `pages.dev` host with a suffix
-   (`tally-<suffix>.pages.dev`); the script points the DNS at it. Put that
-   host in `public/_headers`, so the `pages.dev` copy stays out of search
-   engines:
+1. Cloudflare gives it a `pages.dev` host with a suffix — today's project
+   is `tally-2gh.pages.dev`; a recreated one gets another suffix. The
+   script points the DNS at it. Replace the host in `public/_headers`, so
+   the `pages.dev` copy stays out of search engines:
 
    ```text
    https://<host>.pages.dev/*

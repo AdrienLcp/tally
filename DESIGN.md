@@ -108,7 +108,10 @@ sheet and its result, and the backup page; every other game screen is still
 to build, from the example pages under `.impeccable/directions/pions/`
 (`pnpm directions`, then `http://127.0.0.1:5542/`). Those nine pages are the
 reference: a screen that differs from them is a decision, written here
-(_Where the app differs from the example pages_).
+(_Where the app differs from the example pages_). `node
+.impeccable/directions/capture.mjs pions` screenshots them at phone width in
+both themes; `node .impeccable/directions/links.mjs` checks that every local
+link opens a file.
 
 ## Overview
 
@@ -373,7 +376,8 @@ the PNGs.
 
 ## Open issues
 
-- Nothing was seen on a real phone or in Safari yet; `light-dark()` needs
+- A game was played on one real phone (2026-12-23, installed, in aeroplane
+  mode); no other phone or browser was tried. `light-dark()` needs
   Safari 17.5.
 - On `yams.html` the dock covers the last rows until the grid is scrolled.
 - On the hub, belote, coinche and tarot are told apart by their names more

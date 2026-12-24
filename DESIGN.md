@@ -346,7 +346,8 @@ The draw (`features/draw/presentation/`):
   `--surface-strong`, the chosen segment is filled with the ink. It carries
   no visible name: the answers say what is chosen, the name is its
   `aria-label`. Laid as a `grid`, each answer is a pill of its own, two a
-  line, for answers too long to share one pill: the four draws.
+  line and an odd one out on its whole line, for answers too long to share
+  one pill: the three draws.
 - **Theme switch** (`presentation/theme-switch.tsx`) — the segmented choice
   over « Système », « Clair », « Sombre ».
 - **Switch** — a track that fills with the ink when on.
@@ -381,7 +382,7 @@ The draw (`features/draw/presentation/`):
 - **The draw by names** has no example page: « Par les prénoms » under the
   surface leads to it, « Avec les doigts » back. Its result stays above the
   names, with « Terminer »; « Tirer » stays under them and draws again.
-- **The draw of teams** asks how many — two, three or four — under the four
+- **The draw of teams** asks how many — two, three or four — under the three
   draws, when it is not a sheet's; a sheet's teams are its sides.
 - **The sentence of a result by fingers** leaves the middle of the surface
   when a finger grew, where `draw-result.html` keeps it: a finger drawn in

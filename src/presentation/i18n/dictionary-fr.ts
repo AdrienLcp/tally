@@ -39,23 +39,20 @@ export const FR_DICTIONARY = defineDictionary({
       surface: 'Tirage avec les doigts'
     },
     kind: {
-      dealer: 'Qui donne',
       label: 'Tirage',
+      one: 'Une personne',
       order: 'L’ordre de jeu',
-      starter: 'Qui commence',
       teams: 'Les équipes'
     },
     name: 'Prénom {rank:number}',
     result: {
       finger: {
-        dealer: 'Ce doigt donne.',
+        one: 'C’est ce doigt.',
         order: 'Voici l’ordre de jeu.',
-        starter: 'Ce doigt commence.',
         teams: 'Voici les équipes.'
       },
       name: {
-        dealer: '{name} donne.',
-        starter: '{name} commence.'
+        one: 'C’est {name}.'
       },
       title: 'Résultat'
     },

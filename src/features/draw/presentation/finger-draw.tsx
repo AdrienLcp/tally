@@ -151,8 +151,7 @@ export const FingerDraw: React.FC<FingerDrawProps> = ({
     switch (outcome?.kind) {
       case undefined:
         return own
-      case 'starter':
-      case 'dealer':
+      case 'one':
         return {
           ...own,
           standing: outcome.chosen === place ? 'drawn' : 'out'

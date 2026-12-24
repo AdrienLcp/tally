@@ -147,13 +147,10 @@ describe('teams', () => {
 })
 
 describe('a draw', () => {
-  it('[draw] names who starts and who deals the same way', () => {
+  it('[draw] names one participant', () => {
     expect(
-      draw({ count: 3, kind: 'starter', random: () => 1, teamCount: 2 })
-    ).toEqual({ chosen: 1, kind: 'starter' })
-    expect(
-      draw({ count: 3, kind: 'dealer', random: () => 2, teamCount: 2 })
-    ).toEqual({ chosen: 2, kind: 'dealer' })
+      draw({ count: 3, kind: 'one', random: () => 1, teamCount: 2 })
+    ).toEqual({ chosen: 1, kind: 'one' })
   })
 
   it('[draw] gives an order, or as many teams as asked', () => {
@@ -166,7 +163,7 @@ describe('a draw', () => {
   })
 
   it('[draw] needs two participants, or one a team', () => {
-    expect(fewestParticipants({ kind: 'starter', teamCount: 4 })).toBe(2)
+    expect(fewestParticipants({ kind: 'one', teamCount: 4 })).toBe(2)
     expect(fewestParticipants({ kind: 'order', teamCount: 4 })).toBe(2)
     expect(fewestParticipants({ kind: 'teams', teamCount: 2 })).toBe(2)
     expect(fewestParticipants({ kind: 'teams', teamCount: 4 })).toBe(4)

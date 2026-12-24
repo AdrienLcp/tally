@@ -38,8 +38,7 @@ const Outcome: React.FC<Drawn> = ({ outcome, participants }) => {
   const translate = useTranslate()
 
   switch (outcome.kind) {
-    case 'starter':
-    case 'dealer': {
+    case 'one': {
       const chosen = participants[outcome.chosen]
 
       return (

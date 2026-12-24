@@ -38,23 +38,20 @@ export default defineDictionary({
       surface: 'Draw with fingers'
     },
     kind: {
-      dealer: 'Who deals',
       label: 'Draw',
+      one: 'One person',
       order: 'Playing order',
-      starter: 'Who starts',
       teams: 'Teams'
     },
     name: 'Name {rank:number}',
     result: {
       finger: {
-        dealer: 'This finger deals.',
+        one: 'It’s this finger.',
         order: 'Here is the playing order.',
-        starter: 'This finger starts.',
         teams: 'Here are the teams.'
       },
       name: {
-        dealer: '{name} deals.',
-        starter: '{name} starts.'
+        one: 'It’s {name}.'
       },
       title: 'Result'
     },

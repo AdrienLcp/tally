@@ -5,7 +5,7 @@
 export type Chance = (bound: number) => number
 
 /** What a table draws, in the order the page offers it. */
-export const DRAW_KINDS = ['starter', 'dealer', 'teams', 'order'] as const
+export const DRAW_KINDS = ['one', 'teams', 'order'] as const
 
 export type DrawKind = (typeof DRAW_KINDS)[number]
 
@@ -14,7 +14,7 @@ export type DrawKind = (typeof DRAW_KINDS)[number]
  * finger's among the fingers resting, a name's among the names typed.
  */
 export type DrawOutcome =
-  | { readonly kind: 'dealer' | 'starter'; readonly chosen: number }
+  | { readonly kind: 'one'; readonly chosen: number }
   | { readonly kind: 'order'; readonly order: readonly number[] }
   | { readonly kind: 'teams'; readonly teams: readonly (readonly number[])[] }
 
@@ -73,8 +73,7 @@ export const draw = ({
   readonly teamCount: number
 }): DrawOutcome => {
   switch (kind) {
-    case 'starter':
-    case 'dealer':
+    case 'one':
       return { chosen: drawOne({ count, random }), kind }
     case 'order':
       return { kind, order: drawOrder({ count, random }) }

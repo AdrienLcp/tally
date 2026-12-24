@@ -2,9 +2,8 @@
 
 The score sheet of a game played around a table: pétanque, Finnish skittles,
 yams, belote, coinche, tarot. One phone keeps the score of one game, offline,
-with no account and nothing to install. It also draws who starts, who deals,
-the teams or the playing order, with fingers on the screen or from the
-players' names.
+with no account and nothing to install. It also draws one person, the teams
+or the playing order, with fingers on the screen or from the players' names.
 
 **Open:** [tally.adrienlcp.com](https://tally.adrienlcp.com)
 

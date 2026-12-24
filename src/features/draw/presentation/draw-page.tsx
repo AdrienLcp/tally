@@ -54,7 +54,7 @@ const Draw: React.FC<{ table: SheetTable | null }> = ({ table }) => {
   const sheetNames = table === null ? [] : namesOf(table.sheet)
   const namesMax = table === null ? NAMES_MAX : namesMaxOf(table)
   const [kind, setKind] = useState<DrawKind>(
-    table?.game.sides.kind === 'teams' ? 'teams' : 'starter'
+    table?.game.sides.kind === 'teams' ? 'teams' : 'one'
   )
   const [chosenTeamCount, setChosenTeamCount] = useState(TEAM_COUNTS[0] ?? 2)
   const [names, setNames] = useState<readonly string[]>(() =>

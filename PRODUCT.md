@@ -23,8 +23,8 @@ or lies on the table. Adrien's own family tables are the first.
 Tally is the score sheet of a game played around a table: pétanque, Finnish
 skittles, yams, belote, coinche, tarot. One phone keeps the score of one
 game, does the counting the rules ask for, and takes a wrong entry back. It
-also draws who starts, who deals, the teams or the playing order, with
-fingers on the screen or from the players' names. Success is a family table
+also draws one person, the teams or the playing order, with fingers on the
+screen or from the players' names. Success is a family table
 that reaches for Tally instead of paper and a pen, and a tarot deal counted
 without an argument.
 
@@ -62,9 +62,10 @@ happened, so any entry, however old, is corrected or taken back.
   (Mölkky's scoring), yams (the single 13-line column), belote, coinche,
   tarot at three, four and five players.
 - A score is derived from the ordered log of a sheet's entries, never stored.
-- The draw gives one of four results — who starts, who deals, the teams, the
-  playing order — from fingers resting on the screen or from the names of the
-  sheet's players. It runs on its own or from a sheet.
+- The draw gives one of three results — one person (who starts, who deals:
+  the table knows), the teams, the playing order — from fingers resting on
+  the screen or from the names of the sheet's players. It runs on its own or
+  from a sheet.
 - French is the reference language, English must fit.
 - Vocabulary: a **sheet** is one game being scored; a **side** is what holds
   a score, a player or a team; an **entry** is one thing that happened — an

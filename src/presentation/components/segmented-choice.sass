@@ -53,3 +53,7 @@
 
         &[data-selected]
           background: var(--ink)
+
+        // An odd answer out takes its whole line.
+        &:last-child:nth-child(odd)
+          grid-column: 1 / -1

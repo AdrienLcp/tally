@@ -32,7 +32,7 @@ src/
       petanque-definition.ts, petanque-module.ts
       ruleset/                    pure rules: a fold over the entries (no React)
       presentation/               the sheet, the entry of an end, the result
-    draw/           → who starts, who deals, the teams, the playing order:
+    draw/           → one person, the teams, the playing order:
       draw.ts                     the pure draw, its randomness handed in
       finger-table.ts             the fingers resting, a fold over the touches
       sheet-draw.ts, sheet-draw-loader.ts   a sheet's names, its drawn teams
@@ -162,7 +162,7 @@ the next sheet.
 ## The draw
 
 `draw.ts` turns a count of participants and a source of randomness into a
-result: one of them (who starts, who deals), teams, or a playing order. A
+result: one of them, teams, or a playing order. A
 participant is a number — a finger's place among the fingers resting, a
 name's among the names typed — so the module knows neither surface.
 
@@ -230,9 +230,10 @@ stored sheet and its game's definition, never the game's chunk
   in teams and nothing is written on the sheet yet (`sheet-draw.ts`), saved
   as the draw falls. Once an end is written, a side's score belongs to those
   who played it: the draw shows its teams and changes nothing.
-- **Who starts, who deals and the playing order are shown, not kept**: no
-  game built has a first player, a dealer or an order to hold. The game that
-  has one takes it at its own step.
+- **The person drawn and the playing order are shown, not kept**: the draw
+  does not know what the table draws one person for, and no game built has
+  a first player, a dealer or an order to hold. The game that has one takes
+  it at its own step.
 - A draw by fingers names nobody, so it changes no sheet.
 
 ## Storage

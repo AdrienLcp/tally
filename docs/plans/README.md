@@ -16,7 +16,7 @@ phone is asked for one named thing no browser can show.
 | 02  | Finger draw proof  | A bare touch page online: how many fingers a real iPhone and a real Android report              | done 2026-12-22 |
 | 03  | Design direction   | Full example pages per direction (hub, sheets, the draw), Adrien picks, the pick enters the app | done 2026-12-23 |
 | 04  | Frame and pétanque | Registry, hub, sides, the log and its corrections, save and resume, backup — on pétanque        | done 2026-12-23 |
-| 05  | The draw           | Who starts, who deals, teams, order — by fingers or by names, alone or from a sheet             | done 2026-12-24 |
+| 05  | The draw           | One person, teams, order — by fingers or by names, alone or from a sheet                        | done 2026-12-24 |
 | 06  | Finnish skittles   | Exactly 50, back to 25 beyond, three misses in a row                                            | to do           |
 | 07  | Yams               | The single 13-line column, cells filled in any order, the upper bonus                           | to do           |
 | 08  | Belote             | Deals between two teams: the taker, the belote, the capot, a failed take                        | to do           |

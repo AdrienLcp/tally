@@ -418,8 +418,11 @@ the PNGs.
 - A game was played on one real phone (2026-12-23, installed, in aeroplane
   mode); no other phone or browser was tried. `light-dark()` needs
   Safari 17.5.
-- The draw was walked in Chromium only, its fingers sent through the
-  DevTools protocol; no real finger has rested on it yet.
+- The draw was walked in Chromium and in WebKit with simulated fingers, and
+  opened on an iPhone (2026-12-24); no draw between real fingers was
+  reported. Playwright's WebKit for Windows crashes on the view transition
+  into the finger page, which an iPhone does not: there it is walked with
+  `document.startViewTransition` removed.
 - On `yams.html` the dock covers the last rows until the grid is scrolled.
 - On the hub, belote, coinche and tarot are told apart by their names more
   than by their marks.

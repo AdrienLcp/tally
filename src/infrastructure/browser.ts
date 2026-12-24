@@ -6,6 +6,13 @@ export { useScreenAwake } from '@adrienlcp/browser/react'
 /** Whether this browser can run the app's service worker at all. */
 export const hasServiceWorker = (): boolean => 'serviceWorker' in navigator
 
+/**
+ * Whether the screen takes several touches at once, which a draw by fingers
+ * needs. The number a phone announces is no ceiling to read
+ * (`docs/architecture.md`, _The draw_): only whether it is more than one.
+ */
+export const takesSeveralFingers = (): boolean => navigator.maxTouchPoints > 1
+
 /** The browser's languages, most preferred first. */
 export const preferredLocales = (): readonly string[] => navigator.languages
 

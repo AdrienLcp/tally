@@ -1,0 +1,25 @@
+@layer components
+  .draw-page
+    display: flex
+    flex-direction: column
+    gap: var(--space-l)
+    inline-size: 100%
+    margin-inline: auto
+    max-inline-size: var(--page-width)
+    padding-block: max(var(--space-s), var(--safe-area-top)) var(--page-padding-block-end)
+    padding-inline: var(--gutter-left) var(--gutter-right)
+
+    // By fingers the page is one screen: the surface takes all the rest leaves.
+    &.one-screen
+      block-size: 100svh
+      min-block-size: 36rem
+
+    // Their gaps ride inside the folds, so a folded one takes no room at all.
+    .team-counts
+      margin-block-start: var(--space-s)
+
+    .save-failed
+      background: var(--surface)
+      border-radius: var(--radius-surface)
+      margin-block-start: var(--space-s)
+      padding: var(--space-m) var(--gutter)

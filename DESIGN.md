@@ -104,8 +104,8 @@ components:
 
 The tokens live in `src/presentation/styles/_tokens.sass`; this file says how
 to use them. The app holds the hub, the table of a new sheet, the pétanque
-sheet and its result, and the backup page; every other game screen is still
-to build, from the example pages under `.impeccable/directions/pions/`
+sheet and its result, the draw, and the backup page; every other game screen
+is still to build, from the example pages under `.impeccable/directions/pions/`
 (`pnpm directions`, then `http://127.0.0.1:5542/`). Those nine pages are the
 reference: a screen that differs from them is a decision, written here
 (_Where the app differs from the example pages_). `node
@@ -277,7 +277,25 @@ the three.
   transition: an end taken back while it is still arriving leaves all the
   same.
 
-Still to name when its screen is built: how the draw's result arrives.
+The draw (`features/draw/presentation/`):
+
+- **A finger arrives as a pawn does**, growing from the touch with a fade,
+  and leaves the same way backwards, by keyframes: a finger lifted while it
+  is still arriving leaves all the same.
+- **The wait is drawn**: a wide ring closes on each finger for the two
+  seconds the fingers hold still, and lands on the finger's own ring as the
+  draw falls. A finger arriving or leaving starts every ring again. This is
+  the one build-up in the app, and it lasts exactly as long as the wait.
+- **The finger drawn grows** by half and takes a second ring; the others
+  shrink to a faded dot, over `--transition-slow`. Teams and an order turn
+  each pawn to its team's colour and letter, or to its rank.
+- **A result by names unfolds** above the names (`Fold`), its content
+  growing a little from its place; a name changed folds it away.
+- **Fingers and names take each other's place** with a cross-fade; so does
+  the surface cleared by « Relancer ».
+- **Reduced motion**: the rings are closed at once and nothing grows or
+  fades. The two seconds stay: they are the time to add or lift a finger,
+  not an animation.
 
 ## Components
 
@@ -304,7 +322,20 @@ Still to name when its screen is built: how the draw's result arrives.
 - **Text field** (`text-field.tsx`) — a pill on `--surface-strong`, named by
   its `aria-label`, with the placeholder as its only visible word.
 - **Page head** (`page-head.tsx`) — the way back, the page's name, a
-  caption under it on a sheet (« en 13 points »).
+  caption under it on a sheet (« en 13 points »), and one icon button at
+  its end: the dice that open the sheet's draw.
+- **Draw mark** (`features/hub/draw-mark.tsx`) — five fingertips, one of
+  them ringed. On the hub it heads a wide pill under the games, « Tirage au
+  sort »: the draw is not a game, so it is not a game's row.
+- **Fingers** (`finger-draw.tsx`) — a panel that takes every touch. Each
+  fingertip is a 3.75 rem pawn with one ring, in the pawn colours in the
+  order the fingers came; the sentence of the surface is a `heading` in its
+  middle. Beside a finger that grew, the sentence goes to the surface's
+  other end. While it is played the page is one screen tall, so the surface
+  takes all the room left.
+- **Names of a draw** (`name-draw.tsx`) — the fields of a new sheet, a pawn
+  a name; the result is a panel above them: the pawn drawn beside its
+  sentence, or the list of teams or ranks.
 - **Scoreboard**, **end entry**, **ends log** (`features/petanque/presentation/`)
   — a side's pawn, name, total and track; two pawns to pick and six pip
   keys; the ends, the latest first, each with its two icon buttons.
@@ -314,7 +345,8 @@ Still to name when its screen is built: how the draw's result arrives.
   answer among a few, in a pill: a `RadioGroup`. The bed is
   `--surface-strong`, the chosen segment is filled with the ink. It carries
   no visible name: the answers say what is chosen, the name is its
-  `aria-label`.
+  `aria-label`. Laid as a `grid`, each answer is a pill of its own, two a
+  line, for answers too long to share one pill: the four draws.
 - **Theme switch** (`presentation/theme-switch.tsx`) — the segmented choice
   over « Système », « Clair », « Sombre ».
 - **Switch** — a track that fills with the ink when on.
@@ -324,10 +356,9 @@ Still to name when its screen is built: how the draw's result arrives.
 
 ### To build, from the example pages
 
-| Piece   | Page to read                    | What it is                                                                         |
-| ------- | ------------------------------- | ---------------------------------------------------------------------------------- |
-| Dock    | `yams.html`                     | the offered values, stuck to the bottom                                            |
-| Fingers | `draw.html`, `draw-result.html` | each fingertip a pawn, the drawn one standing out; five at most, an iPhone's limit |
+| Piece | Page to read | What it is                              |
+| ----- | ------------ | --------------------------------------- |
+| Dock  | `yams.html`  | the offered values, stuck to the bottom |
 
 ### Where the app differs from the example pages
 
@@ -347,6 +378,14 @@ Still to name when its screen is built: how the draw's result arrives.
   table may stop before the score decides, and the result then says
   « Partie arrêtée ».
 - **`--text-2xl`** is not declared: the result is set in `title`.
+- **The draw by names** has no example page: « Par les prénoms » under the
+  surface leads to it, « Avec les doigts » back. Its result stays above the
+  names, with « Terminer »; « Tirer » stays under them and draws again.
+- **The draw of teams** asks how many — two, three or four — under the four
+  draws, when it is not a sheet's; a sheet's teams are its sides.
+- **The sentence of a result by fingers** leaves the middle of the surface
+  when a finger grew, where `draw-result.html` keeps it: a finger drawn in
+  the middle would cover it.
 
 ## App icon
 
@@ -379,6 +418,8 @@ the PNGs.
 - A game was played on one real phone (2026-12-23, installed, in aeroplane
   mode); no other phone or browser was tried. `light-dark()` needs
   Safari 17.5.
+- The draw was walked in Chromium only, its fingers sent through the
+  DevTools protocol; no real finger has rested on it yet.
 - On `yams.html` the dock covers the last rows until the grid is scrolled.
 - On the hub, belote, coinche and tarot are told apart by their names more
   than by their marks.

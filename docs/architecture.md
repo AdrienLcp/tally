@@ -19,7 +19,7 @@ One app at the repository root, no workspace until a second app exists:
 ```
 src/
   features/
-    hub/            → the sheets to resume, a new sheet of each game
+    hub/            → the sheets to resume, a new sheet of each game, the draw
     sheet-frame/    → what every game shares:
       ruleset.ts, log.ts          the contract, the fold over the entries
       sheet.ts, sides.ts          a stored sheet, its sides as a screen shows them
@@ -32,16 +32,22 @@ src/
       petanque-definition.ts, petanque-module.ts
       ruleset/                    pure rules: a fold over the entries (no React)
       presentation/               the sheet, the entry of an end, the result
+    draw/           → who starts, who deals, the teams, the playing order:
+      draw.ts                     the pure draw, its randomness handed in
+      finger-table.ts             the fingers resting, a fold over the touches
+      sheet-draw.ts, sheet-draw-loader.ts   a sheet's names, its drawn teams
+      presentation/               the page, the finger surface, the names
     backup/         → everything the app keeps, out to a file and back
     legal/
-    draw/, skittles/, yams/, belote/, coinche/, tarot/ … to come, same shape
+    skittles/, yams/, belote/, coinche/, tarot/ … to come, same shape
   infrastructure/
     router/         → the routes; the only folder that imports react-router
     storage/        → one module per key, through @adrienlcp/safe-storage
     pwa/            → manifest, service worker registration
-    clock.ts, ids.ts, browser.ts, diagnostics.ts
+    clock.ts, ids.ts, browser.ts, diagnostics.ts, random.ts
   presentation/
-    components/     → pawn, die, mark, pill, icon button, fold, text field
+    components/     → pawn, die, mark, pill, icon button, fold, text field,
+                      segmented choice, page head
     i18n/, styles/
 ```
 
@@ -51,14 +57,16 @@ absent from it, so absent from the hub.
 
 ## Routes
 
-| Address            | Page                                                               |
-| ------------------ | ------------------------------------------------------------------ |
-| `/`                | the hub: one panel per sheet still played, then the games          |
-| `/new/:game`       | the table of a new sheet: its variant, its sides' names            |
-| `/sheets/:sheetId` | a sheet — its game's own sheet while played, the result once ended |
-| `/backup`          | export and restore                                                 |
-| `/legal`           | legal notice and privacy                                           |
-| anything else      | not found, with the way back to the hub                            |
+| Address                 | Page                                                               |
+| ----------------------- | ------------------------------------------------------------------ |
+| `/`                     | the hub: one panel per sheet still played, the games, the draw     |
+| `/new/:game`            | the table of a new sheet: its variant, its sides' names            |
+| `/sheets/:sheetId`      | a sheet — its game's own sheet while played, the result once ended |
+| `/draw`                 | the draw on its own, between fingers or names                      |
+| `/sheets/:sheetId/draw` | the draw between a sheet's players, opened from the sheet's head   |
+| `/backup`               | export and restore                                                 |
+| `/legal`                | legal notice and privacy                                           |
+| anything else           | not found, with the way back to the hub                            |
 
 Every page is a lazy chunk; a sheet's loader reads the stored sheet, loads
 its game and counts its log before the page renders. The theme and the
@@ -153,32 +161,79 @@ the next sheet.
 
 ## The draw
 
-One pure module turns a count of participants and a source of randomness
-into a result — one of them, teams, an order — and two surfaces feed it:
-fingers resting on the screen, or the names of a sheet's players. Randomness
-comes from `crypto.getRandomValues` through one helper, handed in so a test
-fixes it.
+`draw.ts` turns a count of participants and a source of randomness into a
+result: one of them (who starts, who deals), teams, or a playing order. A
+participant is a number — a finger's place among the fingers resting, a
+name's among the names typed — so the module knows neither surface.
 
-The finger surface counts on what two real phones gave on 2026-12-22, read
-on a bare touch page since removed (`git show 2770bc5`):
+- **Randomness is handed in** as `(bound) => a whole number below it`. The
+  app hands `randomBelow` (`infrastructure/random.ts`):
+  `crypto.getRandomValues`, a word drawn again when it falls in the uneven
+  tail of 2³², so no participant comes out more often than another. A test
+  hands a scripted or a seeded one.
+- **Teams are an order dealt round the teams**, so their sizes differ by one
+  at most and the first teams hold the extra participant (five into two:
+  three and two). A draw takes two participants at least, and one a team.
+
+### By fingers
+
+The fingers resting are a fold over the touches (`finger-table.ts`), as a
+score is a fold over a sheet's entries; the surface (`finger-draw.tsx`) only
+hands it pointer events and draws what it holds.
+
+- **Five fingers at most.** A sixth one resting is kept aside: the draw waits
+  for it to lift and says « 5 doigts au plus ».
+- **Five touches taken back in a row are one finger too many**: what an
+  iPhone does at the sixth finger. The surface says so and starts over.
+- **The draw falls once the fingers held still for two seconds**: none
+  arriving, none leaving. A finger that moves is followed and restarts
+  nothing.
+- **The result stays once the fingers lift**, until « Relancer » or
+  « Terminer ».
+- The surface reads `offsetX`/`offsetY` on itself, its children let every
+  touch through, and it takes no scroll, zoom, selection or long-press menu:
+  the page of step 02, kept.
+
+It counts on what two real phones gave on 2026-12-22, read on a bare touch
+page since removed (`git show 2770bc5`):
 
 | Phone                    | Fingers held at once          | One finger more                                   | `navigator.maxTouchPoints` |
 | ------------------------ | ----------------------------- | ------------------------------------------------- | -------------------------- |
 | iPhone 13                | 5                             | all five are taken back at once (`pointercancel`) | 5                          |
 | Samsung Galaxy S25 Ultra | 10, every finger of two hands | not tried                                         | 5                          |
 
-- **Five fingers hold on both phones**: the draw may ask for five anywhere.
+- **Five fingers hold on both phones**: the draw asks for five anywhere.
 - **Past five, only the phone knows.** The Samsung announces 5 and carries
   10, so the announced number is no limit to read; the iPhone carries 5 and
   says nothing before the sixth.
-- **A sixth finger on an iPhone is not refused: it takes the five others
-  away.** The draw reads every finger taken back at once as one finger too
-  many, never as the table leaving, and a table of more than five there
-  draws by names.
 - Not measured: the system gestures (three fingers, the screenshot swipe, the
   edges) — no touch was taken back on the Samsung with ten fingers down — and
   whether the page was in a tab or installed. Five is iOS's own limit on an
   iPhone, whatever opens the page.
+
+### By names
+
+Up to twelve names on its own, as many as its sides hold from a sheet
+(`name-draw.tsx`). A name's rank gives its pawn; the names typed are
+remembered as a sheet's are. The page opens on the names when the screen
+takes one touch at a time (`takesSeveralFingers`, `browser.ts`) or when the
+sheet already has enough names, on the fingers otherwise; either leads to the
+other.
+
+### From a sheet
+
+The sheet's head opens `/sheets/:sheetId/draw`, whose loader reads the
+stored sheet and its game's definition, never the game's chunk
+(`sheet-draw-loader.ts`). The names are the sheet's, side after side.
+
+- **Teams drawn by names become the sheet's sides** when the game is played
+  in teams and nothing is written on the sheet yet (`sheet-draw.ts`), saved
+  as the draw falls. Once an end is written, a side's score belongs to those
+  who played it: the draw shows its teams and changes nothing.
+- **Who starts, who deals and the playing order are shown, not kept**: no
+  game built has a first player, a dealer or an order to hold. The game that
+  has one takes it at its own step.
+- A draw by fingers names nobody, so it changes no sheet.
 
 ## Storage
 

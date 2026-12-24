@@ -23,6 +23,48 @@ export default defineDictionary({
     reload: 'Reload',
     title: 'Tally stopped'
   },
+  draw: {
+    again: 'Again',
+    byFingers: 'With fingers',
+    byNames: 'By names',
+    done: 'Done',
+    fingers: {
+      atLeast: '{min:number} fingers at least',
+      atMost: '{max:number} fingers at most',
+      holdStill: defineTranslation('{count:plural}. Hold still…', {
+        plural: { count: { one: '{?} finger', other: '{?} fingers' } }
+      }),
+      rest: 'Rest your fingers',
+      surface: 'Draw with fingers'
+    },
+    kind: {
+      dealer: 'Who deals',
+      label: 'Draw',
+      order: 'Playing order',
+      starter: 'Who starts',
+      teams: 'Teams'
+    },
+    name: 'Name {rank:number}',
+    result: {
+      finger: {
+        dealer: 'This finger deals.',
+        order: 'Here is the playing order.',
+        starter: 'This finger starts.',
+        teams: 'Here are the teams.'
+      },
+      name: {
+        dealer: '{name} deals.',
+        starter: '{name} starts.'
+      },
+      title: 'Result'
+    },
+    start: 'Draw',
+    teamCount: {
+      label: 'Number of teams',
+      option: '{count:number} teams'
+    },
+    title: 'Draw'
+  },
   frame: {
     close: 'End game',
     correct: 'Correct',

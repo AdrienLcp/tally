@@ -32,3 +32,24 @@
 
     .segment-word
       text-box: trim-both cap alphabetic
+
+    &.grid
+      background: none
+      display: grid
+      gap: var(--space-xs)
+      grid-template-columns: repeat(2, minmax(0, 1fr))
+      padding: 0
+
+      .segment
+        background: var(--surface-strong)
+        justify-content: center
+        min-block-size: 3rem
+        padding-inline: var(--space-xs)
+        text-align: center
+
+        &[data-hovered]:not([data-selected]),
+        &[data-pressed]:not([data-selected])
+          background: var(--surface-press)
+
+        &[data-selected]
+          background: var(--ink)

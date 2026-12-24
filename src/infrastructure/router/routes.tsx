@@ -18,6 +18,9 @@ const pageFor = {
   [paths.backup]: async () => ({
     Component: (await import('@/features/backup/backup-page')).BackupPage
   }),
+  [paths.draw]: async () => ({
+    Component: (await import('@/features/draw/presentation/draw-page')).DrawPage
+  }),
   [paths.hub]: async () => {
     const [{ HubPage }, { hubLoader }] = await Promise.all([
       import('@/features/hub/hub-page'),
@@ -43,6 +46,17 @@ const pageFor = {
     return {
       Component: SheetPage,
       loader: ({ params }) => sheetLoader(params.sheetId ?? '')
+    }
+  },
+  [paths.sheetDraw]: async () => {
+    const [{ SheetDrawPage }, { sheetDrawLoader }] = await Promise.all([
+      import('@/features/draw/presentation/draw-page'),
+      import('@/features/draw/sheet-draw-loader')
+    ])
+
+    return {
+      Component: SheetDrawPage,
+      loader: ({ params }) => sheetDrawLoader(params.sheetId ?? '')
     }
   }
 } satisfies Record<RoutedPath, RouteObject['lazy']>

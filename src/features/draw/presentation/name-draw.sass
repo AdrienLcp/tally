@@ -1,0 +1,80 @@
+@use '../../../presentation/styles/typography'
+
+@layer components
+  .name-draw
+    display: grid
+    grid-template-columns: minmax(0, 1fr)
+
+    // A panel reaches past the column by the room a fold leaves on each side, so what it holds
+    // stays on the column's own edge. Its gap to the names rides inside the fold, so a folded
+    // result takes no room at all.
+    .draw-result
+      --ring-ground: var(--surface)
+
+      background: var(--surface)
+      border-radius: var(--radius-surface)
+      display: grid
+      gap: var(--space-m)
+      margin-block-end: var(--space-l)
+      margin-inline: calc(var(--space-xs) * -1)
+      padding: var(--gutter) var(--space-xs) var(--space-xs)
+
+    .drawn
+      animation: drawn-appears var(--transition-slow, 0s) var(--ease-out) backwards
+      padding-inline: var(--space-xs)
+
+    .drawn-one
+      align-items: center
+      display: grid
+      gap: var(--space-m)
+      grid-template-columns: auto minmax(0, 1fr)
+
+    .drawn-sentence
+      @include typography.heading
+
+      overflow-wrap: anywhere
+
+    .drawn-list
+      display: grid
+      gap: var(--space-xs)
+
+      li
+        align-items: center
+        display: flex
+        gap: var(--space-s)
+
+    .drawn-place
+      @include typography.subheading
+
+      inline-size: 1.25rem
+      text-align: center
+
+    .drawn-name
+      @include typography.side-name
+
+      overflow-wrap: anywhere
+
+    .names-form
+      display: grid
+      gap: var(--space-xl)
+      grid-template-columns: minmax(0, 1fr)
+
+    .draw-name
+      align-items: center
+      display: grid
+      gap: var(--space-s)
+      grid-template-columns: auto minmax(0, 1fr)
+
+    // A name's own gap rides inside its fold, so a folded name takes no room at all.
+    .draw-names li + li .draw-name
+      padding-block-start: var(--space-xs)
+
+    .draw-actions
+      display: grid
+      gap: var(--space-xs)
+
+  // The result arrives as a pawn does: growing a little from its place, with a fade.
+  @keyframes drawn-appears
+    from
+      opacity: 0
+      scale: 0.94

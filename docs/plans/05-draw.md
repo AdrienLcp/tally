@@ -8,6 +8,18 @@ Adrien, 2026-12-22: « On devrait pouvoir faire ce qu'on veut avoir, mais
 pouvoir aussi le faire autrement (que l'app décide si y a les noms des
 joueurs par exemple). »
 
+## State — built 2026-12-24, not deployed, not seen on a phone
+
+The five points below are built and described in `docs/architecture.md`
+(_The draw_) and `DESIGN.md`; `pnpm validate` passes and the draw was walked
+in Chromium with Playwright, by fingers and by names, reduced motion
+included. Left to close the step: `pnpm ship`, then _Done when_ below on
+Adrien's phone — five real fingers, a sixth one on the iPhone, and the teams
+of a pétanque sheet drawn by names.
+
+Point 4 holds for the teams only: no game built has a first player, a dealer
+or an order to set.
+
 ## Read first
 
 `docs/architecture.md` (_The draw_, with step 02's numbers); the draw page

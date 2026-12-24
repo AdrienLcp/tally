@@ -24,6 +24,48 @@ export const FR_DICTIONARY = defineDictionary({
     reload: 'Recharger',
     title: 'Tally s’est arrêté'
   },
+  draw: {
+    again: 'Relancer',
+    byFingers: 'Avec les doigts',
+    byNames: 'Par les prénoms',
+    done: 'Terminer',
+    fingers: {
+      atLeast: '{min:number} doigts au moins',
+      atMost: '{max:number} doigts au plus',
+      holdStill: defineTranslation('{count:plural}. Ne bougez plus…', {
+        plural: { count: { one: '{?} doigt', other: '{?} doigts' } }
+      }),
+      rest: 'Posez vos doigts',
+      surface: 'Tirage avec les doigts'
+    },
+    kind: {
+      dealer: 'Qui donne',
+      label: 'Tirage',
+      order: 'L’ordre de jeu',
+      starter: 'Qui commence',
+      teams: 'Les équipes'
+    },
+    name: 'Prénom {rank:number}',
+    result: {
+      finger: {
+        dealer: 'Ce doigt donne.',
+        order: 'Voici l’ordre de jeu.',
+        starter: 'Ce doigt commence.',
+        teams: 'Voici les équipes.'
+      },
+      name: {
+        dealer: '{name} donne.',
+        starter: '{name} commence.'
+      },
+      title: 'Résultat'
+    },
+    start: 'Tirer',
+    teamCount: {
+      label: 'Nombre d’équipes',
+      option: '{count:number} équipes'
+    },
+    title: 'Tirage au sort'
+  },
   frame: {
     close: 'Fin de partie',
     correct: 'Corriger',

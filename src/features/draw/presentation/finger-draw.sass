@@ -1,0 +1,124 @@
+@use '../../../presentation/styles/typography'
+
+@layer components
+  .finger-draw
+    display: flex
+    flex: 1
+    flex-direction: column
+    gap: var(--space-m)
+    min-block-size: 0
+
+    // Nothing here may scroll, zoom, select or open a menu: every touch is the draw's.
+    .finger-surface
+      -webkit-touch-callout: none
+      background: var(--surface)
+      border-radius: var(--radius-surface)
+      flex: 1
+      margin-inline: calc(var(--space-s) * -1)
+      min-block-size: 18rem
+      position: relative
+      touch-action: none
+      -webkit-user-select: none
+      user-select: none
+
+    // What is drawn lets every touch through to the surface, which reads where it fell.
+    .fingers-round
+      border-radius: inherit
+      inset: 0
+      overflow: clip
+      pointer-events: none
+      position: absolute
+
+    .surface-say
+      @include typography.heading
+
+      inset-block-start: 41%
+      inset-inline: 0
+      padding-inline: var(--gutter)
+      position: absolute
+      text-align: center
+      translate: 0 -50%
+
+      > span
+        animation: say-appears var(--transition-base, 0s) backwards
+        display: block
+
+      // Beside a finger that grew, the sentence is read at the surface's other end.
+      &[data-at='start']
+        inset-block-start: var(--space-l)
+        translate: none
+
+      &[data-at='end']
+        inset-block: auto var(--space-l)
+        translate: none
+
+    // A fingertip is a pawn; a ring answers the touch.
+    .finger
+      display: grid
+      left: var(--finger-x)
+      position: absolute
+      top: var(--finger-y)
+      transition: opacity var(--transition-base, 0s), scale var(--transition-slow, 0s) var(--ease-out)
+      translate: -50% -50%
+
+      @starting-style
+        opacity: 0
+        scale: 0.3
+
+      // The last two shadows are the second ring of the finger drawn, folded.
+      > .pawn
+        --pawn-size: 3.75rem
+
+        box-shadow: inset 0 0 0 calc(var(--pawn-size) * 0.11) var(--pawn-rim), 0 0 0 0.5rem var(--surface), 0 0 0 0.6875rem var(--pawn-rim), 0 0 0 0.6875rem var(--surface), 0 0 0 0.6875rem var(--pawn-rim)
+        transition: background-color var(--transition-base, 0s), box-shadow var(--transition-slow, 0s) var(--ease-out), color var(--transition-base, 0s)
+
+      &[data-standing='drawn']
+        scale: 1.47
+
+        > .pawn
+          box-shadow: inset 0 0 0 calc(var(--pawn-size) * 0.11) var(--pawn-rim), 0 0 0 0.375rem var(--surface), 0 0 0 0.5rem var(--pawn-rim), 0 0 0 0.875rem var(--surface), 0 0 0 1rem var(--pawn-rim)
+
+      &[data-standing='out']
+        opacity: 0.55
+        scale: 0.4
+
+        > .pawn
+          box-shadow: inset 0 0 0 calc(var(--pawn-size) * 0.11) var(--pawn-rim), 0 0 0 0 var(--surface), 0 0 0 0 var(--pawn-rim), 0 0 0 0 var(--surface), 0 0 0 0 var(--pawn-rim)
+
+      // Keyframes, not a transition: a finger lifted while it is still arriving leaves all the same, and says when it is gone.
+      &[data-leaving]
+        animation: finger-leaves var(--transition-base, 0s) var(--ease-out) both
+
+    // The build-up: a wide ring closes on each finger for as long as the wait
+    // lasts, and lands on the finger's own ring as the draw falls.
+    .gather-ring
+      animation: ring-closes var(--finger-wait) linear both
+      border: calc(var(--stroke-bold) * 1.5) solid var(--pawn-rim)
+      border-radius: 50%
+      inset: -0.6875rem
+      position: absolute
+
+    .by-names
+      inline-size: 100%
+
+    .result-actions
+      display: flex
+      flex-wrap: wrap
+      gap: var(--space-xs)
+
+      > *
+        flex: 1 1 auto
+
+  @keyframes say-appears
+    from
+      opacity: 0
+
+  @keyframes finger-leaves
+    to
+      opacity: 0
+      scale: 0.3
+
+  @keyframes ring-closes
+    from
+      opacity: 0
+      scale: 1.7

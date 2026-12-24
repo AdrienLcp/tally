@@ -12,10 +12,12 @@ import {
 /** Every address the app answers. */
 export const paths = {
   backup: '/backup',
+  draw: '/draw',
   hub: '/',
   legal: '/legal',
   newSheet: '/new/:game',
-  sheet: '/sheets/:sheetId'
+  sheet: '/sheets/:sheetId',
+  sheetDraw: '/sheets/:sheetId/draw'
 } as const
 
 const pathFor = <Path extends string>(
@@ -28,6 +30,10 @@ export const newSheetPathFor = (gameId: string): string =>
 
 export const sheetPathFor = (sheetId: string): string =>
   pathFor(paths.sheet, { sheetId })
+
+/** The draw between the players of a sheet. */
+export const sheetDrawPathFor = (sheetId: string): string =>
+  pathFor(paths.sheetDraw, { sheetId })
 
 /** The game a new sheet is asked for, as the address spells it. */
 export const useGameParam = (): string =>

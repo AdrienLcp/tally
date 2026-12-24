@@ -5,6 +5,8 @@
 export {
   ArrowLeft as BackIcon,
   ArrowRight as GoIcon,
+  Check as DoneIcon,
+  Dices as DrawIcon,
   Download as ExportIcon,
   Pencil as CorrectIcon,
   Plus as NewSheetIcon,

@@ -7,17 +7,24 @@ type SegmentedChoiceProps<Value extends string> = Omit<
   RadioGroupProps,
   'children' | 'onChange' | 'orientation' | 'value'
 > & {
+  /**
+   * How the answers are laid (default: `'row'`):
+   * - `'row'` — side by side in one pill
+   * - `'grid'` — two a line, each its own pill, for answers too long for a row
+   */
+  layout?: 'grid' | 'row'
   onChange: (value: Value) => void
   options: readonly { label: string; value: Value }[]
   value: Value
 }
 
 /**
- * One answer among a few, side by side in a pill: the theme.
+ * One answer among a few: the theme, what a draw gives.
  * Its name is the caller's `aria-label`: the answers say what is chosen.
  */
 export const SegmentedChoice = <Value extends string>({
   className,
+  layout = 'row',
   onChange,
   options,
   value,
@@ -25,7 +32,7 @@ export const SegmentedChoice = <Value extends string>({
 }: SegmentedChoiceProps<Value>) => (
   <RadioGroup
     {...props}
-    className={composeClassName(className, 'segmented-choice')}
+    className={composeClassName(className, 'segmented-choice', layout)}
     onChange={(picked) => {
       const option = options.find((candidate) => candidate.value === picked)
       if (option !== undefined) {

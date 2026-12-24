@@ -7,6 +7,7 @@ import { warnOnFailure } from '@/infrastructure/diagnostics'
 import { newId } from '@/infrastructure/ids'
 import {
   paths,
+  sheetDrawPathFor,
   sheetPathFor,
   useGoTo,
   useRouteData
@@ -15,8 +16,10 @@ import { NotFoundPage } from '@/infrastructure/router/route-error'
 import { removeSheet, writeSheet } from '@/infrastructure/storage/sheet-storage'
 import { Button } from '@/presentation/components/button'
 import { Fold } from '@/presentation/components/fold'
+import { IconLink } from '@/presentation/components/icon-button'
 import {
   CorrectIcon,
+  DrawIcon,
   NewSheetIcon,
   RematchIcon
 } from '@/presentation/components/icons'
@@ -88,6 +91,14 @@ const StoredSheet = <Entry, Standing, Refusal extends string>({
     <Main className='sheet-page'>
       <title>{`${translate(game.name)} — ${translate('app.name')}`}</title>
       <PageHead
+        action={
+          <IconLink
+            href={sheetDrawPathFor(sheet.id)}
+            label={translate('draw.title')}
+          >
+            <DrawIcon aria-hidden='true' />
+          </IconLink>
+        }
         backHref={paths.hub}
         caption={translate(
           variantOf({ game, variantId: sheet.variantId }).caption

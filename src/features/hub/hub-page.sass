@@ -107,6 +107,45 @@
       &[data-pressed] .mark
         scale: 0.94
 
+    // A pill wider than the column, so its mark stands on the column's own edge.
+    .draw-link
+      @include focus.ring
+      @include typography.subheading
+
+      align-items: center
+      background: var(--surface)
+      border-radius: var(--radius-pill)
+      color: var(--ink)
+      cursor: pointer
+      display: flex
+      gap: var(--space-m)
+      margin-inline: calc(var(--space-s) * -1)
+      min-block-size: 4.5rem
+      padding: var(--space-xs) var(--gutter) var(--space-xs) var(--space-m)
+      text-decoration: none
+      transition: background-color var(--transition-fast, 0s)
+
+      .mark
+        block-size: 3rem
+        inline-size: 3rem
+        transition: scale var(--transition-fast, 0s) var(--ease-out)
+
+      .drawn-ring
+        fill: none
+        stroke: var(--blue)
+
+      > :last-child
+        block-size: var(--icon-l)
+        inline-size: var(--icon-l)
+        margin-inline-start: auto
+
+      &[data-hovered],
+      &[data-pressed]
+        background: var(--surface-strong)
+
+      &[data-pressed] .mark
+        scale: 0.94
+
     .device-choices
       display: flex
       flex-wrap: wrap

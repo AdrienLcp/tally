@@ -9,6 +9,11 @@
     margin-inline-start: calc(var(--space-s) * -1)
     min-block-size: 3rem
 
+    // The names take the room, so an action stands at the far end.
+    .page-names
+      flex: 1
+      min-inline-size: 0
+
     .page-name
       @include typography.heading
 

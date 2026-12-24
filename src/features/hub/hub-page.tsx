@@ -6,6 +6,7 @@ import { sideViewsOf } from '@/features/sheet-frame/sides'
 import { useUpdateAtRest } from '@/infrastructure/pwa/app-update'
 import {
   newSheetPathFor,
+  paths,
   sheetPathFor,
   useRouteData
 } from '@/infrastructure/router/navigation'
@@ -18,6 +19,7 @@ import { LanguageSwitch } from '@/presentation/language-switch'
 import { ThemeSwitch } from '@/presentation/theme-switch'
 
 import { BrandMark } from './brand-mark'
+import { DrawMark } from './draw-mark'
 import type { HubLoaderData, ResumableSheet } from './hub-loader'
 
 import './hub-page.sass'
@@ -100,6 +102,12 @@ export const HubPage: React.FC = () => {
           ))}
         </ul>
       </section>
+
+      <Link className='draw-link' href={paths.draw}>
+        <DrawMark />
+        {translate('draw.title')}
+        <GoIcon aria-hidden='true' />
+      </Link>
 
       <div className='device-choices'>
         <ThemeSwitch />

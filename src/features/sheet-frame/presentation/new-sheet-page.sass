@@ -15,16 +15,24 @@
       grid-template-columns: minmax(0, 1fr)
       justify-items: start
 
-    .table-sides
-      display: grid
-      gap: var(--space-l)
+    .table-seats
       inline-size: 100%
+
+    // A side's own gap rides inside its fold, so a side taken off takes no room at all.
+    .table-sides .table-side
+      padding-block-end: var(--space-l)
+
+    // A side added unfolds: those the form opens with are already there.
+    .table-sides > [data-new] > .fold
+      @starting-style
+        grid-template-rows: 0fr
+        opacity: 0
 
     .table-side
       align-items: start
       display: grid
       gap: var(--space-s)
-      grid-template-columns: auto minmax(0, 1fr)
+      grid-template-columns: auto minmax(0, 1fr) auto
 
       // The pawn stands level with its side's first name.
       > .pawn

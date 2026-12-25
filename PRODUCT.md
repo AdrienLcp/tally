@@ -70,9 +70,10 @@ happened, so any entry, however old, is corrected or taken back.
 - Vocabulary: a **sheet** is one game being scored; a **side** is what holds
   a score, a player or a team; an **entry** is one thing that happened — an
   end, a throw, a cell, a deal.
-- Undecided: whether finished sheets stay as a history; which house rules
-  each game offers as options (settled at that game's step, from what
-  Adrien's tables play). A yams grid with several columns is not planned.
+- Each game's options are the choices its published rules leave open
+  (`docs/games/`); the house rules of Adrien's own tables are still to ask.
+- Undecided: whether finished sheets stay as a history. A yams grid with
+  several columns is not planned.
 
 ## Brand Commitments
 

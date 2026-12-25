@@ -25,11 +25,11 @@ import {
   fewestParticipants
 } from '../draw'
 import {
+  firstDrawOf,
   namesMaxOf,
   namesOf,
   type SheetTable,
-  takesDrawnTeams,
-  withTeamsDrawn
+  withDrawKept
 } from '../sheet-draw'
 import type { SheetDrawLoaderData } from '../sheet-draw-loader'
 import { FingerDraw } from './finger-draw'
@@ -46,15 +46,17 @@ const useSheetDrawData = () => useRouteData<SheetDrawLoaderData>()
 
 /**
  * The draw: what it gives, then the fingers or the names it is between. From
- * a sheet it opens on the sheet's own names and teams, and the teams drawn
- * become the sheet's.
+ * a sheet it opens on the sheet's own names and teams, and the sheet keeps what
+ * was drawn.
  */
-const Draw: React.FC<{ table: SheetTable | null }> = ({ table }) => {
+const Draw: React.FC<{ opened: SheetTable | null }> = ({ opened }) => {
   const translate = useTranslate()
+  // The sheet as the draws leave it: the teams first, then who deals.
+  const [table, setTable] = useState(opened)
   const sheetNames = table === null ? [] : namesOf(table.sheet)
   const namesMax = table === null ? NAMES_MAX : namesMaxOf(table)
   const [kind, setKind] = useState<DrawKind>(
-    table?.game.sides.kind === 'teams' ? 'teams' : 'one'
+    opened === null ? 'one' : firstDrawOf(opened.game)
   )
   const [chosenTeamCount, setChosenTeamCount] = useState(TEAM_COUNTS[0] ?? 2)
   const [names, setNames] = useState<readonly string[]>(() =>
@@ -79,18 +81,11 @@ const Draw: React.FC<{ table: SheetTable | null }> = ({ table }) => {
       'The names could not be remembered'
     )
 
-    if (
-      table !== null &&
-      drawn.outcome.kind === 'teams' &&
-      takesDrawnTeams(table)
-    ) {
-      const dealt = withTeamsDrawn({
-        names: drawn.names,
-        sheet: table.sheet,
-        teams: drawn.outcome.teams
-      })
+    const kept = table === null ? null : withDrawKept({ ...drawn, table })
 
-      setHasSaveFailed(writeSheet(dealt).status === 'failure')
+    if (table !== null && kept !== null) {
+      setTable({ ...table, sheet: kept })
+      setHasSaveFailed(writeSheet(kept).status === 'failure')
     }
   }
 
@@ -159,7 +154,7 @@ const Draw: React.FC<{ table: SheetTable | null }> = ({ table }) => {
 }
 
 /** The draw on its own, opened from the hub. */
-export const DrawPage: React.FC = () => <Draw table={null} />
+export const DrawPage: React.FC = () => <Draw opened={null} />
 
 /** The draw between the players of a sheet, opened from it. */
 export const SheetDrawPage: React.FC = () => {
@@ -168,6 +163,6 @@ export const SheetDrawPage: React.FC = () => {
   return data.status === 'missing' ? (
     <NotFoundPage />
   ) : (
-    <Draw key={data.table.sheet.id} table={data.table} />
+    <Draw key={data.table.sheet.id} opened={data.table} />
   )
 }

@@ -15,7 +15,8 @@ type SegmentedChoiceProps<Value extends string> = Omit<
   layout?: 'grid' | 'row'
   onChange: (value: Value) => void
   options: readonly { label: string; value: Value }[]
-  value: Value
+  /** `null` before anything is picked. */
+  value: Value | null
 }
 
 /**

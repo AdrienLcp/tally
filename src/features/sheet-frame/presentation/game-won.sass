@@ -1,0 +1,15 @@
+@use '../../../presentation/styles/typography'
+
+@layer components
+  .game-won
+    align-items: center
+    display: grid
+    gap: var(--space-m)
+    grid-template-columns: auto minmax(0, 1fr)
+    padding-block: var(--space-xs)
+
+    .won-sentence
+      @include typography.heading
+
+    > .pressable
+      grid-column: 1 / -1

@@ -12,7 +12,7 @@ export type SideKind = 'players' | 'teams'
 /** A side as every page of its sheet shows it: the same pawn, the same name. */
 export type SideView = {
   readonly colour: PawnColour
-  /** What its pawn carries: a team's letter, a player's initial. */
+  /** What its pawn carries: a team's letter, a player's initials. Two sides may share it. */
   readonly letter: string
   /** How many people the side is, a side nobody named counting as one: « gagne » or « gagnent ». */
   readonly headcount: number
@@ -20,6 +20,9 @@ export type SideView = {
 }
 
 const CODE_POINT_OF_A = 65
+
+/** « Mamie Jo » is MJ; a pawn holds no more. */
+const INITIALS_MAX = 2
 
 const letterOf = ({
   index,
@@ -30,10 +33,13 @@ const letterOf = ({
   kind: SideKind
   members: readonly string[]
 }): string => {
-  const initial = Array.from(members[0] ?? '')[0]
+  const initials = (members[0] ?? '')
+    .split(/[\s-]+/)
+    .map((word) => Array.from(word)[0] ?? '')
+    .join('')
 
-  return kind === 'players' && initial !== undefined
-    ? initial.toLocaleUpperCase()
+  return kind === 'players' && initials !== ''
+    ? Array.from(initials).slice(0, INITIALS_MAX).join('').toLocaleUpperCase()
     : String.fromCodePoint(CODE_POINT_OF_A + index)
 }
 

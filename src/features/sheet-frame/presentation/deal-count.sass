@@ -1,0 +1,39 @@
+@use '../../../presentation/styles/typography'
+
+@layer components
+  // A panel reaches a little past the column, so what it holds stays on the column's own edge.
+  .deal-count
+    --ring-ground: var(--surface)
+
+    background: var(--surface)
+    border-radius: var(--radius-surface)
+    display: grid
+    gap: var(--space-m)
+    margin-inline: calc(var(--space-xs) * -1)
+    padding: var(--gutter) var(--space-xs) var(--space-xs)
+
+    .count-words
+      display: grid
+      gap: var(--space-2xs)
+      padding-inline: var(--space-xs)
+
+    .count-outcome
+      @include typography.heading
+
+    .count-formula
+      color: var(--ink-soft)
+
+    .count-takes
+      display: grid
+      grid-template-columns: repeat(var(--pawn-count), minmax(0, 1fr))
+
+    .seat
+      align-content: start
+
+    .count-take
+      color: var(--ink-soft)
+
+      &[data-gain]
+        @include typography.subheading
+
+        color: var(--ink)

@@ -1,0 +1,43 @@
+@use '../../../presentation/styles/typography'
+
+@layer components
+  // The one thing that floats: the values a cell may take.
+  .cell-dock
+    --ring-ground: var(--float)
+
+    background: var(--float)
+    border-radius: var(--radius-surface)
+    box-shadow: 0 0.5rem 2rem var(--shadow)
+    inset-block-end: max(var(--space-s), var(--safe-area-bottom))
+    margin-inline: calc(var(--space-s) * -1)
+    padding-inline: var(--space-s)
+    position: sticky
+    transition: opacity var(--transition-base, 0s), translate var(--transition-slow, 0s) var(--ease-out)
+    z-index: 2
+
+    &[data-closed]
+      opacity: 0
+      translate: 0 var(--space-m)
+
+    .dock-values
+      display: grid
+      gap: var(--space-s)
+      padding-block: var(--space-s)
+
+    .dock-head
+      align-items: center
+      display: flex
+      gap: var(--space-xs)
+      min-block-size: var(--target)
+
+      > .icon-button
+        margin-inline-start: auto
+
+    .dock-line
+      @include typography.subheading
+
+    .keys
+      gap: 0.375rem
+
+    .key
+      min-block-size: var(--target)

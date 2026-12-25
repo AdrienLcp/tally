@@ -1,0 +1,44 @@
+@use '../../../presentation/styles/typography'
+
+@layer components
+  .scoreboard
+    display: grid
+    gap: var(--space-l)
+
+    .scoreboard-side
+      align-items: center
+      display: grid
+      gap: var(--space-s)
+      grid-template-columns: auto minmax(0, 1fr) auto
+
+    .side-name
+      @include typography.side-name
+
+      overflow-wrap: anywhere
+
+    .total
+      @include typography.total
+
+      > *
+        text-box: trim-both cap alphabetic
+
+    [data-lost] .total
+      color: var(--ink-soft)
+
+    &[data-size='m']
+      gap: var(--space-2xs)
+
+      // A row reaches a little past the column, so its pawn stays on the column's own edge.
+      .scoreboard-side
+        border-radius: var(--radius-surface)
+        margin-inline: calc(var(--space-s) * -1)
+        padding: var(--space-xs) var(--space-s)
+        transition: background-color var(--transition-base, 0s)
+
+      [data-active]
+        --ring-ground: var(--surface)
+
+        background: var(--surface)
+
+      .total
+        @include typography.row-total

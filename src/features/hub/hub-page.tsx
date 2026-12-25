@@ -14,6 +14,7 @@ import { GoIcon } from '@/presentation/components/icons'
 import { Link } from '@/presentation/components/link'
 import { Main } from '@/presentation/components/main'
 import { Pawn } from '@/presentation/components/pawn'
+import { figureOf } from '@/presentation/figures'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { LanguageSwitch } from '@/presentation/language-switch'
 import { ThemeSwitch } from '@/presentation/theme-switch'
@@ -56,7 +57,7 @@ const ResumePanel: React.FC<ResumableSheet> = ({
           <li key={place}>
             <Pawn colour={side.colour} letter={side.letter} />
             <span className='resume-name'>{side.name}</span>
-            <span className='resume-total'>{totals[place] ?? 0}</span>
+            <span className='resume-total'>{figureOf(totals[place] ?? 0)}</span>
           </li>
         ))}
       </ul>

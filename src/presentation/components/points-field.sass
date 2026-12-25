@@ -1,0 +1,80 @@
+@use '../styles/focus'
+@use '../styles/typography'
+
+@layer components
+  .points-field
+    display: grid
+    gap: var(--space-xs)
+
+    .points-row
+      align-items: center
+      display: grid
+      gap: var(--space-s)
+      grid-template-columns: 3.25rem minmax(0, 1fr) 3.25rem
+
+    svg
+      block-size: var(--icon-l)
+      inline-size: var(--icon-l)
+
+    .points-value
+      @include focus.ring
+      @include typography.row-total
+
+      background: transparent
+      border: 0
+      border-radius: var(--radius-pill)
+      color: var(--ink)
+      inline-size: 100%
+      min-block-size: 3rem
+      text-align: center
+
+    .scale
+      --thumb-size: 1.75rem
+
+      block-size: var(--target)
+      cursor: pointer
+      // The thumb's centre runs from one end of the bed to the other, its half a thumb short of the column's edge.
+      margin-inline: calc(var(--thumb-size) / 2)
+
+    .scale::before,
+    .scale-fill
+      block-size: 0.5rem
+      border-radius: var(--radius-pill)
+      content: ''
+      inset-block-start: calc(50% - 0.25rem)
+      inset-inline-start: calc(var(--thumb-size) / -2)
+      position: absolute
+
+    .scale::before
+      background: var(--surface-strong)
+      inline-size: calc(100% + var(--thumb-size))
+
+    .scale-fill
+      background: var(--ink)
+      inline-size: calc(100% * var(--at) + var(--thumb-size) / 2)
+
+    // The points the contract asks for, as a hole in the scale.
+    .scale-goal
+      background: var(--ground)
+      block-size: 0.5rem
+      border-radius: 50%
+      box-shadow: inset 0 0 0 0.0625rem var(--rule-strong)
+      inline-size: 0.5rem
+      inset-block-start: calc(50% - 0.25rem)
+      inset-inline-start: calc(100% * var(--goal) - 0.25rem)
+      position: absolute
+      transition: inset-inline-start var(--transition-slow, 0s) var(--ease-out)
+
+    .scale-thumb
+      @include focus.ring
+
+      background: var(--ink)
+      block-size: var(--thumb-size)
+      border: 0.1875rem solid var(--ground)
+      border-radius: 50%
+      inline-size: var(--thumb-size)
+      inset-block-start: 50%
+      transition: scale var(--transition-fast, 0s) var(--ease-out)
+
+      &[data-dragging]
+        scale: 1.15

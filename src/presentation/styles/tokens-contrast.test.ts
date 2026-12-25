@@ -13,7 +13,8 @@ const SURFACES = [
   '--ground',
   '--surface',
   '--surface-strong',
-  '--surface-press'
+  '--surface-press',
+  '--float'
 ]
 
 /** Where a pawn stands: the page, and a panel laid on it. */

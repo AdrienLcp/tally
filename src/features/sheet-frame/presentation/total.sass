@@ -1,0 +1,26 @@
+@layer components
+  // Its voice is the one of whatever holds it.
+  .total
+    display: inline-grid
+    justify-items: end
+    transition: color var(--transition-base, 0s)
+
+    > *
+      grid-area: 1 / 1
+
+    // The new figure rises only while the old one leaves: a sheet that opens shows its totals still.
+    &:has(.leaving-figure) .figure
+      animation: total-rises var(--transition-base, 0s) var(--ease-out)
+
+    .leaving-figure
+      animation: total-leaves var(--transition-base, 0s) var(--ease-out) forwards
+
+  @keyframes total-rises
+    from
+      opacity: 0
+      translate: 0 16%
+
+  @keyframes total-leaves
+    to
+      opacity: 0
+      translate: 0 -16%

@@ -1,0 +1,21 @@
+@use '../styles/focus'
+
+@layer components
+  .pawn-choice
+    display: grid
+    grid-template-columns: repeat(var(--pawn-count), minmax(0, 1fr))
+
+  .pawn-choice .seat
+    @include focus.ring
+
+    border-radius: var(--radius-surface)
+    cursor: pointer
+    padding: var(--space-xs) var(--space-2xs)
+    transition: scale var(--transition-fast, 0s) var(--ease-out)
+
+    &[data-pressed]
+      scale: 0.94
+
+    &[data-hovered] .seat-name,
+    &[data-selected] .seat-name
+      color: var(--ink)

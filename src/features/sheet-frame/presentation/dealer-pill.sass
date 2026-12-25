@@ -1,0 +1,17 @@
+@layer components
+  .dealer-pill
+    --ring-ground: var(--surface-strong)
+
+    justify-self: start
+    padding-inline-start: 0.375rem
+
+    .dealer
+      align-items: center
+      display: flex
+      gap: var(--space-xs)
+      transition: opacity var(--transition-base, 0s), translate var(--transition-base, 0s) var(--ease-out)
+
+      // The next dealer rises into the place of the last one.
+      @starting-style
+        opacity: 0
+        translate: 0 30%

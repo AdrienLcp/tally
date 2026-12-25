@@ -25,7 +25,7 @@ const countingToTen: Ruleset<number, number, 'past_ten'> = {
 
 const rules = {
   ruleset: countingToTen,
-  table: { sideCount: 1, variantId: 'ten' }
+  table: { options: {}, sideCount: 1, variantId: 'ten' }
 }
 
 const logOf = (...points: number[]): LoggedEntry<number>[] =>

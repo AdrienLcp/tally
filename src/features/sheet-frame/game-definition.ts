@@ -12,7 +12,12 @@ import type { SideKind } from './sides'
 export type SidesShape = {
   readonly kind: SideKind
   /** How many sides hold a score. */
-  readonly count: { readonly max: number; readonly min: number }
+  readonly count: {
+    readonly max: number
+    readonly min: number
+    /** How many a new sheet opens with. */
+    readonly usual: number
+  }
   /** How many names one side may hold: one player, a triplette's three. */
   readonly membersMax: number
 }
@@ -27,6 +32,27 @@ export type GameVariant = {
 }
 
 /**
+ * A rule its publisher leaves to the table: whether a tied deal is held over,
+ * how points are rounded. The first choice is the one a new sheet opens with,
+ * and the one a sheet without an answer is counted by.
+ */
+export type GameOption = {
+  /** Kept in every stored sheet, as are its choices' ids: never renamed. */
+  readonly id: string
+  readonly label: PlainTranslationKey
+  readonly choices: readonly [
+    GameOptionChoice,
+    GameOptionChoice,
+    ...GameOptionChoice[]
+  ]
+}
+
+type GameOptionChoice = {
+  readonly id: string
+  readonly label: PlainTranslationKey
+}
+
+/**
  * What the hub and the frame know of a game before its chunk is loaded.
  * A game is this object, registered once in `game-registry.ts`.
  */
@@ -36,8 +62,11 @@ export type GameDefinition = {
   /** The game's common name, never a trademark. */
   readonly name: PlainTranslationKey
   readonly sides: SidesShape
-  /** The first one is offered by default. */
-  readonly variants: readonly [GameVariant, ...GameVariant[]]
+  /** The first one is offered by default; empty for a game played one way. */
+  readonly variants: readonly GameVariant[]
+  readonly options?: readonly GameOption[]
+  /** Cards are dealt: the sheet says whose turn it is to deal. */
+  readonly hasDealer?: boolean
   /** How much is written on a sheet, in the game's own word: « 9 mènes ». */
   readonly entryCount: (written: {
     count: number

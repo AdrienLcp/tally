@@ -1,0 +1,110 @@
+@use '../../../presentation/styles/typography'
+
+@layer components
+  .entry-log
+    .log-head
+      align-items: center
+      display: flex
+      gap: var(--space-s)
+      justify-content: space-between
+      min-block-size: var(--target)
+
+    .log-title
+      @include typography.subheading
+
+    // A row opens its place, then appears; taken back, it fades, then its place closes.
+    .log-rows > li
+      display: grid
+      grid-template-rows: 1fr
+      transition: grid-template-rows var(--transition-slow, 0s) var(--ease-out), opacity var(--transition-base, 0s) var(--transition-fast, 0s)
+
+      // An entry written since the page opened: those a sheet opens on are already there.
+      &[data-new]
+        @starting-style
+          grid-template-rows: 0fr
+          opacity: 0
+
+      // Keyframes, not a transition: an entry taken back while it is still arriving leaves all the same, and says when it is gone.
+      &[data-leaving]
+        animation: row-fades var(--transition-base, 0s) forwards, row-closes var(--transition-slow, 0s) var(--ease-out) var(--transition-fast, 0s) forwards
+
+    .log-row
+      border-radius: var(--radius-pill)
+      margin-inline: calc(var(--space-s) * -1)
+      min-block-size: 0
+      overflow: hidden
+      transition: background-color var(--transition-base, 0s)
+
+      &[data-detailed]
+        border-radius: var(--radius-surface)
+
+    .row-line
+      align-items: center
+      display: flex
+      gap: var(--space-s)
+      min-block-size: 3.25rem
+      padding-inline: var(--space-s) var(--space-2xs)
+
+    .row-actions
+      display: flex
+      flex: none
+      margin-inline-start: calc(var(--space-xs) * -1)
+
+      > .icon-button + .icon-button
+        margin-inline-start: calc(var(--space-2xs) * -1)
+
+    [data-correcting] > .log-row
+      --ring-ground: var(--surface-strong)
+
+      background: var(--surface-strong)
+
+    .row-number
+      @include typography.control
+
+      color: var(--ink-soft)
+      flex: none
+      min-inline-size: 1.25rem
+      text-align: center
+
+    // The score the entry made; the figure that moved is in full ink.
+    .row-score
+      @include typography.control
+
+      color: var(--ink-soft)
+      margin-inline-start: auto
+      white-space: nowrap
+
+      // No action on a closed sheet: the score keeps the row's own room.
+      &:last-child
+        padding-inline-end: var(--space-xs)
+
+      > span + span::before
+        color: var(--ink-soft)
+        content: '–'
+
+      > [data-scored]
+        @include typography.subheading
+
+        color: var(--ink)
+
+    // A pawn or a pip arrives by growing from its centre, the pips one after the other.
+    [data-new] .pawn,
+    [data-new] .die i
+      animation: grows-in var(--transition-slow, 0s) var(--ease-out) backwards
+      animation-delay: calc(var(--transition-fast, 0s) * 0.75)
+
+    [data-new] .die i
+      animation-delay: calc(var(--transition-fast, 0s) * 1.25 + var(--stagger-index, 0) * var(--transition-fast, 0s) * 0.375)
+
+  @keyframes row-fades
+    to
+      opacity: 0
+
+  @keyframes row-closes
+    to
+      grid-template-rows: 0fr
+
+  @keyframes grows-in
+    from
+      opacity: 0
+      scale: 0.3

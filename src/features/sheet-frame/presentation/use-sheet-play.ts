@@ -18,6 +18,7 @@ import { tableOf } from '../sheet'
 type Kept<Entry> = {
   readonly closedAt: number | null
   readonly entries: readonly LoggedEntry<Entry>[]
+  readonly firstDealer: number
 }
 
 /**
@@ -35,7 +36,8 @@ export const useSheetPlay = <Entry, Standing, Refusal extends string>({
 >) => {
   const [kept, setKept] = useState<Kept<Entry>>({
     closedAt: sheet.closedAt,
-    entries
+    entries,
+    firstDealer: sheet.firstDealer ?? 0
   })
   const [isSaveFailing, setIsSaveFailing] = useState(false)
 
@@ -79,7 +81,11 @@ export const useSheetPlay = <Entry, Standing, Refusal extends string>({
 
   return {
     closedAt: kept.closedAt,
+    /** How many times the deal has moved on since the first seat. */
+    dealsMoved: kept.firstDealer + kept.entries.length,
     isSaveFailing,
+    /** The deal goes to the next seat with nothing written: everyone passed. */
+    passDeal: () => keep({ ...kept, firstDealer: kept.firstDealer + 1 }),
     play,
     /** Ends the game at `closedAt`, or with `null` opens the sheet again to correct it. */
     setClosedAt: (closedAt: number | null) => keep({ ...kept, closedAt })

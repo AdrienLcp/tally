@@ -13,7 +13,7 @@ export const petanqueDefinition: GameDefinition = {
   Mark: PetanqueMark,
   name: 'petanque.name',
   // Up to three names a team: a triplette.
-  sides: { count: { max: 2, min: 2 }, kind: 'teams', membersMax: 3 },
+  sides: { count: { max: 2, min: 2, usual: 2 }, kind: 'teams', membersMax: 3 },
   variants: [
     {
       caption: 'petanque.variants.to13.caption',

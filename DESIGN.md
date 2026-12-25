@@ -103,10 +103,9 @@ components:
 # Design System: Tally
 
 The tokens live in `src/presentation/styles/_tokens.sass`; this file says how
-to use them. The app holds the hub, the table of a new sheet, the pétanque
-sheet and its result, the draw, and the backup page; every other game screen
-is still to build, from the example pages under `.impeccable/directions/pions/`
-(`pnpm directions`, then `http://127.0.0.1:5542/`). Those nine pages are the
+to use them. Every screen was built from the example pages under
+`.impeccable/directions/pions/` (`pnpm directions`, then
+`http://127.0.0.1:5542/`). Those nine pages are the
 reference: a screen that differs from them is a decision, written here
 (_Where the app differs from the example pages_). `node
 .impeccable/directions/capture.mjs pions` screenshots them at phone width in
@@ -202,7 +201,7 @@ another takes it from here:
 | `--text-l`            | 1.3125           | a section, a sheet's name in its header                                 |
 | `--text-column-total` | 1.375            | a column's total at the foot of a table: the tarot sheet, the yams grid |
 | `--text-xl`           | 1.75             | a page's title, the hub's « Tally »                                     |
-| `--text-2xl`          | 2.5              | a result: « Mamie Jo & Léa gagnent 13 à 10 »                            |
+| `--text-2xl`          | 2.5              | a count being entered, a total of a game counted in hundreds            |
 | `--text-total`        | 4.5 → 5.5, fluid | a side's total                                                          |
 
 A selected segment keeps its weight: a heavier word would widen and push its
@@ -336,9 +335,24 @@ The draw (`features/draw/presentation/`):
 - **Names of a draw** (`name-draw.tsx`) — the fields of a new sheet, a pawn
   a name; the result is a panel above them: the pawn drawn beside its
   sentence, or the list of teams or ranks.
-- **Scoreboard**, **end entry**, **ends log** (`features/petanque/presentation/`)
-  — a side's pawn, name, total and track; two pawns to pick and six pip
-  keys; the ends, the latest first, each with its two icon buttons.
+- **Scoreboard**, **entry log** (`features/sheet-frame/presentation/`) — a
+  side's pawn, name and total, over pétanque's track or the misses of
+  skittles; the entries, the latest first, each with its two icon buttons.
+- **End entry** (`features/petanque/presentation/`) — two pawns to pick and
+  six pip keys.
+- **Key** (`key.tsx`) — a round key that writes what it says in one touch;
+  as a choice, a line of them holds one answer: a bid, a count of bouts.
+- **Pawn choice** (`pawn-choice.tsx`) — a row of pawns over their names, the
+  one picked ringed: who took.
+- **Points field** (`points-field.tsx`) — a count typed, moved by one, or
+  slid along its scale; the count a contract asks for is a hole in the scale.
+- **Deal count** (`deal-count.tsx`) — a panel at the foot of a deal's entry:
+  how it ends, how it is counted, what each side takes, « Inscrire ».
+- **Dealer** (`dealer-pill.tsx`) — a small pill over the sheet, « Léa
+  distribue »; a touch passes the deal.
+- **Dock** (`features/yams/presentation/cell-dock.tsx`) — the values a yams
+  cell may take, stuck to the bottom on `--float`, the one shadow of the app.
+  The cell it fills is scrolled just above it as it unfolds.
 - **Language switch** (`presentation/language-switch.tsx`) — the segmented
   choice over « Français », « English ».
 - **Segmented choice** (`presentation/components/segmented-choice.tsx`) — one
@@ -354,12 +368,6 @@ The draw (`features/draw/presentation/`):
 - **Panel** — `--surface` and `--radius-surface`, no border
   (`measurement-switch.sass`).
 - **Text link** — underlined, in its text's own colour.
-
-### To build, from the example pages
-
-| Piece | Page to read | What it is                              |
-| ----- | ------------ | --------------------------------------- |
-| Dock  | `yams.html`  | the offered values, stuck to the bottom |
 
 ### Where the app differs from the example pages
 
@@ -378,7 +386,15 @@ The draw (`features/draw/presentation/`):
 - **« Fin de partie »** stays under every played sheet, as a quiet word: a
   table may stop before the score decides, and the result then says
   « Partie arrêtée ».
-- **`--text-2xl`** is not declared: the result is set in `title`.
+- **A house rule** is a labelled segmented choice under the names; a table of
+  players is lengthened by « Ajouter » and shortened by the bin beside a name.
+- **A tarot deal** in the log is a sentence (« Léa, garde, avec Hugo :
+  réussie de 8, petit au bout ») over what it gave each player, in the
+  columns of the totals: it reads without being opened.
+- **A tarot deal's entry** unfolds from « Nouvelle donne »: it is taller than
+  the screen, and the totals are what the table looks at between two deals.
+- **The result** is set in `title`; `--text-2xl` is a deal's count of points and
+  a total beside other columns.
 - **The draw by names** has no example page: « Par les prénoms » under the
   surface leads to it, « Avec les doigts » back. Its result stays above the
   names, with « Terminer »; « Tirer » stays under them and draws again.
@@ -424,7 +440,6 @@ the PNGs.
   reported. Playwright's WebKit for Windows crashes on the view transition
   into the finger page, which an iPhone does not: there it is walked with
   `document.startViewTransition` removed.
-- On `yams.html` the dock covers the last rows until the grid is scrolled.
 - On the hub, belote, coinche and tarot are told apart by their names more
   than by their marks.
 - At five players and 360 px, the tarot sheet's totals are 22 px against a

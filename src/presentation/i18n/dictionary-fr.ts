@@ -17,6 +17,59 @@ export const FR_DICTIONARY = defineDictionary({
     title: 'Sauvegarde',
     unreadable: 'Ce fichier n’a pas pu être lu.'
   },
+  belote: {
+    heldOver: '{count:number} points en jeu',
+    name: 'Belote',
+    outcome: { failed: 'Chute', made: 'Réussie', tied: 'Litige' },
+    rounding: { exact: 'Au point', label: 'Score', toTen: 'À la dizaine' },
+    tie: { fails: 'Chute', heldOver: 'Litige', label: 'Égalité' }
+  },
+  cards: {
+    belote: 'Belote',
+    capot: 'Capot',
+    deal: 'Donne {number:number}',
+    deals: defineTranslation('{count:plural}', {
+      plural: { count: { one: '{?} donne', other: '{?} donnes' } }
+    }),
+    dealsTitle: 'Donnes',
+    defencePoints: 'Défense {points:number}',
+    nobody: 'Non',
+    taker: 'Preneur',
+    takersPoints: 'Points du preneur',
+    variants: {
+      to501: {
+        caption: 'en 501 points',
+        label: '501 points'
+      },
+      to1000: {
+        caption: 'en 1\u00A0000 points',
+        label: '1\u00A0000 points'
+      },
+      to2000: {
+        caption: 'en 2\u00A0000 points',
+        label: '2\u00A0000 points'
+      }
+    }
+  },
+  coinche: {
+    announcedPoints: 'Points d’annonces',
+    announcements: { label: 'Annonces', with: 'Avec', without: 'Sans' },
+    bid: 'Contrat',
+    counting: {
+      label: 'Points marqués',
+      points: 'Faits',
+      pointsAndBid: 'Faits + contrat'
+    },
+    logged: { failed: 'chute', made: 'réussi' },
+    name: 'Coinche',
+    outcome: { failed: 'Chute', made: 'Réussi' },
+    stake: {
+      coinched: 'Coinché',
+      label: 'Coinche',
+      plain: 'Simple',
+      surcoinched: 'Surcoinché'
+    }
+  },
   common: {
     back: 'Retour'
   },
@@ -66,20 +119,37 @@ export const FR_DICTIONARY = defineDictionary({
   frame: {
     close: 'Fin de partie',
     correct: 'Corriger',
+    correctEntry: 'Corriger : {entry}',
+    deal: { blank: 'Donne à inscrire', write: 'Inscrire' },
+    dealer: { deals: '{name} distribue', pass: '{sentence}, passer la donne' },
     member: 'Prénom',
     memberOf: '{side}, prénom {rank:number}',
     newSheet: 'Nouvelle feuille',
     rematch: 'Revanche',
+    removeEntry: 'Retirer : {entry}',
     saveFailed:
       'Le navigateur n’enregistre plus cette feuille : elle sera perdue en quittant la page.',
     score: 'Score',
     sides: {
+      add: 'Ajouter',
       player: 'Joueur {number:number}',
+      remove: 'Retirer {side}',
       team: 'Équipe {letter}'
     },
     start: 'Commencer',
     startFailed: 'Le navigateur a refusé d’enregistrer la feuille.',
-    variant: 'Partie'
+    turn: 'À {name} de jouer',
+    undo: 'Annuler',
+    variant: 'Partie',
+    verdict: {
+      stopped: 'Partie arrêtée',
+      tied: 'Égalité : {names}, {count:number} points',
+      won: '{name} gagne avec {count:number} points',
+      wonTo: defineTranslation(
+        '{name} {people:plural} {winning:number} à {losing:number}',
+        { plural: { people: { one: 'gagne', other: 'gagnent' } } }
+      )
+    }
   },
   hub: {
     newSheet: 'Nouvelle feuille',
@@ -153,7 +223,6 @@ export const FR_DICTIONARY = defineDictionary({
     toHub: 'Accueil'
   },
   petanque: {
-    correctEnd: 'Corriger la mène {number:number}',
     end: 'Mène {number:number}',
     ends: defineTranslation('{count:plural}', {
       plural: { count: { one: '{?} mène', other: '{?} mènes' } }
@@ -164,11 +233,9 @@ export const FR_DICTIONARY = defineDictionary({
       plural: { count: { one: '{?} point', other: '{?} points' } }
     }),
     pointsLabel: 'Points',
-    removeEnd: 'Retirer la mène {number:number}',
     track: defineTranslation('{total:plural} sur {target:number}', {
       plural: { total: { one: '{?} point', other: '{?} points' } }
     }),
-    undo: 'Annuler',
     variants: {
       to11: {
         caption: 'en 11 points',
@@ -178,13 +245,6 @@ export const FR_DICTIONARY = defineDictionary({
         caption: 'en 13 points',
         label: '13 points'
       }
-    },
-    verdict: {
-      stopped: 'Partie arrêtée',
-      won: defineTranslation(
-        '{name} {people:plural} {winning:number} à {losing:number}',
-        { plural: { people: { one: 'gagne', other: 'gagnent' } } }
-      )
     },
     whoScores: 'Qui marque'
   },
@@ -197,10 +257,97 @@ export const FR_DICTIONARY = defineDictionary({
     },
     skipLink: 'Aller au contenu'
   },
+  skittles: {
+    miss: 'Raté',
+    misses: { label: 'Trois ratés', out: 'Éliminé', playOn: 'Continue' },
+    missesInARow: defineTranslation('{count:plural}', {
+      plural: { count: { one: '{?} raté', other: '{?} ratés de suite' } }
+    }),
+    name: 'Quilles finlandaises',
+    out: 'Éliminé',
+    throw: 'Lancer {number:number}',
+    throws: defineTranslation('{count:plural}', {
+      plural: { count: { one: '{?} lancer', other: '{?} lancers' } }
+    }),
+    throwsTitle: 'Lancers',
+    wins: '{count:number}, gagne la partie'
+  },
+  tarot: {
+    alone: 'sans partenaire',
+    bouts: 'Bouts de l’attaque',
+    contract: 'Contrat',
+    contracts: {
+      guard: 'Garde',
+      guardAgainst: 'Garde contre',
+      guardWithout: 'Garde sans',
+      small: 'Petite'
+    },
+    deal: '{taken} : {ended}',
+    handful: {
+      double: 'Double',
+      label: 'Poignée',
+      none: 'Aucune',
+      single: 'Simple',
+      triple: 'Triple'
+    },
+    kingCalled: 'Roi appelé chez',
+    name: 'Tarot',
+    newDeal: 'Nouvelle donne',
+    outcome: {
+      failed: 'Chutée de {margin:number}',
+      made: 'Réussie de {margin:number}'
+    },
+    ownKing: 'Seul',
+    petit: {
+      attack: 'Attaque',
+      defence: 'Défense',
+      label: 'Petit au bout',
+      none: 'Non'
+    },
+    points: 'Points de l’attaque',
+    slam: {
+      announcedFailed: 'Annoncé, chuté',
+      announcedMade: 'Annoncé, réussi',
+      defence: 'De la défense',
+      label: 'Chelem',
+      made: 'Réussi',
+      none: 'Non'
+    },
+    taker: 'Preneur',
+    toMake: '{goal:number} à faire',
+    with: 'avec {name}'
+  },
   theme: {
     dark: 'Sombre',
     label: 'Thème',
     light: 'Clair',
     system: 'Système'
+  },
+  yams: {
+    bonus: 'Bonus',
+    cell: '{name}, {line} : {value}',
+    cells: defineTranslation('{count:plural}', {
+      plural: { count: { one: '{?} case', other: '{?} cases' } }
+    }),
+    clear: 'Vider la case',
+    empty: 'vide',
+    grid: 'Grille',
+    lines: {
+      chance: 'Chance',
+      fives: 'Cinq',
+      fourOfAKind: 'Carré',
+      fours: 'Quatre',
+      fullHouse: 'Full',
+      largeStraight: 'Grande suite',
+      ones: 'As',
+      sixes: 'Six',
+      smallStraight: 'Petite suite',
+      threeOfAKind: 'Brelan',
+      threes: 'Trois',
+      twos: 'Deux',
+      yams: 'Yams'
+    },
+    name: 'Yams',
+    total: 'Total'
   }
 })

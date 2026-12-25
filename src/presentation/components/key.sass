@@ -1,0 +1,39 @@
+@use '../styles/focus'
+@use '../styles/typography'
+
+@layer components
+  .keys
+    display: grid
+    gap: var(--space-xs)
+    grid-template-columns: repeat(var(--key-columns, 6), minmax(0, 1fr))
+
+  .key
+    @include focus.ring
+    @include typography.label
+
+    --die-size: 1.5rem
+
+    align-items: center
+    background: var(--surface-strong)
+    border-radius: var(--radius-pill)
+    color: var(--ink)
+    cursor: pointer
+    display: flex
+    justify-content: center
+    min-block-size: 3rem
+    transition: background-color var(--transition-fast, 0s), color var(--transition-fast, 0s), opacity var(--transition-base, 0s), scale var(--transition-fast, 0s) var(--ease-out)
+
+    &[data-hovered]
+      background: var(--surface-press)
+
+    &[data-pressed]
+      background: var(--surface-press)
+      scale: 0.94
+
+    &[data-selected]
+      background: var(--ink)
+      color: var(--ground)
+
+    &[data-disabled]
+      cursor: default
+      opacity: 0.4

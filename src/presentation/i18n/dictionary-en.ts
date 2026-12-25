@@ -16,6 +16,59 @@ export default defineDictionary({
     title: 'Backup',
     unreadable: 'This file could not be read.'
   },
+  belote: {
+    heldOver: '{count:number} points held over',
+    name: 'Belote',
+    outcome: { failed: 'Failed', made: 'Made', tied: 'Tied' },
+    rounding: { exact: 'To the point', label: 'Score', toTen: 'To the ten' },
+    tie: { fails: 'Taker fails', heldOver: 'Held over', label: 'Tied deal' }
+  },
+  cards: {
+    belote: 'Belote',
+    capot: 'Capot',
+    deal: 'Deal {number:number}',
+    deals: defineTranslation('{count:plural}', {
+      plural: { count: { one: '{?} deal', other: '{?} deals' } }
+    }),
+    dealsTitle: 'Deals',
+    defencePoints: 'Defence {points:number}',
+    nobody: 'No',
+    taker: 'Taker',
+    takersPoints: 'Taker’s points',
+    variants: {
+      to501: {
+        caption: 'to 501 points',
+        label: '501 points'
+      },
+      to1000: {
+        caption: 'to 1,000 points',
+        label: '1,000 points'
+      },
+      to2000: {
+        caption: 'to 2,000 points',
+        label: '2,000 points'
+      }
+    }
+  },
+  coinche: {
+    announcedPoints: 'Announced points',
+    announcements: { label: 'Announcements', with: 'With', without: 'Without' },
+    bid: 'Contract',
+    counting: {
+      label: 'Points scored',
+      points: 'Made',
+      pointsAndBid: 'Made + contract'
+    },
+    logged: { failed: 'failed', made: 'made' },
+    name: 'Coinche',
+    outcome: { failed: 'Failed', made: 'Made' },
+    stake: {
+      coinched: 'Coinched',
+      label: 'Coinche',
+      plain: 'Plain',
+      surcoinched: 'Surcoinched'
+    }
+  },
   common: {
     back: 'Back'
   },
@@ -65,20 +118,37 @@ export default defineDictionary({
   frame: {
     close: 'End game',
     correct: 'Correct',
+    correctEntry: 'Correct: {entry}',
+    deal: { blank: 'Deal to write', write: 'Write' },
+    dealer: { deals: '{name} deals', pass: '{sentence}, pass the deal' },
     member: 'First name',
     memberOf: '{side}, name {rank:number}',
     newSheet: 'New sheet',
     rematch: 'Rematch',
+    removeEntry: 'Remove: {entry}',
     saveFailed:
       'The browser no longer saves this sheet: it will be lost when you leave the page.',
     score: 'Score',
     sides: {
+      add: 'Add',
       player: 'Player {number:number}',
+      remove: 'Remove {side}',
       team: 'Team {letter}'
     },
     start: 'Start',
     startFailed: 'The browser refused to store the sheet.',
-    variant: 'Game'
+    turn: '{name} to play',
+    undo: 'Undo',
+    variant: 'Game',
+    verdict: {
+      stopped: 'Game stopped',
+      tied: 'Tied: {names}, {count:number} points',
+      won: '{name} wins with {count:number} points',
+      wonTo: defineTranslation(
+        '{name} {people:plural} {winning:number} to {losing:number}',
+        { plural: { people: { one: 'wins', other: 'win' } } }
+      )
+    }
   },
   hub: {
     newSheet: 'New sheet',
@@ -154,7 +224,6 @@ export default defineDictionary({
     toHub: 'Home'
   },
   petanque: {
-    correctEnd: 'Correct end {number:number}',
     end: 'End {number:number}',
     ends: defineTranslation('{count:plural}', {
       plural: { count: { one: '{?} end', other: '{?} ends' } }
@@ -165,11 +234,9 @@ export default defineDictionary({
       plural: { count: { one: '{?} point', other: '{?} points' } }
     }),
     pointsLabel: 'Points',
-    removeEnd: 'Remove end {number:number}',
     track: defineTranslation('{total:plural} out of {target:number}', {
       plural: { total: { one: '{?} point', other: '{?} points' } }
     }),
-    undo: 'Undo',
     variants: {
       to11: {
         caption: 'to 11 points',
@@ -179,13 +246,6 @@ export default defineDictionary({
         caption: 'to 13 points',
         label: '13 points'
       }
-    },
-    verdict: {
-      stopped: 'Game stopped',
-      won: defineTranslation(
-        '{name} {people:plural} {winning:number} to {losing:number}',
-        { plural: { people: { one: 'wins', other: 'win' } } }
-      )
     },
     whoScores: 'Who scores'
   },
@@ -198,10 +258,97 @@ export default defineDictionary({
     },
     skipLink: 'Skip to content'
   },
+  skittles: {
+    miss: 'Miss',
+    misses: { label: 'Three misses', out: 'Out', playOn: 'Plays on' },
+    missesInARow: defineTranslation('{count:plural}', {
+      plural: { count: { one: '{?} miss', other: '{?} misses in a row' } }
+    }),
+    name: 'Finnish skittles',
+    out: 'Out',
+    throw: 'Throw {number:number}',
+    throws: defineTranslation('{count:plural}', {
+      plural: { count: { one: '{?} throw', other: '{?} throws' } }
+    }),
+    throwsTitle: 'Throws',
+    wins: '{count:number}, wins the game'
+  },
+  tarot: {
+    alone: 'alone',
+    bouts: 'Attack’s bouts',
+    contract: 'Contract',
+    contracts: {
+      guard: 'Guard',
+      guardAgainst: 'Guard against',
+      guardWithout: 'Guard without',
+      small: 'Small'
+    },
+    deal: '{taken}: {ended}',
+    handful: {
+      double: 'Double',
+      label: 'Handful',
+      none: 'None',
+      single: 'Single',
+      triple: 'Triple'
+    },
+    kingCalled: 'King called',
+    name: 'Tarot',
+    newDeal: 'New deal',
+    outcome: {
+      failed: 'Failed by {margin:number}',
+      made: 'Made by {margin:number}'
+    },
+    ownKing: 'Alone',
+    petit: {
+      attack: 'Attack',
+      defence: 'Defence',
+      label: 'Petit in the last trick',
+      none: 'No'
+    },
+    points: 'Attack’s points',
+    slam: {
+      announcedFailed: 'Announced, failed',
+      announcedMade: 'Announced, made',
+      defence: 'By the defence',
+      label: 'Slam',
+      made: 'Made',
+      none: 'No'
+    },
+    taker: 'Taker',
+    toMake: '{goal:number} to make',
+    with: 'with {name}'
+  },
   theme: {
     dark: 'Dark',
     label: 'Theme',
     light: 'Light',
     system: 'System'
+  },
+  yams: {
+    bonus: 'Bonus',
+    cell: '{name}, {line}: {value}',
+    cells: defineTranslation('{count:plural}', {
+      plural: { count: { one: '{?} cell', other: '{?} cells' } }
+    }),
+    clear: 'Clear the cell',
+    empty: 'empty',
+    grid: 'Grid',
+    lines: {
+      chance: 'Chance',
+      fives: 'Fives',
+      fourOfAKind: 'Four of a kind',
+      fours: 'Fours',
+      fullHouse: 'Full house',
+      largeStraight: 'Large straight',
+      ones: 'Ones',
+      sixes: 'Sixes',
+      smallStraight: 'Small straight',
+      threeOfAKind: 'Three of a kind',
+      threes: 'Threes',
+      twos: 'Twos',
+      yams: 'Yams'
+    },
+    name: 'Yams',
+    total: 'Total'
   }
 })

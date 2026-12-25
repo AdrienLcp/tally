@@ -38,7 +38,7 @@ const play = (
   standingsAfter({
     entries: ends.map((entry, index) => ({ entry, id: index + 1 })),
     ruleset: petanqueRuleset,
-    table: { sideCount: 2, variantId }
+    table: { options: {}, sideCount: 2, variantId }
   })
 
 const scoresAfter = (ends: readonly PetanqueEnd[]) => {

@@ -1,0 +1,15 @@
+@use '../../../presentation/styles/typography'
+
+@layer components
+  .yams-sheet
+    display: grid
+    gap: var(--space-m)
+    grid-template-columns: minmax(0, 1fr)
+
+  .yams-turn
+    @include typography.heading
+
+    align-items: center
+    display: flex
+    gap: var(--space-s)
+    padding-block: var(--space-2xs)

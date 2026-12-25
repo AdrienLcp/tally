@@ -1,7 +1,11 @@
 import type React from 'react'
-import { useId } from 'react'
 
 import type { ClosedSheetProps } from '@/features/sheet-frame/game-module'
+import {
+  ClosedGame,
+  losersOf
+} from '@/features/sheet-frame/presentation/closed-game'
+import { verdictOf } from '@/features/sheet-frame/verdict'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import {
@@ -9,61 +13,33 @@ import {
   type PetanqueStanding,
   petanqueRuleset
 } from '../ruleset/petanque-ruleset'
-import { endRowsOf } from './end-rows'
 import { EndsLog } from './ends-log'
-import { petanqueVerdictOf } from './petanque-verdict'
-import { Scoreboard } from './scoreboard'
+import { PetanqueScoreboard } from './petanque-scoreboard'
 
-import './petanque-closed-sheet.sass'
-import './petanque-sheet.sass'
-
-/** A pétanque sheet once the table ended the game: who won, the score, the ends to read back. */
+/** A pétanque sheet once the table ended the game. */
 export const PetanqueClosedSheet: React.FC<
   ClosedSheetProps<PetanqueEnd, PetanqueStanding>
 > = ({ actions, log, sides }) => {
   const translate = useTranslate()
-  const logTitleId = useId()
-  const { totals } = petanqueRuleset.scoresOf(log.standing)
-  const verdict = petanqueVerdictOf({
+  const verdict = verdictOf({
+    ...petanqueRuleset.scoresOf(log.standing),
     sides,
-    standing: log.standing,
     translate
   })
 
   return (
-    <>
-      <div className='verdict'>
-        <h2 className='verdict-sentence'>
-          {verdict?.sentence ?? translate('petanque.verdict.stopped')}
-        </h2>
-        <p className='verdict-length'>
-          {translate('petanque.ends', { count: log.entries.length })}
-        </p>
-      </div>
-
-      <Scoreboard
-        losers={
-          verdict === null
-            ? []
-            : sides
-                .map((_, place) => place)
-                .filter((place) => place !== verdict.winner)
-        }
-        sides={sides}
-        target={log.standing.target}
-        totals={totals}
-      />
-
-      {actions}
-
-      <section aria-labelledby={logTitleId} className='ends'>
-        <div className='ends-head'>
-          <h2 className='ends-title' id={logTitleId}>
-            {translate('petanque.endsTitle')}
-          </h2>
-        </div>
-        <EndsLog rows={endRowsOf({ log, sides }).toReversed()} />
-      </section>
-    </>
+    <ClosedGame
+      actions={actions}
+      board={
+        <PetanqueScoreboard
+          losers={losersOf({ sideCount: sides.length, verdict })}
+          sides={sides}
+          standing={log.standing}
+        />
+      }
+      length={translate('petanque.ends', { count: log.entries.length })}
+      log={<EndsLog log={log} sides={sides} />}
+      verdict={verdict}
+    />
   )
 }

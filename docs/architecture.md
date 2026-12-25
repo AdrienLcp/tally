@@ -27,7 +27,9 @@ src/
       game-module.ts              what the frame gets once the chunk is loaded
       game-registry.ts            the one place a game is registered
       opened-sheet.ts, stored-log.ts, sheet-loader.ts
-      presentation/               the table of a new sheet, the sheet's page
+      dealer.ts, verdict.ts       who deals, the sentence of a result
+      presentation/               the table of a new sheet, the sheet's page, and
+                                  what the games' sheets are made of
     petanque/       → one folder per game:
       petanque-definition.ts, petanque-module.ts
       ruleset/                    pure rules: a fold over the entries (no React)
@@ -39,7 +41,8 @@ src/
       presentation/               the page, the finger surface, the names
     backup/         → everything the app keeps, out to a file and back
     legal/
-    skittles/, yams/, belote/, coinche/, tarot/ … to come, same shape
+    skittles/, yams/, belote/, coinche/, tarot/   same shape as petanque/
+    belote-deal/    → what belote and coinche count and ask the same way
   infrastructure/
     router/         → the routes; the only folder that imports react-router
     storage/        → one module per key, through @adrienlcp/safe-storage
@@ -52,8 +55,7 @@ src/
 ```
 
 A game registers itself in `game-registry.ts`; the hub and the frame read
-that registry and know nothing else about the game. A game not built yet is
-absent from it, so absent from the hub.
+that registry and know nothing else about the game.
 
 ## Routes
 
@@ -87,7 +89,7 @@ the rules refuse anywhere along the log is refused whole.
 ### The contract
 
 ```ts
-type Table = { sideCount: number; variantId: string }
+type Table = { options: Record<string, string>; sideCount: number; variantId: string }
 type Scores = { totals: readonly number[]; winners: readonly number[] | null }
 
 type Ruleset<Entry, Standing, Refusal extends string> = {
@@ -115,17 +117,14 @@ to a ruleset.
 
 ### The six entries, walked through it
 
-Checked on paper before the frame was written (step 04); only pétanque is
-built.
-
-| Game             | `Entry`                                                | `Standing` remembers                | Refuses                                           | `winners`                                    |
-| ---------------- | ------------------------------------------------------ | ----------------------------------- | ------------------------------------------------- | -------------------------------------------- |
-| Pétanque         | `{ side, points }`                                     | the target, a total a side          | a count out of 1–6, an end past the target        | the first side at the target                 |
-| Finnish skittles | `{ side, score }`, 0 for a miss                        | totals, misses in a row, who is out | a throw by a side that is out                     | the side at exactly 50, or the last one in   |
-| Yams             | `{ side, line, value }`, in any order                  | each side's filled cells            | a cell filled twice, a value its line cannot hold | the highest totals once every cell is filled |
-| Belote           | `{ taker, points, belote, capot }`                     | a total a team                      | points that do not add up                         | the first team at the variant's target       |
-| Coinche          | `{ taker, contract, coinched, made, points }`          | a total a team                      | a contract the variant does not allow             | the first team at the variant's target       |
-| Tarot at five    | `{ taker, partner, contract, bouts, points, bonuses }` | a total a player, summing to zero   | points over 91, a partner who is the taker        | never: the table ends the game               |
+| Game             | `Entry`                                                             | `Standing` remembers                                         | Refuses                                           | `winners`                                    |
+| ---------------- | ------------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------- | -------------------------------------------- |
+| Pétanque         | `{ side, points }`                                                  | the target, a total a side                                   | a count out of 1–6, an end past the target        | the first side at the target                 |
+| Finnish skittles | `{ side, score }`, 0 for a miss                                     | totals, misses in a row, who is out                          | a throw by a side that is out                     | the side at exactly 50, or the last one in   |
+| Yams             | `{ side, line, value }`, in any order                               | each side's filled cells                                     | a cell filled twice, a value its line cannot hold | the highest totals once every cell is filled |
+| Belote           | `{ taker, points, belote, capot }`                                  | a total a team, the points held over                         | points that do not add up                         | the first team at the variant's target       |
+| Coinche          | `{ taker, bid, stake, points, belote, capot, announcements }`       | a total a team, who reached the target by more than a belote | a bid out of the scale, points that do not add up | the first team at the variant's target       |
+| Tarot            | `{ taker, partner, contract, bouts, points, petit, handful, slam }` | a total a player, summing to zero                            | points over 91, a partner who is the taker        | never: the table ends the game               |
 
 What each asked of the contract:
 
@@ -147,9 +146,26 @@ What each asked of the contract:
   frame hands the closed sheet its own actions (the same table again, a new
   sheet, back to correct) as a slot.
 
-Known limit: `Table.variantId` is one string. Pétanque's two targets fit; a
-game whose options combine (the house rules of belote, coinche and tarot,
-steps 08–10) will widen `Table`, not the ruleset.
+`Table.variantId` is the one choice a sheet's caption names (« en 13
+points »); `Table.options` holds the house rules a definition lists, each by
+its id, and a ruleset reads its default for one that is missing: a sheet
+stored before an option existed still counts.
+
+### What the sheets share
+
+`sheet-frame/presentation/` holds the pieces: the scoreboard, the log of
+entries with its corrections (`entry-log.tsx`), the draft of an entry and its
+correction (`use-entry-draft.ts`), the count of a deal before it is written
+(`deal-count.tsx`), the end of a game (`game-won.tsx`, `closed-game.tsx`). A
+game brings its entry form and what a row of its log says.
+
+### The dealer
+
+A definition with `hasDealer` gets « Léa distribue » over its sheet. Who
+deals is derived: the first dealer moved on by the entries written, round the
+seats (`dealer.ts`; partners face each other). Touching it passes the deal by
+moving `firstDealer`, kept on the sheet: a passed deal is not an entry. A
+rematch goes on where the last deal stopped.
 
 ### Sides
 
@@ -230,10 +246,9 @@ stored sheet and its game's definition, never the game's chunk
   in teams and nothing is written on the sheet yet (`sheet-draw.ts`), saved
   as the draw falls. Once an end is written, a side's score belongs to those
   who played it: the draw shows its teams and changes nothing.
-- **The person drawn and the playing order are shown, not kept**: the draw
-  does not know what the table draws one person for, and no game built has
-  a first player, a dealer or an order to hold. The game that has one takes
-  it at its own step.
+- **The order drawn becomes the players' order**, and **the person drawn**
+  deals first where cards are dealt, plays first elsewhere (`withDrawKept`),
+  under the same condition: nothing written yet.
 - A draw by fingers names nobody, so it changes no sheet.
 
 ## Storage

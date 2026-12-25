@@ -1,0 +1,38 @@
+@use '../../../presentation/styles/typography'
+
+@layer components
+  // The totals and every deal share the same columns, a little wider than the page's.
+  .tarot-columns
+    display: grid
+    grid-template-columns: repeat(var(--pawn-count), minmax(0, 1fr))
+    margin-inline: calc(var(--space-s) * -1)
+    text-align: center
+
+    .seat
+      align-content: space-between
+
+    .total
+      @include typography.column-total
+
+      justify-self: center
+
+  .log-row .tarot-columns
+    color: var(--ink-soft)
+    margin-inline: 0
+    padding-block-end: var(--space-s)
+
+    [data-gain]
+      @include typography.subheading
+
+      color: var(--ink)
+
+  .deal-words
+    @include typography.small
+
+    flex: 1
+    min-inline-size: 0
+    padding-block: var(--space-xs)
+    text-wrap: pretty
+
+  .new-deal
+    inline-size: 100%

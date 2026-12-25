@@ -1,0 +1,17 @@
+@use '../styles/typography'
+
+@layer components
+  // A pawn over its name: a player to pick, the head of a column.
+  .seat
+    display: grid
+    gap: var(--space-xs)
+    justify-items: center
+    text-align: center
+
+    .seat-name
+      @include typography.caption
+
+      color: var(--ink-soft)
+      max-inline-size: 100%
+      overflow-wrap: anywhere
+      transition: color var(--transition-fast, 0s)

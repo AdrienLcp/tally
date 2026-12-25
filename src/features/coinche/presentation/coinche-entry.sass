@@ -1,0 +1,13 @@
+@use '../../../presentation/styles/typography'
+
+@layer components
+  .bid-word
+    @include typography.control
+
+  // How the bid stands belongs to the bid above it.
+  .stake-choice
+    justify-self: start
+    margin-block-start: calc(var(--space-s) * -1)
+
+  .announced-points
+    padding-block-start: var(--space-s)

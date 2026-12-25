@@ -1,0 +1,18 @@
+@layer components
+  .score-track
+    display: flex
+    grid-column: 1 / -1
+    justify-content: space-between
+
+    i
+      background: var(--rule)
+      block-size: 1rem
+      border-radius: 50%
+      inline-size: 1rem
+      scale: 0.45
+      transition: scale var(--transition-slow, 0s) var(--ease-out), background-color var(--transition-base, 0s)
+      transition-delay: calc(var(--stagger-index, 0) * var(--transition-fast, 0s) * 0.375)
+
+      &[data-lit]
+        background: var(--pawn-head)
+        scale: 1

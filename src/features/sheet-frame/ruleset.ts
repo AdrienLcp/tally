@@ -4,6 +4,8 @@ import type { Result } from '@adrienlcp/result'
 export type Table = {
   /** How many sides hold a score: two teams, five players. */
   readonly sideCount: number
+  /** The choice made for each of the game's options, by option id. */
+  readonly options: Readonly<Record<string, string>>
   readonly variantId: string
 }
 

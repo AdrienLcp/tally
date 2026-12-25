@@ -1,0 +1,40 @@
+@use '../../../presentation/styles/typography'
+
+@layer components
+  // The questions of an entry, one under the other, then what they amount to.
+  .entry-form
+    display: grid
+    gap: var(--space-l)
+    grid-template-columns: minmax(0, 1fr)
+    padding-block: var(--space-xs)
+
+  .entry-field
+    display: grid
+    gap: var(--space-xs)
+    grid-template-columns: minmax(0, 1fr)
+    justify-items: start
+
+    > *
+      max-inline-size: 100%
+
+    > .field-head,
+    > .keys,
+    > .pawn-choice,
+    > .points-field,
+    > .fold,
+    > .grid
+      inline-size: 100%
+
+    .field-head
+      align-items: baseline
+      display: flex
+      gap: var(--space-s)
+      justify-content: space-between
+
+      > output
+        @include typography.control
+
+    .field-label
+      @include typography.control
+
+      color: var(--ink-soft)

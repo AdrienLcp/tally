@@ -28,11 +28,13 @@ import { Main } from '@/presentation/components/main'
 import { PageHead } from '@/presentation/components/page-head'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
+import { dealerOf, seatsOf } from '../dealer'
 import { variantOf } from '../game-registry'
 import type { OpenedSheet } from '../opened-sheet'
 import { rematchOf } from '../sheet'
 import type { SheetLoaderData } from '../sheet-loader'
 import { sideViewsOf } from '../sides'
+import { DealerPill } from './dealer-pill'
 import { useSheetPlay } from './use-sheet-play'
 
 import './sheet-page.sass'
@@ -48,11 +50,8 @@ const StoredSheet = <Entry, Standing, Refusal extends string>({
 }: OpenedSheet<Entry, Standing, Refusal>) => {
   const translate = useTranslate()
   const goTo = useGoTo()
-  const { closedAt, isSaveFailing, play, setClosedAt } = useSheetPlay({
-    entries,
-    module,
-    sheet
-  })
+  const { closedAt, dealsMoved, isSaveFailing, passDeal, play, setClosedAt } =
+    useSheetPlay({ entries, module, sheet })
   const [hasRematchFailed, setHasRematchFailed] = useState(false)
   useScreenAwake(closedAt === null)
 
@@ -64,6 +63,20 @@ const StoredSheet = <Entry, Standing, Refusal extends string>({
     }),
     variantId: sheet.variantId
   }
+
+  const variant = variantOf({ game, variantId: sheet.variantId })
+  const dealer =
+    game.hasDealer === true
+      ? dealerOf({
+          dealsMoved,
+          seats: seatsOf({
+            membersMax: game.sides.membersMax,
+            sides: sheet.sides,
+            views: table.sides
+          })
+        })
+      : undefined
+  const isWon = module.ruleset.scoresOf(play.standing).winners !== null
 
   /** A sheet ended with nothing written on it is thrown away. */
   const close = (): void => {
@@ -100,9 +113,7 @@ const StoredSheet = <Entry, Standing, Refusal extends string>({
           </IconLink>
         }
         backHref={paths.hub}
-        caption={translate(
-          variantOf({ game, variantId: sheet.variantId }).caption
-        )}
+        caption={variant === undefined ? undefined : translate(variant.caption)}
         title={translate(game.name)}
       />
       <Fold isOpen={isSaveFailing || hasRematchFailed}>
@@ -118,6 +129,11 @@ const StoredSheet = <Entry, Standing, Refusal extends string>({
       >
         {closedAt === null ? (
           <div className='sheet-body'>
+            {dealer !== undefined && (
+              <Fold isOpen={!isWon}>
+                <DealerPill dealer={dealer} onPass={passDeal} />
+              </Fold>
+            )}
             <module.OpenSheet {...table} onClose={close} play={play} />
             <Button onPress={close} variant='quiet'>
               {translate('frame.close')}

@@ -17,9 +17,9 @@ phone is asked for one named thing no browser can show.
 | 03  | Design direction   | Full example pages per direction (hub, sheets, the draw), Adrien picks, the pick enters the app | done 2026-12-23 |
 | 04  | Frame and pétanque | Registry, hub, sides, the log and its corrections, save and resume, backup — on pétanque        | done 2026-12-23 |
 | 05  | The draw           | One person, teams, order — by fingers or by names, alone or from a sheet                        | done 2026-12-24 |
-| 06  | Finnish skittles   | Exactly 50, back to 25 beyond, three misses in a row                                            | to do           |
-| 07  | Yams               | The single 13-line column, cells filled in any order, the upper bonus                           | to do           |
-| 08  | Belote             | Deals between two teams: the taker, the belote, the capot, a failed take                        | to do           |
-| 09  | Coinche            | Contracts, coinche and surcoinche, the scoring a table chooses                                  | to do           |
-| 10  | Tarot              | Three, four and five players: contract, bouts, petit au bout, handfuls, slam, a zero sum        | to do           |
+| 06  | Finnish skittles   | Exactly 50, back to 25 beyond, three misses in a row                                            | done 2026-12-26 |
+| 07  | Yams               | The single 13-line column, cells filled in any order, the upper bonus                           | done 2026-12-26 |
+| 08  | Belote             | Deals between two teams: the taker, the belote, the capot, a failed take                        | done 2026-12-26 |
+| 09  | Coinche            | Contracts, coinche and surcoinche, the scoring a table chooses                                  | done 2026-12-26 |
+| 10  | Tarot              | Three, four and five players: contract, bouts, petit au bout, handfuls, slam, a zero sum        | done 2026-12-26 |
 | 11  | Launch             | Offline and install pass on real phones, share card and crawl files, README, portfolio page     | to do           |

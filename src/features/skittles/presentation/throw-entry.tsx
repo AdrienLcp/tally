@@ -49,7 +49,6 @@ export const ThrowEntry: React.FC<ThrowEntryProps> = ({
                 ? translate('skittles.wins', { count: score })
                 : undefined
             }
-            className='throw-key'
             data-wins={score === winning ? '' : undefined}
             isDisabled={!isOffered(score)}
             key={score}

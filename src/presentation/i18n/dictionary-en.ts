@@ -76,6 +76,33 @@ export default defineDictionary({
     reload: 'Reload',
     title: 'Tally stopped'
   },
+  darts: {
+    bust: 'Bust',
+    double: 'Double {number:number}',
+    finish: {
+      any: 'Anywhere',
+      double: 'On a double',
+      label: 'Finish'
+    },
+    left: '{count:number} left',
+    miss: 'Miss',
+    multiplier: 'Part of the board',
+    multipliers: { double: 'Double', single: 'Single', triple: 'Triple' },
+    name: 'Darts',
+    triple: 'Triple {number:number}',
+    variants: {
+      from301: { caption: 'from 301 points', label: '301' },
+      from501: { caption: 'from 501 points', label: '501' },
+      from701: { caption: 'from 701 points', label: '701' }
+    },
+    visit: 'Visit {number:number}',
+    visits: defineTranslation('{count:plural}', {
+      plural: { count: { one: '{?} visit', other: '{?} visits' } }
+    }),
+    visitsTitle: 'Visits',
+    wins: '{dart}, wins the game',
+    won: '{name} wins in {count:number} darts'
+  },
   draw: {
     again: 'Again',
     byFingers: 'With fingers',
@@ -148,6 +175,22 @@ export default defineDictionary({
         '{name} {people:plural} {winning:number} to {losing:number}',
         { plural: { people: { one: 'wins', other: 'win' } } }
       )
+    }
+  },
+  free: {
+    erase: 'Erase',
+    line: 'Line {number:number}',
+    lines: defineTranslation('{count:plural}', {
+      plural: { count: { one: '{?} line', other: '{?} lines' } }
+    }),
+    linesTitle: 'Lines',
+    name: 'Free sheet',
+    next: 'Next player',
+    sign: 'Change the sign',
+    wins: {
+      highest: 'The highest',
+      label: 'Winning total',
+      lowest: 'The lowest'
     }
   },
   hub: {

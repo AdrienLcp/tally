@@ -1,11 +1,12 @@
 import type React from 'react'
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 
 import type { OpenSheetProps } from '@/features/sheet-frame/game-module'
 import { GameWon } from '@/features/sheet-frame/presentation/game-won'
 import { verdictOf } from '@/features/sheet-frame/verdict'
 import { Fold } from '@/presentation/components/fold'
 import { Pawn } from '@/presentation/components/pawn'
+import { useKeptAboveDock } from '@/presentation/components/use-kept-above-dock'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { useLast } from '@/presentation/use-last'
 
@@ -43,28 +44,7 @@ export const YamsSheet: React.FC<OpenSheetProps<YamsCell, YamsStanding>> = ({
   )
   const pickedPlayer = sides[picked?.side ?? -1]
 
-  // The dock covers the lines it stands on: as it unfolds, the cell it fills
-  // is kept just above it.
-  useEffect(() => {
-    const dock = sheet.current?.querySelector('.cell-dock')
-
-    if (picked === null || dock === null || dock === undefined) {
-      return
-    }
-
-    const observer = new ResizeObserver(() => {
-      sheet.current?.style.setProperty(
-        '--dock-height',
-        `${dock.getBoundingClientRect().height}px`
-      )
-      sheet.current
-        ?.querySelector('.cell[data-selected]')
-        ?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
-    })
-    observer.observe(dock)
-
-    return () => observer.disconnect()
-  }, [picked])
+  useKeptAboveDock({ picked, pickedSelector: '.cell[data-selected]', sheet })
 
   const fill = (value: number): void => {
     if (picked === null) {

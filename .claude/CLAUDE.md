@@ -1,8 +1,8 @@
 # Tally
 
 The score sheet of a game played around a table — pétanque, Finnish
-skittles, yams, belote, coinche, tarot — on one phone, offline, with no
-account. It also draws who starts, with fingers on the screen or from the
+skittles, darts, yams, belote, coinche, tarot, or a free sheet for any other
+— on one phone, offline, with no account. It also draws who starts, with fingers on the screen or from the
 players' names. Personal project (`github.com/AdrienLcp/tally`, served at
 `tally.adrienlcp.com`).
 

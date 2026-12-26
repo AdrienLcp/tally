@@ -233,7 +233,7 @@ text and up to 4 % narrower on a single bold word (« Éditeur », 74.5 against
 ## Elevation & Depth
 
 Flat colour. One soft shadow in the whole app, under what truly floats over
-the page: the dock of values stuck to the bottom of the yams grid
+the page: the dock stuck to the bottom of a yams grid or a free sheet
 (`0 0.5rem 2rem`, the ink at 14 %). No gradient, no glass, no glow, no stack
 of identical rounded cards.
 
@@ -341,7 +341,8 @@ The draw (`features/draw/presentation/`):
 - **End entry** (`features/petanque/presentation/`) — two pawns to pick and
   six pip keys.
 - **Key** (`key.tsx`) — a round key that writes what it says in one touch;
-  as a choice, a line of them holds one answer: a bid, a count of bouts.
+  as a choice, a line of them holds one answer: a bid, a count of bouts. The
+  key that wins the game is ringed.
 - **Pawn choice** (`pawn-choice.tsx`) — a row of pawns over their names, the
   one picked ringed: who took.
 - **Points field** (`points-field.tsx`) — a count typed, moved by one, or
@@ -350,9 +351,16 @@ The draw (`features/draw/presentation/`):
   how it ends, how it is counted, what each side takes, « Inscrire ».
 - **Dealer** (`dealer-pill.tsx`) — a small pill over the sheet, « Léa
   distribue »; a touch passes the deal.
-- **Dock** (`features/yams/presentation/cell-dock.tsx`) — the values a yams
-  cell may take, stuck to the bottom on `--float`, the one shadow of the app.
-  The cell it fills is scrolled just above it as it unfolds.
+- **Dock** (`dock.tsx`) — the keys that fill what is picked, stuck to the
+  bottom on `--float`, the one shadow of the app: the values of a yams cell,
+  the points of a free sheet. What it fills is scrolled just above it as it
+  unfolds (`use-kept-above-dock.ts`).
+- **Free board** (`features/free/presentation/free-board.tsx`) — the sides of
+  a free sheet, each row a pill to press: ringed once picked, the points
+  being written beside its total.
+- **Visit entry** (`features/darts/presentation/visit-entry.tsx`) — three
+  rings a dart fills with the ink as it lands, touched to take it back, over
+  one key a sector.
 - **Language switch** (`presentation/language-switch.tsx`) — the segmented
   choice over « Français », « English ».
 - **Segmented choice** (`presentation/components/segmented-choice.tsx`) — one

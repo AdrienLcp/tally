@@ -1,0 +1,17 @@
+@use '../../../presentation/styles/typography'
+
+@layer components
+  .visit-words
+    @include typography.control
+
+    display: flex
+    flex-wrap: wrap
+    gap: 0 var(--space-xs)
+
+    .visit-figures
+      white-space: nowrap
+      word-spacing: var(--space-2xs)
+
+    // A bust visit took nothing off the score.
+    &[data-bust]
+      color: var(--ink-soft)

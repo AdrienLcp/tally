@@ -21,9 +21,9 @@ or lies on the table. Adrien's own family tables are the first.
 ## Product Purpose
 
 Tally is the score sheet of a game played around a table: pétanque, Finnish
-skittles, yams, belote, coinche, tarot. One phone keeps the score of one
-game, does the counting the rules ask for, and takes a wrong entry back. It
-also draws one person, the teams or the playing order, with fingers on the
+skittles, darts, yams, belote, coinche, tarot, and a free sheet for any other
+game counted in points. One phone keeps the score of one game, does the
+counting the rules ask for, and takes a wrong entry back. It also draws one person, the teams or the playing order, with fingers on the
 screen or from the players' names. Success is a family table
 that reaches for Tally instead of paper and a pen, and a tarot deal counted
 without an argument.
@@ -33,7 +33,8 @@ without an argument.
 Each game is scored by its own rules, written from the text its federation or
 its maker publishes and tested on that text's worked examples: the sheet
 knows a tarot contract, a coinche, a skittles score that falls back to 25. A
-counter adds numbers; Tally counts the game. And the score is a log of what
+counter adds numbers; Tally counts the game, and the free sheet is there for
+the games it does not know. And the score is a log of what
 happened, so any entry, however old, is corrected or taken back.
 
 ## Operating Context
@@ -60,7 +61,8 @@ happened, so any entry, however old, is corrected or taken back.
   bracket, a second screen — is Scoreboard (`C:/git/scoreboard`), never here.
 - The first version holds, in build order: pétanque, Finnish skittles
   (Mölkky's scoring), yams (the single 13-line column), belote, coinche,
-  tarot at three, four and five players.
+  tarot at three, four and five players. Darts (501) and the free sheet were
+  added on 2026-12-26.
 - A score is derived from the ordered log of a sheet's entries, never stored.
 - The draw gives one of three results — one person (who starts, who deals:
   the table knows), the teams, the playing order — from fingers resting on
@@ -71,7 +73,8 @@ happened, so any entry, however old, is corrected or taken back.
   a score, a player or a team; an **entry** is one thing that happened — an
   end, a throw, a cell, a deal.
 - Each game's options are the choices its published rules leave open
-  (`docs/games/`); the house rules of Adrien's own tables are still to ask.
+  (`docs/games/`). Adrien has no house rule to add (2026-12-26): the
+  published rules decide.
 - Undecided: whether finished sheets stay as a history. A yams grid with
   several columns is not planned.
 

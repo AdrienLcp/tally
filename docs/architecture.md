@@ -41,7 +41,7 @@ src/
       presentation/               the page, the finger surface, the names
     backup/         → everything the app keeps, out to a file and back
     legal/
-    skittles/, yams/, belote/, coinche/, tarot/   same shape as petanque/
+    skittles/, darts/, yams/, belote/, coinche/, tarot/, free/   same shape as petanque/
     belote-deal/    → what belote and coinche count and ask the same way
   infrastructure/
     router/         → the routes; the only folder that imports react-router
@@ -49,8 +49,8 @@ src/
     pwa/            → manifest, service worker registration
     clock.ts, ids.ts, browser.ts, diagnostics.ts, random.ts
   presentation/
-    components/     → pawn, die, mark, pill, icon button, fold, text field,
-                      segmented choice, page head
+    components/     → pawn, die, mark, pill, icon button, fold, dock, text
+                      field, segmented choice, page head
     i18n/, styles/
 ```
 
@@ -115,16 +115,18 @@ side by side, so a module is sealed (`sealGameModule`) and its three types
 come back together to whoever opens it — no cast, no `unknown` entry handed
 to a ruleset.
 
-### The six entries, walked through it
+### The entries, walked through it
 
 | Game             | `Entry`                                                             | `Standing` remembers                                         | Refuses                                           | `winners`                                    |
 | ---------------- | ------------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------- | -------------------------------------------- |
 | Pétanque         | `{ side, points }`                                                  | the target, a total a side                                   | a count out of 1–6, an end past the target        | the first side at the target                 |
 | Finnish skittles | `{ side, score }`, 0 for a miss                                     | totals, misses in a row, who is out                          | a throw by a side that is out                     | the side at exactly 50, or the last one in   |
+| Darts            | `{ side, darts }`, one to three darts                               | the score each side has left, its darts, the last visit      | a visit once the leg is won, a triple bull        | the side that brings its score to zero       |
 | Yams             | `{ side, line, value }`, in any order                               | each side's filled cells                                     | a cell filled twice, a value its line cannot hold | the highest totals once every cell is filled |
 | Belote           | `{ taker, points, belote, capot }`                                  | a total a team, the points held over                         | points that do not add up                         | the first team at the variant's target       |
 | Coinche          | `{ taker, bid, stake, points, belote, capot, announcements }`       | a total a team, who reached the target by more than a belote | a bid out of the scale, points that do not add up | the first team at the variant's target       |
 | Tarot            | `{ taker, partner, contract, bouts, points, petit, handful, slam }` | a total a player, summing to zero                            | points over 91, a partner who is the taker        | never: the table ends the game               |
+| Free sheet       | `{ points }`, one count a side                                      | a total a side                                               | a line that gives nothing                         | never: the table ends the game               |
 
 What each asked of the contract:
 
@@ -137,7 +139,7 @@ What each asked of the contract:
   again; correcting a pétanque end offers the counts the rest of the log
   still allows.
 - **`winners` is a list, or `null`.** Two players may tie at yams; at tarot
-  the score never decides, so a game is ended by the table: `closedAt` on
+  and on a free sheet the score never decides, so a game is ended by the table: `closedAt` on
   the sheet, set by the frame's « Fin de partie », which every game gets. A
   sheet ended with nothing written is removed.
 - **`Table` carries the count of sides.** Tarot at three, four or five and

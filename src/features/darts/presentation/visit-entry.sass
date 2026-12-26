@@ -1,0 +1,67 @@
+@use '../../../presentation/styles/typography'
+
+@layer components
+  .visit-entry
+    display: grid
+    gap: var(--space-m)
+    padding-block: var(--space-xs)
+
+    .visit-head
+      align-items: center
+      display: flex
+      gap: var(--space-s)
+
+    .visit-title
+      @include typography.heading
+
+    // Three places on one line, and what the darts thrown so far leave.
+    .visit-darts
+      align-items: center
+      display: flex
+      gap: var(--space-xs)
+
+    .visit-place
+      display: grid
+      inline-size: 3.5rem
+      min-block-size: var(--target)
+
+      > *
+        grid-area: 1 / 1
+
+    // A place no dart holds yet is only read: a ring.
+    .visit-hole
+      border-radius: var(--radius-pill)
+      box-shadow: inset 0 0 0 var(--stroke-bold) var(--rule)
+
+    .thrown-dart
+      animation: dart-lands var(--transition-slow, 0s) var(--ease-out)
+      background: var(--ink)
+      color: var(--ground)
+      min-block-size: var(--target)
+
+      &[data-hovered],
+      &[data-pressed]
+        background: var(--ink)
+
+    .visit-left
+      @include typography.control
+
+      color: var(--ink-soft)
+      margin-inline-start: auto
+
+    .segmented-choice
+      justify-self: start
+
+    .keys
+      --key-columns: 5
+
+    .bull-key
+      grid-column: span 2
+
+    .miss-key
+      grid-column: span 3
+
+  @keyframes dart-lands
+    from
+      opacity: 0
+      scale: 0.3

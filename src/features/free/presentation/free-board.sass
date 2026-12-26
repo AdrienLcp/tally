@@ -1,0 +1,58 @@
+@use '../../../presentation/styles/focus'
+@use '../../../presentation/styles/typography'
+
+@layer components
+  .free-board
+    display: grid
+    gap: var(--space-2xs)
+
+    // A row reaches a little past the column, so its pawn stays on the column's own edge.
+    li
+      margin-inline: calc(var(--space-s) * -1)
+
+  .free-row
+    @include focus.ring
+
+    --ring-ground: var(--surface)
+
+    align-items: center
+    background: var(--surface)
+    border-radius: var(--radius-pill)
+    color: var(--ink)
+    cursor: pointer
+    display: grid
+    gap: var(--space-s)
+    grid-template-columns: auto minmax(0, 1fr) auto auto
+    inline-size: 100%
+    min-block-size: 3.5rem
+    padding: var(--space-xs) var(--space-m) var(--space-xs) var(--space-s)
+    // Set by the sheet to the height of the dock that covers its last rows.
+    scroll-margin-block-end: calc(var(--dock-height, 0rem) + var(--space-l))
+    text-align: start
+    transition: background-color var(--transition-fast, 0s), box-shadow var(--transition-fast, 0s)
+
+    &[data-hovered],
+    &[data-pressed]
+      background: var(--surface-strong)
+
+    &[data-selected]
+      box-shadow: inset 0 0 0 var(--stroke-bold) var(--ink)
+
+    .row-name
+      @include typography.side-name
+
+      overflow-wrap: anywhere
+
+    // What the line being written gives this side.
+    .row-pending
+      @include typography.subheading
+
+      color: var(--ink-soft)
+      transition: opacity var(--transition-base, 0s), scale var(--transition-base, 0s) var(--ease-out)
+
+      &[data-blank]
+        opacity: 0
+        scale: 0.6
+
+    .total
+      @include typography.row-total

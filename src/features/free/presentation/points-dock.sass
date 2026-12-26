@@ -1,0 +1,18 @@
+@use '../../../presentation/styles/typography'
+
+@layer components
+  .points-side
+    @include typography.subheading
+
+    overflow-wrap: anywhere
+
+  .points-typed
+    @include typography.row-total
+
+    margin-inline-start: auto
+
+    &[data-blank]
+      color: var(--ink-soft)
+
+  .points-keys
+    --key-columns: 4

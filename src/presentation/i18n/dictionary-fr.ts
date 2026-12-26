@@ -77,6 +77,33 @@ export const FR_DICTIONARY = defineDictionary({
     reload: 'Recharger',
     title: 'Tally s’est arrêté'
   },
+  darts: {
+    bust: 'Dépassé',
+    double: 'Double {number:number}',
+    finish: {
+      any: 'N’importe où',
+      double: 'Sur un double',
+      label: 'Finir'
+    },
+    left: 'reste {count:number}',
+    miss: 'Raté',
+    multiplier: 'Zone touchée',
+    multipliers: { double: 'Double', single: 'Simple', triple: 'Triple' },
+    name: 'Fléchettes',
+    triple: 'Triple {number:number}',
+    variants: {
+      from301: { caption: 'en 301 points', label: '301' },
+      from501: { caption: 'en 501 points', label: '501' },
+      from701: { caption: 'en 701 points', label: '701' }
+    },
+    visit: 'Volée {number:number}',
+    visits: defineTranslation('{count:plural}', {
+      plural: { count: { one: '{?} volée', other: '{?} volées' } }
+    }),
+    visitsTitle: 'Volées',
+    wins: '{dart}, gagne la partie',
+    won: '{name} gagne en {count:number} fléchettes'
+  },
   draw: {
     again: 'Relancer',
     byFingers: 'Avec les doigts',
@@ -149,6 +176,22 @@ export const FR_DICTIONARY = defineDictionary({
         '{name} {people:plural} {winning:number} à {losing:number}',
         { plural: { people: { one: 'gagne', other: 'gagnent' } } }
       )
+    }
+  },
+  free: {
+    erase: 'Effacer',
+    line: 'Ligne {number:number}',
+    lines: defineTranslation('{count:plural}', {
+      plural: { count: { one: '{?} ligne', other: '{?} lignes' } }
+    }),
+    linesTitle: 'Lignes',
+    name: 'Feuille libre',
+    next: 'Joueur suivant',
+    sign: 'Changer le signe',
+    wins: {
+      highest: 'Le plus haut',
+      label: 'Total gagnant',
+      lowest: 'Le plus bas'
     }
   },
   hub: {

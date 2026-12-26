@@ -28,6 +28,7 @@ the state was refused (the message says which), `2` a bad option; `ci:watch --no
 | `pnpm hosting:create`    | The Pages project, its domain and DNS record, whichever is missing; before the first deploy, or to check         | on Cloudflare, only what is missing |
 | `pnpm lighthouse`        | Every page at 100 in accessibility, best practices and SEO, after `pnpm build`; before shipping a visible change | `lighthouse-reports/`               |
 | `pnpm icons [--dry-run]` | The home-screen PNGs from `scripts/icons/*.svg`; after editing an icon SVG                                       | `public/icons/*.png`                |
+| `pnpm share:image`       | The card a shared link shows; after a change of the brand mark or its colours                                    | `public/og-image.png`               |
 
 ## Where things live
 

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { createServer } from 'node:net'
 import { join } from 'node:path'
@@ -42,8 +43,12 @@ Exits 0 when every page scores 100, 1 otherwise.`)
 const ROOT = join(import.meta.dirname, '..')
 const REPORT_DIR = join(ROOT, 'lighthouse-reports')
 
-/** A public site reads its pages from its sitemap instead. */
-const AUDITED_PATHS = ['/', '/new/petanque', '/draw', '/backup', '/legal']
+/** Every page of the sitemap, which a test holds to the app's routes. */
+const AUDITED_PATHS = [
+  ...readFileSync(join(ROOT, 'public/sitemap.xml'), 'utf8').matchAll(
+    /<loc>([^<]*)<\/loc>/g
+  )
+].map(([, address = '']) => new URL(address).pathname)
 
 const GATED_CATEGORIES = ['accessibility', 'best-practices', 'seo']
 const MIN_SCORE = 100

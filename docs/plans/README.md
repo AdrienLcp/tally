@@ -22,4 +22,4 @@ phone is asked for one named thing no browser can show.
 | 08  | Belote             | Deals between two teams: the taker, the belote, the capot, a failed take                        | done 2026-12-26 |
 | 09  | Coinche            | Contracts, coinche and surcoinche, the scoring a table chooses                                  | done 2026-12-26 |
 | 10  | Tarot              | Three, four and five players: contract, bouts, petit au bout, handfuls, slam, a zero sum        | done 2026-12-26 |
-| 11  | Launch             | Offline and install pass on real phones, share card and crawl files, README, portfolio page     | to do           |
+| 11  | Launch             | Offline and install pass on real phones, share card and crawl files, README, portfolio page     | phones left     |

@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { resolve } from 'node:path'
 
 import { metricTwins } from '@adrienlcp/styles/metric-twins'
@@ -30,6 +31,8 @@ export default defineConfig({
     VitePWA({
       filename: 'service-worker.ts',
       injectManifest: {
+        // Link previews fetch it; the app never draws it.
+        globIgnores: ['og-image.png'],
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest}'],
         // One classic script: the worker imports nothing at runtime, and the
         // 'es' build passes Rolldown the deprecated inlineDynamicImports.
@@ -50,5 +53,13 @@ export default defineConfig({
   server: {
     port: 5540,
     strictPort: true
+  },
+  test: {
+    coverage: {
+      exclude: ['**/*.test.{ts,tsx}', '**/*.d.ts'],
+      include: ['src/**/*.{ts,tsx}'],
+      provider: 'v8',
+      reporter: ['text', 'html', 'json-summary']
+    }
   }
 })

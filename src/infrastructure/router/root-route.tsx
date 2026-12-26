@@ -13,6 +13,7 @@ import { AppShell } from '@/presentation/app-shell'
 import { focusMain } from '@/presentation/components/main'
 import { RouterProvider } from '@/presentation/components/router-provider'
 
+import { DocumentCanonical } from './document-canonical'
 import { ignoreSupersededNavigation } from './navigation'
 
 declare module 'react-aria-components' {
@@ -60,6 +61,7 @@ export const RootRoute: React.FC = () => {
       }}
       {...hrefResolution}
     >
+      <DocumentCanonical />
       <AppShell>
         {/* Keyed on the address: unkeyed, it also fires on the first load and on every router update in between. */}
         <ViewTransition default='none' enter='auto' exit='auto' key={pathname}>

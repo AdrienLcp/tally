@@ -3,9 +3,10 @@ import type React from 'react'
 import {
   Button as AriaButton,
   type ButtonProps as AriaButtonProps,
-  Radio,
   RadioGroup
 } from 'react-aria-components'
+
+import { RadioOption } from './radio-option'
 
 import './key.sass'
 
@@ -51,14 +52,14 @@ export const KeyChoice = <Value extends string>({
     value={value}
   >
     {options.map((option) => (
-      <Radio
+      <RadioOption
         aria-label={option.label}
         className='key'
         key={option.value}
         value={option.value}
       >
         {option.content}
-      </Radio>
+      </RadioOption>
     ))}
   </RadioGroup>
 )

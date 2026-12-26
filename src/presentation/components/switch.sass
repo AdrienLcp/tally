@@ -2,6 +2,10 @@
 @use '../styles/typography'
 
 @layer components
+  // The button inside is the item its parent lays out.
+  .switch-field
+    display: contents
+
   .switch
     @include focus.ring('.track')
 

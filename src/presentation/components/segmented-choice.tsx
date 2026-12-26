@@ -1,5 +1,7 @@
 import { composeClassName } from '@adrienlcp/react-aria'
-import { Radio, RadioGroup, type RadioGroupProps } from 'react-aria-components'
+import { RadioGroup, type RadioGroupProps } from 'react-aria-components'
+
+import { RadioOption } from './radio-option'
 
 import './segmented-choice.sass'
 
@@ -44,9 +46,9 @@ export const SegmentedChoice = <Value extends string>({
     value={value}
   >
     {options.map((option) => (
-      <Radio className='segment' key={option.value} value={option.value}>
+      <RadioOption className='segment' key={option.value} value={option.value}>
         <span className='segment-word'>{option.label}</span>
-      </Radio>
+      </RadioOption>
     ))}
   </RadioGroup>
 )

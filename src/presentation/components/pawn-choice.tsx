@@ -1,8 +1,9 @@
 import type React from 'react'
-import { Radio, RadioGroup } from 'react-aria-components'
+import { RadioGroup } from 'react-aria-components'
 
 import { Pawn } from './pawn'
 import type { PawnColour } from './pawn-colour'
+import { RadioOption } from './radio-option'
 
 import './pawn-choice.sass'
 import './seat.sass'
@@ -38,10 +39,10 @@ export const PawnChoice: React.FC<PawnChoiceProps> = ({
     value={value === null ? null : String(value)}
   >
     {options.map(({ colour, letter, name, place }) => (
-      <Radio className='seat' key={place} value={String(place)}>
+      <RadioOption className='seat' key={place} value={String(place)}>
         <Pawn colour={colour} letter={letter} />
         <span className='seat-name'>{name}</span>
-      </Radio>
+      </RadioOption>
     ))}
   </RadioGroup>
 )

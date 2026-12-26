@@ -35,10 +35,7 @@ export type PetanqueStanding = {
 }
 
 export type PetanqueRefusal =
-  | 'game_over'
-  | 'not_a_count'
-  | 'past_target'
-  | 'unknown_side'
+  'game_over' | 'not_a_count' | 'past_target' | 'unknown_side'
 
 export const petanqueRuleset: Ruleset<
   PetanqueEnd,

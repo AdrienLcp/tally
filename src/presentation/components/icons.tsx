@@ -16,7 +16,7 @@ export {
   Plus as MoreIcon,
   Plus as NewSheetIcon,
   RefreshCw as RematchIcon,
-  Trash2 as RemoveIcon,
+  Trash as RemoveIcon,
   Undo2 as UndoIcon,
   Upload as ImportIcon
 } from 'lucide-react'

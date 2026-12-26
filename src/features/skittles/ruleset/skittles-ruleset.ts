@@ -43,10 +43,7 @@ export type SkittlesStanding = {
 }
 
 export type SkittlesRefusal =
-  | 'game_over'
-  | 'not_a_throw'
-  | 'out'
-  | 'unknown_side'
+  'game_over' | 'not_a_throw' | 'out' | 'unknown_side'
 
 const isWinner = ({ total }: SideStanding): boolean => total === WINNING_SCORE
 

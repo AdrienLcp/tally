@@ -84,10 +84,7 @@ export type CoincheStanding = {
 }
 
 export type CoincheRefusal =
-  | 'game_over'
-  | 'no_announcements'
-  | 'not_a_bid'
-  | 'not_a_count'
+  'game_over' | 'no_announcements' | 'not_a_bid' | 'not_a_count'
 
 export type CoincheOutcome = 'failed' | 'made'
 

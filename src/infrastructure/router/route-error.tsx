@@ -31,6 +31,9 @@ export const ErrorScreen: React.FC = () => {
         <Button onPress={reloadPage} variant='primary'>
           {translate('crash.reload')}
         </Button>
+        <Link href={paths.hub} variant='quiet'>
+          {translate('notFound.toHub')}
+        </Link>
       </Main>
     </AppShell>
   )

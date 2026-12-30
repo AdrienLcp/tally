@@ -27,7 +27,7 @@ are French (reference) and English.
 
 ## Rules that matter most
 
-1. **No server, nothing to pay.** Static files on Cloudflare Pages; every
+1. **No server, nothing to pay.** Static files on Cloudflare Workers; every
    sheet, name and setting lives on the device.
 2. **A ruleset comes from the published rules**, of the game's federation or
    its maker, cited in `docs/games/<game>.md` and read at that game's step.

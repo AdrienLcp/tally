@@ -1,5 +1,2 @@
-https://tally-2gh.pages.dev/*
-  X-Robots-Tag: noindex
-
-https://:deployment.tally-2gh.pages.dev/*
-  X-Robots-Tag: noindex
+/*
+  X-Content-Type-Options: nosniff

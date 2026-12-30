@@ -6,11 +6,10 @@ replaces its part of this file with what was built.
 ## No server, nothing to pay
 
 Everything is computed and kept on the device. The app is static files on
-Cloudflare Pages (free), served at `tally.adrienlcp.com`, deployed from `main`
-by GitHub Actions (`docs/operations/`). The Pages project is `tally`, its own
-host `tally-2gh.pages.dev` (kept out of search engines by `public/_headers`);
-the custom domain is a proxied CNAME to it. Unknown paths answer 200 with the
-app.
+Cloudflare Workers (static assets, free), served at `tally.adrienlcp.com`,
+deployed from `main` by GitHub Actions (`docs/operations/`). The Worker holds no
+code: `cloudflare.config.ts` names it and its domain. Unknown paths answer 200
+with the app.
 
 ## Layout
 

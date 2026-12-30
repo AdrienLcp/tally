@@ -33,6 +33,7 @@
     "Mölkky",
     "noindex",
     "nointeraction",
+    "nosniff",
     "nowrap",
     "nums",
     "oklab",
@@ -53,6 +54,7 @@
     "thead",
     "tnum",
     "urlset",
-    "vmax"
+    "vmax",
+    "workerd"
   ]
 }

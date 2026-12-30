@@ -62,7 +62,7 @@ pnpm validate   # lint, spell, build, test: what CI runs
 
 ## Deploy
 
-Every push to `main` that passes CI deploys `dist/` to Cloudflare Pages.
+Every push to `main` that passes CI deploys `dist/` to Cloudflare Workers.
 Shipping (`pnpm ship`), the hosting, the CI secrets and what to do when a
 step breaks: [`docs/operations/`](docs/operations/README.md).
 

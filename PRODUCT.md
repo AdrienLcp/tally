@@ -9,7 +9,7 @@ web
 ## Stack
 
 Delegated: Adrien's toolkit conventions (`C:/git/toolkit`) — Vite, React,
-indented sass, react-router, static files on Cloudflare Pages, no server.
+indented sass, react-router, static files on Cloudflare Workers, no server.
 
 ## Users
 

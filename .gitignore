@@ -2,6 +2,7 @@ coverage
 dist
 lighthouse-reports
 node_modules
+.cloudflare
 
 *.tsbuildinfo
 .dev.vars

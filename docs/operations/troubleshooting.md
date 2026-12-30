@@ -26,7 +26,6 @@ failed jobs once the cause is fixed — or straight away for a network hiccup.
 | CI build or tests | A failing test or type error                      | Reproduce with `pnpm validate` here; fix; ship.                                                                        |
 | CI deploy         | Step _skipped_                                    | The repository lacks `CLOUDFLARE_API_TOKEN`: `pnpm secrets:sync` ([secrets.md](secrets.md)), then `gh run rerun <id>`. |
 | CI deploy         | `Authentication error [code: 10000]`              | The Cloudflare token expired or lost a permission: renew it ([secrets.md](secrets.md)).                                |
-| CI deploy         | The project is not found                          | The hosting is gone: recreate it ([hosting.md](hosting.md)).                                                           |
 | Site              | Old version still showing                         | Hard-reload. Check the CI run deployed the commit you expect.                                                          |
 | Site              | Blank page, console errors                        | Undo the deploy ([deploying.md](deploying.md)), then reproduce locally.                                                |
 | Any script        | A `Bitwarden …` message                           | [secrets.md](secrets.md), _Common errors_.                                                                             |
